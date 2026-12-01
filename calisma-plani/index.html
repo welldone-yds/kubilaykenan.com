@@ -12,10 +12,7 @@
 <meta property="og:title" content="YDS çalışma planı nasıl kurulur?"><meta property="og:description" content="Sonuçtan yola çıkıp haftalık YDS planı kurmanın beş adımı: ölç, hedefi doğru sayısına çevir, kalan günü böl, haftalık ritmi kur, takip et. Örnek tablolarla.">
 <meta property="og:image" content="https://kubilaykenan.com/og.png?v=c75e2815"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fontlar/Inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fontlar/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fontlar/fontlar.css?v=6d4771df">
-<link rel="stylesheet" href="/ada-tokenler.css?v=5bfc76b9">
-<link rel="stylesheet" href="/ada-bilesenler.css?v=5bfc76b9">
-<link rel="stylesheet" href="/site.css?v=e25bef70">
+<link rel="stylesheet" href="/css/7a65fe8805.css">
 
 <style>
 /* Yöntem rehberi (24.10.2026) — /yazilar/ şablonu + iki görsel öğe */
@@ -58,8 +55,7 @@
 ]}
 ]}
 </script>
-<link rel="stylesheet" href="/menu.css?v=11e3d7e7">
-<link rel="stylesheet" href="/altbilgi.css?v=0ce0d8c2">
+<link rel="stylesheet" href="/css/abec92049e.css">
 <link rel="alternate" type="application/rss+xml" title="Yazılar · Kubilay Kenan Hoca" href="/feed.xml">
 </head>
 <body>
@@ -288,7 +284,13 @@ YDS, e-YDS ve YÖKDİL ile ilgili resmî takvim ve kurallar için ÖSYM duyurula
   const r = document.querySelector("[data-yanlis-rozet]"); if (r) { const n = Y.sayi(); r.textContent = n.bugun || ""; r.hidden = !n.bugun; }
 })();
 </script><script>window.KK_MASKOT = "Bibi";</script><script>
-if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+if ("serviceWorker" in navigator) addEventListener("load", () => {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+  // ana ekrana kurulmuş site: araç sayfaları ve verileri de çevrimdışı için insin (sw.js TAM; 01.12.2026)
+  const tam = () => navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage("tam")).catch(() => {});
+  if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) tam();
+  addEventListener("appinstalled", tam);
+});
 (() => { let ist = null; const d = [...document.querySelectorAll(".kur-dug")];
   addEventListener("beforeinstallprompt", e => { e.preventDefault(); ist = e; d.forEach(x => { x.hidden = false; }); });
   d.forEach(x => x.addEventListener("click", async () => { if (!ist) return; ist.prompt(); await ist.userChoice; ist = null; d.forEach(y => { y.hidden = true; }); }));

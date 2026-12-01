@@ -1,13 +1,20 @@
 // kubilaykenan.com servis çalışanı (21.10.2026): siteyi telefona "uygulama gibi" kurulabilir ve çevrimdışı kullanılabilir yapar.
 // Üretici sürümü ve ön bellek listesini aşağıya yazar; sürüm, ön belleğe alınan dosyaların içerik özetidir (içerik değişince yenilenir).
 // Sayfalar: önce ağ, olmazsa önbellek (güncel içerik önce). Veri/stil/görsel: önbellekten hemen, arkada tazele.
-const SURUM = "336af7ef7e";
+const SURUM = "a19323f8c5";
 const KAP = "kk-" + SURUM;
-const ON_BELLEK = ["/", "/en/", "/sozluk/", "/sozluk/calis/", "/haftanin-10-kelimesi/", "/deneme/", "/plan/", "/calisma-plani/", "/deneme/veri.json", "/duello/", "/seviye-testi/", "/puan-hesaplama/", "/cevrimdisi/", "/defter/", "/sayac/", "/ada-tokenler.css?v=5bfc76b9", "/ada-bilesenler.css?v=5bfc76b9", "/site.css?v=e25bef70", "/fontlar/fontlar.css?v=6d4771df", "/fontlar/Inter-latin.woff2", "/fontlar/Inter-tr.woff2", "/fontlar/Jost-latin.woff2", "/fontlar/Jost-tr.woff2", "/fontlar/CormorantGaramond-Bold.woff2", "/fontlar/DancingScript-Bold.woff2", "/sozluk/veri.json?v=45db7baa", "/duello/veri.json?v=2c237a45", "/duello/celdirici.json?v=41c93dcc", "/seviye-testi/veri.json?v=4841a6b1", "/simge.png", "/favicon.svg", "/simge-192.png", "/apple-touch-180.png", "/manifest.webmanifest", "/pdf/"];
+const ON_BELLEK = ["/cevrimdisi/", "/css/7a65fe8805.css", "/fontlar/Inter-latin.woff2", "/fontlar/Inter-tr.woff2", "/fontlar/Jost-latin.woff2", "/fontlar/Jost-tr.woff2", "/favicon.svg", "/simge-192.png", "/manifest.webmanifest"];   // her ziyaretçi: çevrimdışı sayfası, stiller, fontlar
+const TAM_BELLEK = ["/", "/en/", "/sozluk/", "/sozluk/calis/", "/haftanin-10-kelimesi/", "/deneme/", "/plan/", "/calisma-plani/", "/deneme/veri.json", "/duello/", "/seviye-testi/", "/puan-hesaplama/", "/defter/", "/sayac/", "/fontlar/CormorantGaramond-Bold.woff2", "/fontlar/DancingScript-Bold.woff2", "/sozluk/ara.json", "/sozluk/veri.json?v=45db7baa", "/duello/veri.json?v=2c237a45", "/duello/celdirici.json?v=41c93dcc", "/seviye-testi/veri.json?v=4841a6b1", "/simge.png", "/apple-touch-180.png", "/css/46682bd0ca.css", "/css/89a413226a.css", "/css/941d9f2539.css", "/css/9ba51f18bb.css", "/css/a952035845.css", "/css/abec92049e.css", "/css/bee4035f12.css", "/css/c39a5e0d3c.css", "/css/cae37cc480.css", "/css/da03f05fcd.css", "/css/e39ef1e4e0.css", "/css/e8d9002d49.css", "/css/f42d3bcdfa.css", "/pdf/"]; // yalnız ana ekrana kurulmuş sitede (sayfa "tam" mesajı gönderir; 01.12.2026)
 const CEVRIMDISI = "/cevrimdisi/";
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(KAP).then(c => c.addAll(ON_BELLEK)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("message", e => {
+  if (e.data !== "tam") return;
+  // yalnız eksikleri indir: sürüm değişmedikçe her açılışta yeniden inmez
+  e.waitUntil(caches.open(KAP).then(c => Promise.all(TAM_BELLEK.map(u => c.match(u).then(v => v || c.add(u).catch(() => {}))))));
 });
 
 self.addEventListener("activate", e => {

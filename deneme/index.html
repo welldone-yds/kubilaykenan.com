@@ -12,10 +12,7 @@
 <meta property="og:title" content="20 soruluk mini deneme"><meta property="og:description" content="YDS formatında 20 soruluk mini deneme: 30 dakika, sonunda bölüm bölüm doğru-yanlış, zayıf konular ve her sorunun açıklaması. Ücretsiz, hesap gerekmez.">
 <meta property="og:image" content="https://kubilaykenan.com/og.png?v=c75e2815"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fontlar/Inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fontlar/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fontlar/fontlar.css?v=6d4771df">
-<link rel="stylesheet" href="/ada-tokenler.css?v=5bfc76b9">
-<link rel="stylesheet" href="/ada-bilesenler.css?v=5bfc76b9">
-<link rel="stylesheet" href="/site.css?v=e25bef70">
+<link rel="stylesheet" href="/css/7a65fe8805.css">
 
 <style>
 /* Mini deneme (24.10.2026) */
@@ -81,8 +78,7 @@
 .dn-dugmeler{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 @media print{.ust,.atla,footer,.dn-dugmeler,.dn-alt{display:none !important}}
 </style>
-<link rel="stylesheet" href="/menu.css?v=11e3d7e7">
-<link rel="stylesheet" href="/altbilgi.css?v=0ce0d8c2">
+<link rel="stylesheet" href="/css/abec92049e.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "20 soruluk mini deneme · YDS", "description": "YDS formatında 20 soruluk mini deneme: 30 dakika, sonunda bölüm bölüm doğru-yanlış, zayıf konular ve her sorunun açıklaması. Ücretsiz, hesap gerekmez.", "url": "https://kubilaykenan.com/deneme/", "inLanguage": "tr", "author": {"@type": "Person", "name": "Kubilay Kenan Işıklı", "alternateName": "Kubilay Kenan Hoca", "url": "https://kubilaykenan.com/"}, "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://kubilaykenan.com/"}, {"@type": "ListItem", "position": 2, "name": "20 soruluk mini deneme · YDS", "item": "https://kubilaykenan.com/deneme/"}]}]}</script>
 <link rel="alternate" type="application/rss+xml" title="Yazılar · Kubilay Kenan Hoca" href="/feed.xml">
 </head>
@@ -232,7 +228,13 @@ Her denemede 11 tek soru, 4 okuma ve 5 cloze sorusundan oluşan iki parça bulun
   const r = document.querySelector("[data-yanlis-rozet]"); if (r) { const n = Y.sayi(); r.textContent = n.bugun || ""; r.hidden = !n.bugun; }
 })();
 </script><script>window.KK_MASKOT = "Bibi";</script><script>
-if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+if ("serviceWorker" in navigator) addEventListener("load", () => {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+  // ana ekrana kurulmuş site: araç sayfaları ve verileri de çevrimdışı için insin (sw.js TAM; 01.12.2026)
+  const tam = () => navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage("tam")).catch(() => {});
+  if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) tam();
+  addEventListener("appinstalled", tam);
+});
 (() => { let ist = null; const d = [...document.querySelectorAll(".kur-dug")];
   addEventListener("beforeinstallprompt", e => { e.preventDefault(); ist = e; d.forEach(x => { x.hidden = false; }); });
   d.forEach(x => x.addEventListener("click", async () => { if (!ist) return; ist.prompt(); await ist.userChoice; ist = null; d.forEach(y => { y.hidden = true; }); }));

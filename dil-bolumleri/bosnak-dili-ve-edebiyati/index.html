@@ -12,10 +12,7 @@
 <meta property="og:title" content="Boşnak Dili ve Edebiyatı taban puanları 2026"><meta property="og:description" content="Boşnak Dili ve Edebiyatı 2026 taban puanları ve başarı sıraları: 2 program, üniversite ve şehirle; ÖSYM yerleştirme sonuçları ve YÖK Atlas verisiyle.">
 <meta property="og:image" content="https://kubilaykenan.com/og.png?v=c75e2815"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fontlar/Inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fontlar/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fontlar/fontlar.css?v=6d4771df">
-<link rel="stylesheet" href="/ada-tokenler.css?v=5bfc76b9">
-<link rel="stylesheet" href="/ada-bilesenler.css?v=5bfc76b9">
-<link rel="stylesheet" href="/site.css?v=e25bef70">
+<link rel="stylesheet" href="/css/7a65fe8805.css">
 <style>
 /* Well-Done maskotu (maskot.svg) kıpırtıları: ana sayfa, düello ve seviye testi ortak. Kapsayıcıya .selam / .ucuyor eklenir. */
 /* maskot kıpırtıları: göz kırpma, püskül, kep, el sallama, hafif süzülme */
@@ -234,8 +231,7 @@
 .oy-rek { font-weight: 800; color: #A84660; }
 @media (max-width: 560px) { .oy-ikili { grid-template-columns: 1fr; } .oy-cumle { font-size: 17px; } }
 </style>
-<link rel="stylesheet" href="/menu.css?v=11e3d7e7">
-<link rel="stylesheet" href="/altbilgi.css?v=0ce0d8c2">
+<link rel="stylesheet" href="/css/abec92049e.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Boşnak Dili ve Edebiyatı Taban Puanları 2026", "description": "Boşnak Dili ve Edebiyatı 2026 taban puanları ve başarı sıraları: 2 program, üniversite ve şehirle; ÖSYM yerleştirme sonuçları ve YÖK Atlas verisiyle.", "url": "https://kubilaykenan.com/dil-bolumleri/bosnak-dili-ve-edebiyati/", "inLanguage": "tr", "author": {"@type": "Person", "name": "Kubilay Kenan Işıklı", "alternateName": "Kubilay Kenan Hoca", "url": "https://kubilaykenan.com/"}, "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://kubilaykenan.com/"}, {"@type": "ListItem", "position": 2, "name": "Boşnak Dili ve Edebiyatı Taban Puanları 2026", "item": "https://kubilaykenan.com/dil-bolumleri/bosnak-dili-ve-edebiyati/"}]}]}</script>
 <link rel="alternate" type="application/rss+xml" title="Yazılar · Kubilay Kenan Hoca" href="/feed.xml">
 </head>
@@ -259,7 +255,7 @@
 </div>
 
 <script>
-// Üst çubukta sözlük araması: düğme, ⌘K / Ctrl+K ya da "/" ile açılır. Veri ilk açılışta bir kez indirilir (/sozluk/veri.json).
+// Üst çubukta sözlük araması: düğme, ⌘K / Ctrl+K ya da "/" ile açılır. Veri ilk açılışta bir kez indirilir (/sozluk/ara.json: ince dizin, 01.12.2026).
 // Kayıt: [id, kelime, tür, Türkçe, eş anlamlılar, …]. Sıra: kelime başı → kelime içi → Türkçe anlam / eş anlamlı içi.
 (() => {
   const dug = document.querySelector(".ara-dug"), pen = document.getElementById("ara-pen");
@@ -272,7 +268,7 @@
   const g = pen.querySelector("input"), ul = pen.querySelector(".ara-sonuc"), bos = pen.querySelector(".ara-bos");
   const yalin = s => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i");
   let veri = null, secili = 0, sonuclar = [];
-  const yukle = () => veri || (veri = fetch("/sozluk/veri.json").then(r => r.json()).then(d => d.v.map(x => ({ x, k: yalin(x[1]), t: yalin(x[3] + " " + x[4]) }))));
+  const yukle = () => veri || (veri = fetch("/sozluk/ara.json").then(r => r.json()).then(d => d.v.map(x => ({ x, k: yalin(x[1]), t: yalin(x[3] + " " + x[4]) }))));
   const ac = () => { pen.showModal(); g.value = ""; g.focus(); yukle(); goster(); };
   const goster = async () => {
     const q = yalin(g.value.trim());
@@ -391,7 +387,13 @@
   const r = document.querySelector("[data-yanlis-rozet]"); if (r) { const n = Y.sayi(); r.textContent = n.bugun || ""; r.hidden = !n.bugun; }
 })();
 </script><script>window.KK_MASKOT = "Bibi";</script><script>
-if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+if ("serviceWorker" in navigator) addEventListener("load", () => {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+  // ana ekrana kurulmuş site: araç sayfaları ve verileri de çevrimdışı için insin (sw.js TAM; 01.12.2026)
+  const tam = () => navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage("tam")).catch(() => {});
+  if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) tam();
+  addEventListener("appinstalled", tam);
+});
 (() => { let ist = null; const d = [...document.querySelectorAll(".kur-dug")];
   addEventListener("beforeinstallprompt", e => { e.preventDefault(); ist = e; d.forEach(x => { x.hidden = false; }); });
   d.forEach(x => x.addEventListener("click", async () => { if (!ist) return; ist.prompt(); await ist.userChoice; ist = null; d.forEach(y => { y.hidden = true; }); }));
