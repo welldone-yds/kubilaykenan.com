@@ -1,7 +1,7 @@
 /* Uygulama sayfaları ortak stili (16.11.2026). Renkler sayfanın <style>:root{…}</style> bloğundan gelir (icerik.META tema).
    Dil: sade, Apple ürün sayfası düzeni — büyük başlık, gerçek ekranlar cihaz çerçevesinde, bol boşluk, ince çizgi. */
-@font-face { font-family: "Cormorant Garamond"; font-weight: 600; font-display: swap; src: url(/fontlar/CormorantGaramond-SemiBold.ttf) format("truetype"); }
-@font-face { font-family: "Cormorant Garamond"; font-weight: 700; font-display: swap; src: url(/fontlar/CormorantGaramond-Bold.ttf) format("truetype"); }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 600; font-display: swap; src: url(/fontlar/CormorantGaramond-SemiBold.woff2) format("woff2"), url(/fontlar/CormorantGaramond-SemiBold.ttf) format("truetype"); }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 700; font-display: swap; src: url(/fontlar/CormorantGaramond-Bold.woff2) format("woff2"), url(/fontlar/CormorantGaramond-Bold.ttf) format("truetype"); }
 
 :root {
   --ic: 1180px; --r: 28px; --r-k: 20px;

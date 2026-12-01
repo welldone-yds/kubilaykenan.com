@@ -1,7 +1,7 @@
 /* kubilaykenan.com ana sayfa stilleri (TR) — üretilir: kisisel/ek/css_ayir.py, elle düzenleme.
    Kaynak: kisisel/vitrin.css, maskot.css, ara.css + kisisel_site_uret.py. */
-@font-face { font-family: "Cormorant Garamond"; src: url(/fontlar/CormorantGaramond-Bold.ttf); font-weight: 700; }
-@font-face { font-family: "Dancing Script"; src: url(/fontlar/DancingScript-Bold.ttf); font-weight: 700; }
+@font-face { font-family: "Cormorant Garamond"; src: url(/fontlar/CormorantGaramond-Bold.woff2) format("woff2"), url(/fontlar/CormorantGaramond-Bold.ttf) format("truetype"); font-weight: 700; }
+@font-face { font-family: "Dancing Script"; src: url(/fontlar/DancingScript-Bold.woff2) format("woff2"), url(/fontlar/DancingScript-Bold.ttf) format("truetype"); font-weight: 700; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 :root { color-scheme: light; --bg: #ffffff; --bant: #F6F1EC; }
