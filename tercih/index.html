@@ -278,7 +278,7 @@
 <main id="icerik">
 
 <!-- Tercih sihirbazı gövdesi (2. sürüm, 10.11.2026 gece). kisisel_site_uret.py çift süslü ayraçlı yer tutucuları doldurur. Mantık tercih.js, görünüm tercih.css. -->
-<section class="tr" id="tercih" data-veri="/tercih/veri.json?v=40cebd70" data-kosul="/tercih/kosul.json?v=82b728ab">
+<section class="tr" id="tercih" data-veri="/tercih/temel.json?v=818a9225" data-parca="{&quot;TYT&quot;: &quot;/tercih/p0.json?v=83b31ed0&quot;, &quot;SAY&quot;: &quot;/tercih/p1.json?v=bce6617c&quot;, &quot;SÖZ&quot;: &quot;/tercih/p2.json?v=6b5756f4&quot;, &quot;EA&quot;: &quot;/tercih/p3.json?v=a51ade07&quot;, &quot;DİL&quot;: &quot;/tercih/p4.json?v=da89e1b3&quot;}" data-kosul="/tercih/kosul.json?v=82b728ab">
 <header class="tr-bas"><span class="tr-rozet">Veri: ÖSYM 2026 yerleştirme · YÖK Atlas</span><h1>Tercih sihirbazı</h1>
 <p>Puanını ya da sıranı yaz; 12.239 lisans ve 9.254 ön lisans programını ÖSYM tercih kılavuzu düzeninde, sana göre güvenli, hedef ve riskli diye ayrılmış gör.</p></header>
 
@@ -400,7 +400,9 @@
 // İki adım (puan türü → puan/sıra), sonra ÖSYM tercih kılavuzu düzeninde tablo: program kodu, program, süre, kontenjan, yerleşen,
 // taban puan, başarı sıraları (2026, 2025, 2024). Süzgeçler sonuç ekranında, yerinde değişir. Bantlar (BİZİM kuralımız):
 // güvenli ps ≥ 1,25 s · hedef s ≤ ps < 1,25 s · riskli 0,8 s ≤ ps < s · boş kontenjanlı: 2026'da dolmayan programlar.
-// Veri /tercih/veri.json (yks_hazirla.py): satır = [0 kod, 1 üni, 2 fakülte, 3 ad, 4 puan türü, 5 kontenjan, 6 yerleşen, 7 taban, 8 en büyük,
+// Veri (01.12.2026 bölündü): /tercih/temel.json (u, f, il, ilce, yer, tur) + puan türü başına data-parca'daki p<i>.json; yalnız gereken
+// tür iner. Liste kayıtları {kod, t} (t = puan türü) tutulur ki yeniden açılışta yalnız o türler insin; türü bilinmeyen eski kayıt ya da
+// eski bağlantı (?l=kod) varsa bütün türler iner. Bağlantıda kod-i (i = V.tur sırası). Programlar (yks_hazirla.py): satır = [0 kod, 1 üni, 2 fakülte, 3 ad, 4 puan türü, 5 kontenjan, 6 yerleşen, 7 taban, 8 en büyük,
 // 9 sıra 2026, 10 düzey, 11 sıra 2025, 12 sıra 2024, 13 ücret, 14 sıra şartı, 15 sıra gerçek mi, 16 il, 17 ilçe, 18 süre, 19 koşul kodları,
 // 20 akreditasyon, 21 okul birincisi kontenjanı]. Durum adreste ve localStorage'da; liste "kk-tercih" (en çok 24).
 (() => {
@@ -423,12 +425,21 @@
     riskli: ["Riskli", "2026'da senden biraz daha iyi sırayla dolan programlar (en çok %20). Listenin başına birkaç tane yazılabilir."],
     bos: ["Boş kontenjanlı", "2026'da kontenjanı dolmayan programlar. Koşulları tutuyorsan sıra engeli yoktu; en çok boş kalan üstte."] };
 
-  let V = null, KOSUL = null, sonuc = [], sartDisi = 0, goster = 50, acik = null;
+  let V = null, KOSUL = null, sonuc = [], sartDisi = 0, goster = 50, acik = null, temelS = null;
+  const PARCA = JSON.parse(kok.dataset.parca || "{}"), PT = {}, turS = {}, KTUR = new Map();   // PT: tür → programlar; KTUR: kod → tür
   const VARS = { tur: null, puan: null, sira: null, siraElle: false, sehir: [], ut: ["DEVLET", "VAKIF"], burs: ["Burslu", "%50", "%25", "Ücretli"],
     dil: "hepsi", uzaktan: false, ara: "", diz: "yakin", sekme: "hedef" };
   let durum = Object.assign({}, VARS, oku("kk-tercih-durum", {}));
-  let liste = oku("kk-tercih", []).map(x => typeof x === "string" ? x : x.kod).filter(Boolean);
-  const veri = () => V ? Promise.resolve(V) : fetch(kok.dataset.veri).then(r => r.json()).then(d => { V = d; V.kod = new Map(d.p.map(p => [p[0], p])); return V; });
+  let liste = oku("kk-tercih", []).map(x => { if (x && typeof x === "object" && x.t) KTUR.set(x.kod, x.t); return typeof x === "string" ? x : x && x.kod; }).filter(Boolean);
+  const temel = () => temelS || (temelS = fetch(kok.dataset.veri).then(r => r.json()).then(d => { d.kod = new Map(); V = d; return d; })
+    .catch(h => { temelS = null; throw h; }));
+  const turYukle = t => !PARCA[t] ? Promise.resolve([]) : turS[t] || (turS[t] = temel().then(() => fetch(PARCA[t])).then(r => r.json())
+    .then(L => { for (const p of L) { V.kod.set(p[0], p); KTUR.set(p[0], t); } PT[t] = L; return L; }).catch(h => { delete turS[t]; throw h; }));
+  const listeYukle = (kodlar = liste) => {
+    const tl = new Set(kodlar.map(k => KTUR.get(k)));
+    return Promise.all((tl.has(undefined) ? Object.keys(PARCA) : [...tl]).map(turYukle));
+  };
+  const programlar = () => PT[durum.tur] || [];
 
   // ---------- yardımcılar ----------
   const sira = (p, tur) => {
@@ -450,7 +461,7 @@
   const bibi = (m, tepki) => { const b = $(".tr-bibi"); b.querySelector(".balon span").textContent = m;
     if (tepki) { b.classList.remove("sevinc", "selam", "uzgun"); void b.offsetWidth; b.classList.add(tepki); } };
   const kaydet = () => {
-    yaz("kk-tercih-durum", durum); yaz("kk-tercih", liste);
+    yaz("kk-tercih-durum", durum); yaz("kk-tercih", liste.map(k => KTUR.has(k) ? { kod: k, t: KTUR.get(k) } : k));
     const q = new URLSearchParams();
     if (durum.tur) q.set("t", durum.tur); if (durum.sira) q.set("s", durum.sira);
     if (durum.sehir.length) q.set("il", durum.sehir.join(",")); if (durum.ara) q.set("q", durum.ara);
@@ -466,7 +477,7 @@
     if (n === 1) { bibi(`${TUR_AD[durum.tur]} seçtin. Şimdi yerleştirme puanını ya da başarı sıranı yaz.`, "selam"); setTimeout(() => $("#tr-puan").focus(), 50); }
   };
   $$("[data-tur]").forEach(d => d.addEventListener("click", () => {
-    durum.tur = d.dataset.tur; $$("[data-tur]").forEach(x => x.setAttribute("aria-pressed", x === d)); durum.sehir = []; durum.ara = ""; adim(1); veri();
+    durum.tur = d.dataset.tur; $$("[data-tur]").forEach(x => x.setAttribute("aria-pressed", x === d)); durum.sehir = []; durum.ara = ""; adim(1); turYukle(durum.tur).catch(() => {});
   }));
   const girisOku = () => {
     const p = parseFloat(($("#tr-puan").value || "").replace(",", ".")), s = parseInt(($("#tr-sira").value || "").replace(/\D/g, ""), 10);
@@ -476,12 +487,13 @@
     const { p, s } = girisOku(); const o = $(".tr-onizle");
     if (s) { o.textContent = `Sıran: ${sayi(s)}`; return; }
     if (!p) { o.textContent = ""; return; }
-    await veri(); o.textContent = `≈ ${sayi(sira(p, durum.tur))}. sıra (2026 puan dağılımına göre tahmin)`;
+    try { await temel(); } catch (h) { return; } o.textContent = `≈ ${sayi(sira(p, durum.tur))}. sıra (2026 puan dağılımına göre tahmin)`;
   };
   $("#tr-puan").addEventListener("input", onizle);
   $("#tr-sira").addEventListener("input", e => { const n = e.target.value.replace(/\D/g, ""); e.target.value = n ? Number(n).toLocaleString("tr-TR") : ""; onizle(); });
   $("#tr-form").addEventListener("submit", async e => {
-    e.preventDefault(); await veri();
+    e.preventDefault();
+    try { await Promise.all([turYukle(durum.tur), listeYukle()]); } catch (h) { bibi("Veriler yüklenemedi. Bağlantını kontrol edip tekrar dene.", "uzgun"); return; }
     const { p, s } = girisOku();
     if (!p && !s) { bibi("Puanını (100–560) ya da sıranı yazman gerekiyor.", "uzgun"); return; }
     durum.puan = p; durum.siraElle = !!s; durum.sira = s || sira(p, durum.tur); durum.sekme = "hedef";
@@ -492,7 +504,7 @@
   // ---------- sonuç ekranı ----------
   const ilSecenek = () => {
     const ut = new Set(durum.ut.flatMap(t => t === "YURTDISI" ? ["YURTDISI KAMU", "YURTDISI VAKIF"] : [t])), s = new Map();
-    for (const p of V.p) if (p[4] === durum.tur && ut.has(V.u[p[1]][1])) { const il = V.il[p[16]]; if (il) s.set(il, (s.get(il) || 0) + 1); }
+    for (const p of programlar()) if (p[4] === durum.tur && ut.has(V.u[p[1]][1])) { const il = V.il[p[16]]; if (il) s.set(il, (s.get(il) || 0) + 1); }
     return [...s.entries()].sort((a, b) => a[0].localeCompare(b[0], "tr"));
   };
   const filtreCiz = () => {
@@ -510,14 +522,14 @@
     $(".tr-il-ozet").innerHTML = durum.sehir.length ? durum.sehir.map(il => `<button type="button" class="tr-cip secili" data-il="${esc(il)}" aria-label="${esc(BASLIK(il))} seçimini kaldır">${esc(BASLIK(il))} ×</button>`).join("") : "<span>Bütün Türkiye</span>";
     // bölüm önerileri (bu puan türündeki bölüm adları)
     if ($("#tr-bolumler").dataset.tur !== durum.tur) {
-      const b = new Set(); for (const p of V.p) if (p[4] === durum.tur) b.add(p[3].replace(/\s*\(.*/, ""));
+      const b = new Set(); for (const p of programlar()) if (p[4] === durum.tur) b.add(p[3].replace(/\s*\(.*/, ""));
       $("#tr-bolumler").innerHTML = [...b].sort((a, c) => a.localeCompare(c, "tr")).map(x => `<option value="${esc(x)}">`).join(""); $("#tr-bolumler").dataset.tur = durum.tur;
     }
   };
   const hesapla = () => {
     const q = TR(durum.ara.trim()), ut = new Set(durum.ut.flatMap(t => t === "YURTDISI" ? ["YURTDISI KAMU", "YURTDISI VAKIF"] : [t]));
     sonuc = []; sartDisi = 0;
-    for (const p of V.p) {
+    for (const p of programlar()) {
       const ad = p[3], u = V.u[p[1]];
       if (p[4] !== durum.tur || /KKTC Uyruklu|M\.T\.O\.K\.|Bakanlığı Adına/.test(ad)) continue;
       if (!ut.has(u[1]) || (durum.sehir.length && !durum.sehir.includes(V.il[p[16]]))) continue;
@@ -659,7 +671,8 @@ ${k ? `<p class="kb">Özel koşul ve açıklamalar (ÖSYM kılavuzu)</p><ul clas
   };
   $("[data-kopyala]").addEventListener("click", e => { const d = e.currentTarget; if (!liste.length) { d.dataset.ad = d.dataset.ad || d.textContent; d.textContent = "Liste boş"; setTimeout(() => { d.textContent = d.dataset.ad; }, 1800); return; } kopyala(metin(), d, "Kopyalandı ✓"); });
   $("[data-baglanti]").addEventListener("click", e => {
-    const q = new URLSearchParams(location.search); if (liste.length) q.set("l", liste.join(","));
+    const q = new URLSearchParams(location.search);
+    if (liste.length) q.set("l", liste.map(k => V && KTUR.has(k) ? k + "-" + V.tur.indexOf(KTUR.get(k)) : k).join(","));
     kopyala(location.origin + location.pathname + "?" + q, e.currentTarget, "Bağlantı kopyalandı ✓");
   });
   $("[data-yazdir]").addEventListener("click", () => window.print());
@@ -681,10 +694,14 @@ ${k ? `<p class="kb">Özel koşul ve açıklamalar (ÖSYM kılavuzu)</p><ul clas
     }
     $$("[data-tur]").forEach(x => x.setAttribute("aria-pressed", x.dataset.tur === durum.tur));
     if (durum.tur && (durum.sira || p >= 100)) {
-      await veri();
+      try { await Promise.all([turYukle(durum.tur), listeYukle()]); } catch (h) { adim(1); bibi("Veriler yüklenemedi. Bağlantını kontrol edip tekrar dene.", "uzgun"); return; }
       if (!durum.sira) { durum.puan = p; durum.siraElle = false; durum.sira = sira(p, durum.tur); }
-      const pay = (q.get("l") || "").split(",").filter(k => V.kod.has(k));
-      if (pay.length && !liste.length) liste = pay.slice(0, 24);
+      // paylaşılan liste: kod-i (i = puan türü sırası); eski bağlantıda tür yoksa listeYukle bütün türleri indirir
+      const pay = (q.get("l") || "").split(",").filter(Boolean).map(x => { const m = /^(\d+)(?:-(\d))?$/.exec(x); if (!m) return null;
+        if (m[2] && V.tur[+m[2]] && !KTUR.has(m[1])) KTUR.set(m[1], V.tur[+m[2]]); return m[1]; }).filter(Boolean);
+      if (pay.length && !liste.length) { try { await listeYukle(pay); } catch (h) {} }
+      const payGecerli = pay.filter(k => V.kod.has(k));
+      if (payGecerli.length && !liste.length) liste = payGecerli.slice(0, 24);
       sonucAc(true);
     } else if (durum.tur && t) { adim(1); }
     else adim(0);
