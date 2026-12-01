@@ -46,8 +46,13 @@ em { font-style: normal; color: var(--vurgu); }
 .uy-ust .ic { display: flex; align-items: center; gap: 20px; height: 64px; }
 .uy-marka { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 17px; letter-spacing: -.01em; white-space: nowrap; }
 .uy-marka img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
-.uy-nav { display: flex; gap: 4px; margin: 0 auto; }
-.uy-nav a { text-decoration: none; font-size: 14.5px; color: var(--soluk); padding: 8px 12px; border-radius: 999px; transition: color .2s, background .2s; }
+.uy-nav { display: flex; gap: 4px; margin: 0 auto; position: relative; }
+.uy-nav a { position: relative; z-index: 1; text-decoration: none; font-size: 14.5px; color: var(--soluk); padding: 8px 12px; border-radius: 999px; transition: color .2s, background .2s; }
+/* bulunulan bölümün hapı (01.12.2026, 60fps › Graphical header pill): uy.js konumlar, bağlar arasında kayar */
+.uy-nav .hap { position: absolute; z-index: 0; left: 0; top: 0; height: 100%; width: 0; border-radius: 999px; pointer-events: none; opacity: 0;
+  background: color-mix(in srgb, var(--vurgu) 13%, transparent); transition: transform .4s cubic-bezier(.2,.7,.2,1), width .4s cubic-bezier(.2,.7,.2,1), opacity .25s; }
+.uy-nav .hap.var { opacity: 1; }
+.uy-nav a[aria-current] { color: var(--yazi); }
 .uy-nav a:hover { color: var(--yazi); background: var(--cizgi); }
 .uy-sag { display: flex; align-items: center; gap: 12px; margin-left: auto; }
 .dil-sec { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--cizgi); border-radius: 999px; }
@@ -138,6 +143,29 @@ a:hover > .ik-ok { transform: translateX(3px); }
 
 /* özellik satırları */
 .ozellikler .ic { display: flex; flex-direction: column; gap: 140px; }
+.anlati-adimlar { display: flex; flex-direction: column; gap: 140px; }
+.anlati-yan { display: none; }
+/* 01.12.2026 sabit telefonlu anlatı (60fps › Apple HomeView Scroll): geniş ekranda telefon sağda sabit, metin kaydıkça ekran değişir.
+   Telefonda ve betiksiz eski satır düzeni kalır (her özelliğin kendi telefonu). */
+@media (min-width: 961px) {
+  .js .anlati { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 88px; align-items: start; }
+  .js .anlati-adimlar { gap: 0; padding-bottom: 14vh; }
+  .js .anlati .satir { display: flex; align-items: center; min-height: 76vh; }
+  .js .anlati .satir-gorsel { display: none; }
+  .js .anlati .satir-metin { max-width: 580px; opacity: .3; transition: opacity .45s ease; }
+  .js .anlati .satir.aktif .satir-metin { opacity: 1; }
+  /* telefon ekran yüksekliğine göre küçülür (kısa dizüstünde de sığsın); pano dikeyde ortalanır */
+  .js .anlati { --tg: min(300px, calc((100vh - 250px) * .45)); }
+  .js .anlati-yan { display: block; position: sticky; top: max(80px, calc(50vh - (var(--tg) * 2.3 + 124px) / 2)); }
+  .anlati-yan .pano { padding: 44px 0; }
+  .js .anlati-yan .anlati-tel { width: var(--tg); }   /* .pano .tel genişliğini ezer */
+  .anlati-tel { display: grid; }
+  .anlati-tel img { grid-area: 1 / 1; opacity: 0; scale: .985; transition: opacity .55s ease, scale .55s ease; }
+  .anlati-tel img.aktif { opacity: 1; scale: 1; }
+  .anlati-nokta { display: flex; gap: 8px; justify-content: center; margin-top: 18px; }
+  .anlati-nokta i { width: 7px; height: 7px; border-radius: 99px; background: var(--cizgi); transition: width .35s, background .35s; }
+  .anlati-nokta i.aktif { width: 24px; background: var(--vurgu); }
+}
 .satir { display: grid; grid-template-columns: 1.05fr .95fr; gap: 72px; align-items: center; }
 .satir.ters .satir-metin { order: 2; }
 .satir-metin p { font-size: 19px; color: var(--soluk); margin-top: 20px; line-height: 1.6; }
@@ -295,6 +323,19 @@ body:has(.koyu) .dil-sec a[aria-current] { background: var(--yazi); color: var(-
 .js .sahne .tel { animation: yuksel 1s cubic-bezier(.2,.7,.2,1) both; }
 .js .sahne .yan { animation-delay: .15s; }
 @keyframes yuksel { from { opacity: 0; translate: 0 60px; } to { opacity: 1; translate: 0 0; } }
+/* 01.12.2026 (60fps › Apple HomeView Zoom Scroll): sayfa kaydıkça ortadaki telefon hafifçe büyür, yanlar açılır. Yalnız kaydırmaya bağlı
+   animasyonu destekleyen tarayıcıda; scale/rotate kullanır, giriş animasyonunun translate'iyle çakışmaz. */
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+    .js .sahne .orta { animation: yuksel 1s cubic-bezier(.2,.7,.2,1) both, sahne-orta linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 560px; animation-delay: 0s, 0s; }
+    .js .sahne .sol { animation: yuksel 1s cubic-bezier(.2,.7,.2,1) both, sahne-sol linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 560px; animation-delay: .15s, 0s; }
+    .js .sahne .sag { animation: yuksel 1s cubic-bezier(.2,.7,.2,1) both, sahne-sag linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 560px; animation-delay: .15s, 0s; }
+  }
+}
+@keyframes sahne-orta { to { scale: 1.07; } }
+@keyframes sahne-sol { to { rotate: -5deg; } }
+@keyframes sahne-sag { to { rotate: 5deg; } }
+.sayilar dt { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js [data-gor] { opacity: 1; transform: none; transition: none; }
@@ -312,7 +353,7 @@ body:has(.koyu) .dil-sec a[aria-current] { background: var(--yazi); color: var(-
   .kisiler, .izgara { grid-template-columns: 1fr 1fr; }
   .satir, .satir.ters, .giz, .cihaz, .arac { grid-template-columns: 1fr; gap: 40px; }
   .satir.ters .satir-metin { order: 0; }
-  .ozellikler .ic { gap: 96px; }
+  .ozellikler .ic, .anlati-adimlar { gap: 96px; }
   .sayilar dl { grid-template-columns: 1fr 1fr; row-gap: 36px; }
   .sahne { height: 640px; }
   .sahne .yan { display: none; }

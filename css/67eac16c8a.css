@@ -31,7 +31,7 @@ em{font-style:normal;color:var(--volt)}
 .ust nav .dil{color:var(--soluk);white-space:nowrap}.ust nav .dil a{font-weight:600}
 
 /* giriş */
-.giris{position:relative;overflow:hidden;padding:40px 0 0}
+.giris{position:relative;overflow-x:clip;padding:40px 0 0}   /* 01.12.2026: overflow:hidden telefonların banda taşan kısmını kesiyordu, bant boş görünüyordu */
 .giris::before{content:"";position:absolute;inset:-30% -10% auto;height:620px;background:radial-gradient(closest-side,rgba(198,244,50,.18),transparent 70%);pointer-events:none}
 .giris .sar{position:relative;text-align:center}
 .cip{display:inline-flex;gap:8px;align-items:center;padding:7px 12px;border-radius:99px;background:rgba(198,244,50,.12);color:var(--volt);font:700 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
@@ -42,7 +42,7 @@ em{font-style:normal;color:var(--volt)}
 .dugme.ana{background:var(--volt);color:var(--volt-koyu)}
 .dugme.ikinci{background:var(--yuzey2);color:var(--yazi);border:1px solid var(--cizgi)}
 .dugme small{font-weight:600;opacity:.7}
-.telefonlar{display:flex;justify-content:center;align-items:flex-end;gap:22px;margin-bottom:-120px}
+.telefonlar{position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-end;gap:22px;margin-bottom:-120px}
 .tel{width:min(25vw,250px);border-radius:13%/6%;border:7px solid #23272F;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.55);background:#000}
 .tel.orta{width:min(30vw,296px);z-index:1;box-shadow:0 40px 90px rgba(198,244,50,.16),0 40px 80px rgba(0,0,0,.6)}
 .tel.yan{transform:translateY(-10px)}
