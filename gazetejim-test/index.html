@@ -5,42 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gazetejim · yeniden tasarım denemesi</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Gazetejim için yeniden tasarım denemesi: Türkiye ve dünya basınının son manşetleri tek sayfada. Geçici test sayfası.">
+<meta name="description" content="Gazetejim için yeniden tasarım denemesi: Türkiye ve dünya basınının son manşetleri tek sayfada; aynı olayı yazan kaynaklar bir arada. Geçici test sayfası.">
 <meta name="theme-color" content="#E30A17">
 <link rel="icon" href="simge.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/fontlar/fontlar.css">
-<link rel="stylesheet" href="stil.css?v=4">
+<link rel="stylesheet" href="stil.css?v=11">
 <link rel="stylesheet" href="/altbilgi.css?v=0ce0d8c2">
 </head>
 <body class="yukleniyor">
-<div class="test-bandi" role="note">Tasarım denemesi · gazetejim.com ile resmî bağı yoktur · geçici test sayfası</div>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<div class="test-bandi" role="note">Tasarım denemesi<span class="tb-uzun"> · gazetejim.com ile resmî bağı yoktur · geçici test sayfası</span></div>
 
 <header class="kunye">
   <div class="bar">
     <div class="bar-ic">
-      <a class="marka" href="./" aria-label="Gazetejim ana sayfa"><span class="m-simge" aria-hidden="true">G</span>Gazete<i>jim</i></a>
+      <div class="marka-blok">
+        <a class="marka" href="./" aria-label="Gazetejim ana sayfa"><span class="m-simge" aria-hidden="true">G<i class="m-nokta"></i></span><span class="m-ad">Gazete<i>jim</i></span></a>
+        <span class="kunye-satir" id="kunye-satir">Türkiye ve dünya basını tek sayfada</span>
+      </div>
       <label class="ara">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-        <input id="ara" type="search" placeholder="Gazete ya da manşette ara" autocomplete="off" aria-label="Gazete ya da manşette ara">
+        <input id="ara" type="search" placeholder="Gazete, olay ya da kelime ara" autocomplete="off" aria-label="Gazete, olay ya da kelime ara">
         <kbd aria-hidden="true">/</kbd>
       </label>
+      <div class="piyasa" id="piyasa" role="group" aria-label="Piyasalar"></div>
       <div class="bar-sag">
+        <button type="button" class="hava-cip" id="hava-cip" hidden></button>
         <span class="canli" id="guncel">Manşetler toplanıyor</span>
         <div class="saat-kutu"><b id="saat">--.--</b><span id="tarih"></span></div>
       </div>
     </div>
   </div>
   <nav class="sekme-bar" aria-label="Kategoriler">
-    <div id="kategoriler" class="kategoriler" role="tablist"></div>
+    <div id="kategoriler" class="kategoriler" role="tablist" aria-label="Kategoriler"></div>
   </nav>
+  <div class="son-dakika" id="son-dakika" hidden>
+    <div class="sd-ic">
+      <span class="sd-etiket"><span class="nabiz-nokta" aria-hidden="true"></span>Son dakika</span>
+      <div class="sd-serit" id="serit-ic" aria-label="Son manşetler"></div>
+    </div>
+  </div>
 </header>
 
-<main class="sayfa">
+<main class="sayfa" id="ana">
   <section id="ust-alan"></section>
   <div class="bolum-ust">
     <div>
       <h1 id="baslik">Öne çıkanlar</h1>
-      <p class="alt" id="alt-baslik">&nbsp;</p>
+      <p class="alt" id="alt-baslik" aria-live="polite">&nbsp;</p>
     </div>
     <div class="bolum-sag">
       <span class="takip-ozet" id="takip-ozet"></span>
@@ -51,7 +63,7 @@
     </div>
   </div>
 
-  <section id="icerik" class="izgara-alani" aria-live="polite">
+  <section id="icerik" class="izgara-alani" tabindex="-1">
     <div class="izgara iskelet" aria-hidden="true">
       <div class="kart"></div><div class="kart"></div><div class="kart"></div><div class="kart"></div>
     </div>
@@ -66,6 +78,43 @@
 <div class="ab-son"><span>© 2026 Kubilay Kenan Işıklı</span><span>Reklamsız ve üyeliksiz; veriler tarayıcında kalır.</span></div></div>
 <div class="ab-dev" aria-hidden="true">kubilaykenan<span>.com</span></div>
 </footer>
-<script src="uygulama.js?v=4" defer></script>
+
+<div class="cekmece" id="cekmece" hidden>
+  <div class="cekmece-perde" id="cekmece-perde"></div>
+  <aside class="cekmece-panel" role="dialog" aria-modal="true" aria-labelledby="cekmece-baslik">
+    <div class="cekmece-ust">
+      <span id="cekmece-baslik"></span>
+      <button type="button" class="kapat" id="cekmece-kapat" aria-label="Kapat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="cekmece-ic" id="cekmece-ic"></div>
+  </aside>
+</div>
+
+<div class="yardim" id="yardim" hidden>
+  <div class="yardim-kutu" role="dialog" aria-modal="true" aria-labelledby="yardim-b">
+    <h2 id="yardim-b">Klavye kısayolları</h2>
+    <dl>
+      <dt><kbd>/</kbd></dt><dd>Aramaya geç</dd>
+      <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Sonraki / önceki manşet</dd>
+      <dt><kbd>g</kbd></dt><dd>Gazeteler ⇄ Akış</dd>
+      <dt><kbd>0</kbd>–<kbd>9</kbd></dt><dd>Kategori seç (0: Öne çıkanlar)</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Kapat / aramayı temizle</dd>
+      <dt><kbd>?</kbd></dt><dd>Bu pencere</dd>
+    </dl>
+    <button type="button" class="hap kapat">Tamam</button>
+  </div>
+</div>
+
+<nav class="alt-sekme" id="alt-sekme" aria-label="Hızlı geçiş">
+  <button type="button" data-git="one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16M4 12h9M4 18.5h16"/><rect x="16" y="9.5" width="4" height="5" rx="1"/></svg>Gündem</button>
+  <button type="button" data-git="akis"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Akış</button>
+  <button type="button" data-git="kaynak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Kaynaklar</button>
+  <button type="button" data-git="ara"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Ara</button>
+</nav>
+
+<div class="duyuru" id="duyuru" role="status" hidden></div>
+<script src="uygulama.js?v=11" defer></script>
 </body>
 </html>
