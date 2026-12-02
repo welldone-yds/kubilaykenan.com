@@ -666,11 +666,8 @@ time.taze { color: var(--kirmizi); font-weight: 600; }
 .hg-bar { height: 6px; border-radius: 3px; background: var(--yuzey-2); position: relative; }
 .hg-bar i { position: absolute; top: 0; bottom: 0; left: calc(var(--a) * 100%); right: calc((1 - var(--b)) * 100%); border-radius: 3px; background: linear-gradient(90deg, #5BA4F5, #F5A300); }
 
-@media (max-width: 1380px) {
-  .p-oge:nth-child(4) { display: none; }
-}
+
 @media (max-width: 1200px) {
-  .p-oge:nth-child(3) { display: none; }
   .saat-kutu span { display: none; }
 }
 @media (max-width: 900px) {
@@ -915,3 +912,5 @@ h1 { font-weight: 750; font-size: 28px; }
   .mini-kur { grid-template-columns: 1fr 1fr; }
   .olay.buyuk h3 { font-size: 23px; }
 }
+
+.p-oge[hidden] { display: none !important; }

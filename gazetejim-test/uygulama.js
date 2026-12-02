@@ -798,8 +798,17 @@
         el("span", { class: "p-ad" }, etiket, el("i", { "aria-hidden": "true" }, ok(x.deg))),
         el("b", {}, sayi(x.satis, basamak(x.satis))))));
     k.hidden = false;
+    piyasaSigdir();
     kutuPiyasa();
   };
+  // barda yer yoksa sondan başlayarak gizle (dolar hep kalır); telefonda satır kaydırılır, gizleme yok
+  const piyasaSigdir = () => {
+    const k = $("#piyasa"), l = [...k.querySelectorAll(".p-oge")];
+    for (const b of l) b.hidden = false;
+    if (matchMedia("(max-width: 900px)").matches) return;
+    for (let i = l.length - 1; i > 0 && k.scrollWidth > k.clientWidth + 1; i--) l[i].hidden = true;
+  };
+  addEventListener("resize", () => { clearTimeout(piyasaSigdir.z); piyasaSigdir.z = setTimeout(piyasaSigdir, 120); });
   let kurSekme = "doviz";
   const kurAc = (sekme = kurSekme) => {
     if (!kur) return;
