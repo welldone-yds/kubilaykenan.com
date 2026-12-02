@@ -571,7 +571,7 @@
     else if (e.key === "?") { $("#yardim").hidden = !$("#yardim").hidden; }
     else if (/^[0-9]$/.test(e.key) && V) { const l = ["one", ...V.kategoriler.map(k => k.id)]; const id = l[+e.key]; if (id) katSec(id); }
   });
-  $("#yardim-ac").addEventListener("click", () => { $("#yardim").hidden = false; });
+  $("#yardim-ac")?.addEventListener("click", () => { $("#yardim").hidden = false; });
   $("#yardim").addEventListener("click", e => { if (e.target === e.currentTarget || e.target.closest(".kapat")) $("#yardim").hidden = true; });
 
   /* ---------- telefonda alt sekme çubuğu (Habertürk düzeni) ---------- */
