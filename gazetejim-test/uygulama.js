@@ -59,7 +59,8 @@
   const okunan = new Set(oku("okunan", []));
   const durum = { kat: "one", gorunum: "kart",   // adressiz açılış hep Öne çıkanlar (Kenan 03.12.2026)
     takip: new Set(oku("takip", [])), ara: "", akisSinir: 120,
-    il: oku("il", ""), bolge: "" };
+    il: oku("il", ""), bolge: "",
+    kars: oku("kars", null) };
 
   /* 81 il → coğrafi bölge (Yerel Basın süzgeci) */
   const BOLGELER = {
@@ -472,7 +473,12 @@
         logo(k, "logo buyuk-logo"),
         el("div", {}, el("h2", {}, k.ad), el("p", {}, k.il ? k.il + " · " : "", k.katAd, m[0]?.t ? " · son manşet " + once(m[0].t) : "")),
         yildizDugme(k)),
-      el("a", { class: "git c-git", href: k.site, ...dis, style: katRenk(k.kat) }, alanAdi(k.site) + " sitesine git", ikon("dis-baglanti", "ik git-ik")),
+      el("div", { class: "c-dugmeler" },
+        el("a", { class: "git c-git", href: k.site, ...dis, style: katRenk(k.kat) }, alanAdi(k.site) + " sitesine git", ikon("dis-baglanti", "ik git-ik")),
+        el("button", { type: "button", class: "hap c-kars", onclick: () => {
+          const l = (durum.kars && durum.kars.length ? durum.kars : karsListe().map(x => x.id)).filter(id => id !== k.id);
+          durum.kars = [k.id, ...l].slice(0, 4); durum.gorunum = "karsilastir"; sakla("kars", durum.kars); cekmeceKapat(); adresYaz(true); ciz(); window.scrollTo({ top: 0 }); } },
+          ikon("degistir", "ik"), "Karşılaştır")),
       m.length ? el("ul", { class: "c-liste" }, m.map(h => el("li", {},
         h.g ? el("a", { href: h.u, ...dis, tabindex: "-1", "aria-hidden": "true" }, resim(h.g, "c-kucuk")) : null,
         el("div", {}, baglanti(h, "c-baslik", h.b),
@@ -493,6 +499,7 @@
         el("span", { class: "kat-ik", "aria-hidden": "true" }, ikon(KAT_IKON[k.id] || "gazeteler")), k.ad,
         k.kaynaklar ? el("span", { class: "sayi" }, String(k.kaynaklar.length)) : null));
     }
+    nav.append(el("span", { class: "sekme-cizgi", "aria-hidden": "true" }));
     sekmeSec();
   };
   const katSec = id => {
@@ -500,16 +507,21 @@
     adresYaz(true); sekmeSec(); ciz(); window.scrollTo({ top: 0, behavior: "smooth" });
   };
   const sekmeSec = () => {
-    const nav = $("#kategoriler");
-    for (const b of nav.children) {
+    const nav = $("#kategoriler"), cizgi = nav.querySelector(".sekme-cizgi");
+    for (const b of nav.querySelectorAll("button")) {
       const on = b.dataset.kat === durum.kat;
       b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
-      if (on) nav.scrollTo({ left: b === nav.firstElementChild ? 0 : b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2, behavior: "smooth" });
+      if (on) {
+        nav.scrollTo({ left: b === nav.firstElementChild ? 0 : b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2, behavior: "smooth" });
+        // 60fps/BeUI: tek gösterge seçilen sekmeye kayar (iOS eğrisi)
+        if (cizgi) { cizgi.style.transform = "translateX(" + (b.offsetLeft + 10) + "px)"; cizgi.style.width = Math.max(0, b.offsetWidth - 20) + "px"; }
+      }
     }
   };
+  addEventListener("resize", () => { if (V) sekmeSec(); });
   $("#kategoriler").addEventListener("keydown", e => {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
-    const l = [...$("#kategoriler").children], i = l.indexOf(document.activeElement);
+    const l = [...$("#kategoriler").querySelectorAll("button")], i = l.indexOf(document.activeElement);
     if (i < 0) return;
     e.preventDefault();
     const j = e.key === "Home" ? 0 : e.key === "End" ? l.length - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + l.length) % l.length;
@@ -526,6 +538,7 @@
     if (durum.kat !== "one") p.set("kat", durum.kat);
     if (durum.ara) p.set("q", durum.ara);
     if (durum.gorunum === "akis") p.set("g", "akis");
+    if (durum.gorunum === "karsilastir") { p.set("g", "karsilastir"); p.set("k", ((durum.kars && durum.kars.length) ? durum.kars : karsListe().map(x => x.id)).join(",")); }
     if (durum.kat === "yerel" && durum.il) p.set("il", durum.il);
     const yeni = p.toString() ? "#" + p.toString() : location.pathname + location.search;
     if (("#" + p.toString()) === location.hash || (!p.toString() && !location.hash)) return;
@@ -535,7 +548,8 @@
     const p = new URLSearchParams(location.hash.slice(1));
     // adreste olmayan değer varsayılana döner (geri tuşu boş adrese dönünce Öne çıkanlar · Gazeteler)
     durum.kat = p.has("kat") && V.kategoriler.some(k => k.id === p.get("kat")) ? p.get("kat") : "one";
-    durum.gorunum = p.get("g") === "akis" ? "akis" : "kart";
+    durum.gorunum = ["akis", "karsilastir"].includes(p.get("g")) ? p.get("g") : "kart";
+    if (p.get("k")) durum.kars = p.get("k").split(",").filter(id => V.haber[id] || kaynaklar().some(k => k.id === id)).slice(0, 4);
     durum.ara = p.get("q") || ""; $("#ara").value = durum.ara;
     durum.il = p.get("il") || (durum.kat === "yerel" ? oku("il", "") : durum.il);
     durum.akisSinir = 120;
@@ -579,6 +593,7 @@
     else if (e.key === "j") { e.preventDefault(); gez(1); }
     else if (e.key === "k") { e.preventDefault(); gez(-1); }
     else if (e.key === "g") { $('[data-gorunum="' + (durum.gorunum === "akis" ? "kart" : "akis") + '"]').click(); }
+    else if (e.key === "c") { $('[data-gorunum="karsilastir"]').click(); }
     else if (e.key === "?") { $("#yardim").hidden = !$("#yardim").hidden; }
     else if (/^[0-9]$/.test(e.key) && V) { const l = ["one", ...V.kategoriler.map(k => k.id)]; const id = l[+e.key]; if (id) katSec(id); }
   });
@@ -661,13 +676,62 @@
     }
   };
 
+  /* ---------- kaynak karşılaştırma (Ground News "Blindspot"un siyasi etiketsiz hâli) ----------
+     Seçilen 2–4 kaynak yan yana; satırlar: son 36 saatte en az 3 kaynağın yazdığı olaylar. Hücre: o kaynağın başlığı ya da "yazmadı". */
+  const VARSAYILAN_KARS = ["hurriyet", "sozcu", "sabah", "bbc-turkce"];
+  const karsListe = () => {
+    const tum = new Map(kaynaklar().map(k => [k.id, k]));
+    let l = (durum.kars || []).filter(id => tum.has(id));
+    if (!l.length) l = [...durum.takip].filter(id => tum.has(id)).slice(0, 4);
+    if (l.length < 2) l = [...new Set([...l, ...VARSAYILAN_KARS.filter(id => tum.has(id))])].slice(0, 4);
+    durum.kars = l;
+    return l.map(id => tum.get(id));
+  };
+  const karsKaydet = () => { sakla("kars", durum.kars); adresYaz(false); ciz(); };
+  const karsilastir = alan => {
+    const sec = karsListe();
+    const olaylar = K.filter(k => k.n >= 3).slice(0, 30);
+    const yazdi = (k, kay) => k.l.filter(h => h.k.id === kay.id).sort((a, b) => a.t - b.t)[0];
+    const kapsama = sec.map(kay => olaylar.filter(k => yazdi(k, kay)).length);
+    $("#alt-baslik").textContent = olaylar.length + " ortak olay · en az 3 kaynağın yazdığı, son 36 saat";
+    const ekle = el("select", { class: "kars-ekle", "aria-label": "Karşılaştırmaya kaynak ekle", disabled: sec.length >= 4,
+      onchange: e => { if (e.target.value) { durum.kars = [...durum.kars, e.target.value].slice(0, 4); karsKaydet(); } } },
+      el("option", { value: "" }, sec.length >= 4 ? "En çok 4 kaynak" : "+ Kaynak ekle"),
+      V.kategoriler.map(kat => el("optgroup", { label: kat.ad },
+        kat.kaynaklar.filter(k => V.haber[k.id] && !durum.kars.includes(k.id)).map(k => el("option", { value: k.id }, k.ad + (k.il ? " (" + k.il + ")" : ""))))));
+    alan.append(
+      el("div", { class: "kars-ust kutu" },
+        el("div", { class: "kars-secili" }, sec.map((kay, i) => el("span", { class: "kars-cip", style: katRenk(kay.kat) },
+          logo(kay, "logo mini"), el("b", {}, kay.ad),
+          el("span", { class: "kars-oran" }, kapsama[i] + "/" + olaylar.length),
+          sec.length > 2 ? el("button", { type: "button", class: "kars-cikar", "aria-label": kay.ad + " karşılaştırmadan çıkar",
+            onclick: () => { durum.kars = durum.kars.filter(id => id !== kay.id); karsKaydet(); } }, ikon("kapat")) : null)),
+          ekle),
+        el("p", { class: "kars-not" }, "Her satır, en az üç kaynağın yazdığı bir olay. Boş hücre: o kaynak bu olayı (henüz) yazmadı. Sayı: seçilen kaynağın kaç olayı yazdığı.")),
+      olaylar.length ? el("div", { class: "kars-tablo", style: "--sutun:" + sec.length, role: "table", "aria-label": "Kaynak karşılaştırma" },
+        el("div", { class: "kars-satir kars-baslik", role: "row" },
+          el("span", { role: "columnheader" }, "Olay"),
+          sec.map(kay => el("span", { role: "columnheader", style: katRenk(kay.kat) }, logo(kay, "logo mini"), kay.ad))),
+        olaylar.map(k => el("div", { class: "kars-satir", role: "row" },
+          el("button", { type: "button", class: "kars-olay", role: "rowheader", onclick: () => kumeAc(k) },
+            el("b", {}, k.temsil.b), el("span", {}, k.n + " kaynak · " + once(k.son))),
+          sec.map(kay => { const h = yazdi(k, kay);
+            return h ? el("div", { class: "kars-hucre", role: "cell" }, baglanti(h, "kars-baslik-a", h.b), el("time", {}, saat(new Date(h.t * 1000)) + (h === k.ilk ? " · ilk" : "")))
+                     : el("div", { class: "kars-hucre yok", role: "cell" }, el("span", {}, "yazmadı")); }))))
+        : el("div", { class: "bos" }, el("p", {}, "Şu an üç ve daha çok kaynağın yazdığı olay yok.")));
+  };
+
   /* ---------- çiz ---------- */
   const ciz = () => {
     for (const b of $$("[data-gorunum]")) b.setAttribute("aria-pressed", b.dataset.gorunum === durum.gorunum);
     altSekme();
     const alan = $("#icerik"), ustAlan = $("#ust-alan");
     alan.textContent = ""; ustAlan.textContent = "";
-    alan.className = durum.gorunum === "akis" ? "akis-alani" : "izgara-alani";
+    alan.className = durum.gorunum === "akis" ? "akis-alani" : durum.gorunum === "karsilastir" ? "kars-alani" : "izgara-alani";
+    if (durum.gorunum === "karsilastir") {
+      $("#baslik").textContent = "Kaynak karşılaştırma"; $("#baslik").parentElement.style.cssText = "";
+      ozetYaz(); karsilastir(alan); return;
+    }
     const sec = secilenKaynaklar();
     const kat = V.kategoriler.find(k => k.id === durum.kat);
     const h1 = $("#baslik");
@@ -1032,12 +1096,22 @@
     $("#kunye-satir").textContent = toplamKaynak + " gazete, kanal ve site · " + K.filter(k => k.n >= 3).length + " ortak olay";
     seritCiz();
     altBilgi();
+    cevrimdisiYaz();
   };
+  let cevrimdisi = false;
   const getir = async () => {
     const y = await fetch("veri.json?v=" + Math.floor(Date.now() / 300000), { cache: "no-cache" });
     if (!y.ok) throw new Error(y.status);
+    cevrimdisi = y.headers.get("x-gj-onbellek") === "1";   // servis çalışanı ağ yokken önbellekten verdi
     return y.json();
   };
+  const cevrimdisiYaz = () => {
+    document.body.classList.toggle("cevrimdisi", cevrimdisi || !navigator.onLine);
+    if (V && (cevrimdisi || !navigator.onLine)) $("#kunye-satir").textContent = "Çevrimdışı · " + gunAdi(new Date(V.guncel * 1000)).toLocaleLowerCase("tr") + " " + saat(new Date(V.guncel * 1000)) + " verisi";
+  };
+  addEventListener("offline", cevrimdisiYaz);
+  addEventListener("online", () => { cevrimdisi = false; document.body.classList.remove("cevrimdisi"); if (V) veriKur(V); });
+  if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(() => {}));
   // ziyaret saati sayfa kapanırken yazılır: yenileyince "yeni" işaretleri kaybolmaz
   const ziyaretYaz = () => { if (V) sakla("son-ziyaret", Math.max(V.guncel, Math.floor(Date.now() / 1000) - 60)); };
   addEventListener("pagehide", ziyaretYaz);

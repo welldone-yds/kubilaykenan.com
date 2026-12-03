@@ -8,8 +8,13 @@
 <meta name="description" content="Gazetejim için yeniden tasarım denemesi: Türkiye ve dünya basınının son manşetleri tek sayfada; aynı olayı yazan kaynaklar bir arada. Geçici test sayfası.">
 <meta name="theme-color" content="#E30A17">
 <link rel="icon" href="simge.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="simge-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gazetejim">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="/fontlar/fontlar.css">
-<link rel="stylesheet" href="stil.css?v=13">
+<link rel="stylesheet" href="stil.css?v=14">
 </head>
 <body class="yukleniyor">
 <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -58,6 +63,7 @@
       <div class="segment" role="group" aria-label="Görünüm">
         <button type="button" data-gorunum="kart" aria-pressed="true">Gazeteler</button>
         <button type="button" data-gorunum="akis" aria-pressed="false">Akış</button>
+        <button type="button" data-gorunum="karsilastir" aria-pressed="false">Karşılaştır</button>
       </div>
     </div>
   </div>
@@ -113,6 +119,7 @@
       <dt><kbd>/</kbd></dt><dd>Aramaya geç</dd>
       <dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Sonraki / önceki manşet</dd>
       <dt><kbd>g</kbd></dt><dd>Gazeteler ⇄ Akış</dd>
+      <dt><kbd>c</kbd></dt><dd>Kaynak karşılaştırma</dd>
       <dt><kbd>0</kbd>–<kbd>9</kbd></dt><dd>Kategori seç (0: Öne çıkanlar)</dd>
       <dt><kbd>Esc</kbd></dt><dd>Kapat / aramayı temizle</dd>
       <dt><kbd>?</kbd></dt><dd>Bu pencere</dd>
@@ -129,6 +136,6 @@
 </nav>
 
 <div class="duyuru" id="duyuru" role="status" hidden></div>
-<script src="uygulama.js?v=13" defer></script>
+<script src="uygulama.js?v=14" defer></script>
 </body>
 </html>

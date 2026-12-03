@@ -914,3 +914,67 @@ h1 { font-weight: 750; font-size: 28px; }
 }
 
 .p-oge[hidden] { display: none !important; }
+
+/* =====================================================================
+   03.12.2026: kayan sekme göstergesi, kaynak KARŞILAŞTIRMA, çevrimdışı, küçük cila
+   ===================================================================== */
+.kategoriler { position: relative; }
+.kategoriler button::after, .kategoriler button:hover::after { display: none; }
+.sekme-cizgi { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; border-radius: 3px 3px 0 0; background: #fff; pointer-events: none;
+  transition: transform .28s cubic-bezier(.32,.72,0,1), width .28s cubic-bezier(.32,.72,0,1); }
+@media (prefers-reduced-motion: reduce) { .sekme-cizgi { transition: none; } }
+/* gündem listesinde kaynak adları tek satır */
+.diger-adlar { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+/* kartlarda küçük görsel: gri kutu yok, yüklenince belirsin */
+.diger .kucuk-resim, .c-kucuk, .akis-resim { background: transparent; }
+
+/* karşılaştırma */
+.segment button { white-space: nowrap; }
+.kars-alani { display: grid; gap: 14px; }
+.kars-ust { display: grid; gap: 10px; }
+.kars-secili { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.kars-cip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 6px 5px 5px; border-radius: 999px; background: #F5F5F7;
+  box-shadow: inset 0 0 0 1px var(--cizgi); font-size: 13.5px; }
+.kars-cip .logo.mini { width: 26px; height: 26px; }
+.kars-oran { font: 650 11.5px/1 var(--sans); color: var(--soluk); background: #fff; border-radius: 999px; padding: 4px 7px; }
+.kars-cikar { width: 24px; height: 24px; border: 0; border-radius: 50%; background: none; display: grid; place-items: center; color: var(--soluk); }
+.kars-cikar svg.ik { width: 14px; height: 14px; }
+.kars-cikar:hover { background: #E5E5EA; color: var(--metin); }
+.kars-ekle { height: 38px; border-radius: 999px; border: 1px dashed #C7C7CC; background: #fff; padding: 0 14px; font: 600 13.5px/1 var(--sans); color: var(--metin-2); cursor: pointer; }
+.kars-ekle:disabled { opacity: .5; cursor: default; }
+.kars-not { margin: 0; font-size: 12.5px; color: var(--soluk); }
+.kars-tablo { background: #fff; border-radius: 18px; box-shadow: var(--golge); overflow-x: auto; }
+.kars-satir { display: grid; grid-template-columns: minmax(240px, 1.3fr) repeat(var(--sutun), minmax(180px, 1fr)); min-width: calc(240px + var(--sutun) * 180px); }
+.kars-satir + .kars-satir { border-top: 1px solid #EDEDF0; }
+.kars-satir > * { padding: 12px 14px; min-width: 0; }
+.kars-satir > * + * { border-left: 1px solid #F2F2F5; }
+.kars-baslik { position: sticky; top: 0; background: #FAFAFC; font: 700 12px/1 var(--sans); color: var(--metin-2); z-index: 1; }
+.kars-baslik span { display: flex; align-items: center; gap: 7px; }
+.kars-baslik .logo.mini { width: 20px; height: 20px; box-shadow: 0 0 0 1px var(--cizgi); }
+.kars-olay { border: 0; background: none; text-align: left; display: grid; gap: 5px; align-content: start; }
+.kars-olay b { font: 650 14.5px/1.32 var(--sans); }
+.kars-olay span { font-size: 12px; color: var(--soluk); }
+.kars-olay:hover b { color: var(--kirmizi); }
+.kars-hucre { display: grid; gap: 5px; align-content: start; }
+.kars-baslik-a { font: 500 13.5px/1.36 var(--sans); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.kars-baslik-a:hover { color: var(--kirmizi); }
+.kars-hucre time { font-size: 11.5px; color: var(--soluk); font-variant-numeric: tabular-nums; }
+.kars-hucre.yok { background: repeating-linear-gradient(135deg, #FAFAFC 0 8px, #F4F4F7 8px 16px); }
+.kars-hucre.yok span { font: 600 12px/1 var(--sans); color: #AEAEB2; }
+.c-dugmeler { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 16px 0 8px; }
+.c-dugmeler .c-git { margin: 0; }
+.c-kars { display: inline-flex; align-items: center; gap: 6px; }
+.c-kars svg.ik { width: 15px; height: 15px; }
+
+/* çevrimdışı */
+body.cevrimdisi .kunye-satir { color: #FFE08A; }
+body.cevrimdisi .son-dakika { opacity: .6; }
+
+@media (max-width: 600px) {
+  .bolum-sag .segment { width: 100%; }
+  .bolum-sag .segment button { flex: 1; padding: 8px 6px; }
+  .bolum-sag { width: 100%; }
+}
+
+/* 03.12.2026: tek satırlık kaynak adları ızgara hücresini genişletmesin (telefonda sayfa taşıyordu) */
+.gundem-alt > *, .gundem-bilgi > *, .olay-listesi, .olay-listesi li, .olay-listesi button, .ol-metin { min-width: 0; }
