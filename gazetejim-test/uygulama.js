@@ -57,7 +57,8 @@
   const ONCEKI = oku("son-ziyaret", 0);
   const okunmadiMi = t => ONCEKI && t && t > ONCEKI;
   const okunan = new Set(oku("okunan", []));
-  const durum = { kat: oku("kat", "one"), gorunum: oku("gorunum", "kart"), takip: new Set(oku("takip", [])), ara: "", akisSinir: 120,
+  const durum = { kat: "one", gorunum: "kart",   // adressiz açılış hep Öne çıkanlar (Kenan 03.12.2026)
+    takip: new Set(oku("takip", [])), ara: "", akisSinir: 120,
     il: oku("il", ""), bolge: "" };
 
   /* 81 il → coğrafi bölge (Yerel Basın süzgeci) */
@@ -362,7 +363,7 @@
     el("div", { class: "serit" }, liste.map(k => el("button", { type: "button", style: katRenk(k.kat), title: k.ad, onclick: () => kaynakAc(k) },
       el("span", { class: "halka" + (yeniMi45((manset(k.id)[0] || {}).t) ? " yeni" : "") },
         k.logo ? el("img", { src: k.logo, alt: "" }) : el("span", { class: "harf" }, harf(k))),
-      el("span", { class: "s-ad" }, k.ad)))));
+      el("span", { class: "s-isim" }, k.ad)))));
 
   /* ---------- kart ---------- */
   const kumeRozeti = h => {
@@ -377,7 +378,7 @@
     const ust = el("header", { class: "kart-ust" },
       el("button", { type: "button", class: "logo-dugme", onclick: () => kaynakAc(k), "aria-label": k.ad + " manşetleri" }, logo(k)),
       el("div", { class: "kart-kimlik" },
-        el("button", { type: "button", class: "kart-ad", onclick: () => kaynakAc(k) }, vurgula(k.ad)),
+        el("button", { type: "button", class: "kart-isim", onclick: () => kaynakAc(k) }, vurgula(k.ad)),
         el("div", { class: "kart-alt" },
           k.il ? el("span", { class: "cip il" }, k.il) : el("span", { class: "cip" }, k.katAd),
           m.length && m[0].t ? zaman(m[0].t) : null)),
@@ -540,6 +541,16 @@
     durum.akisSinir = 120;
   };
   window.addEventListener("popstate", () => { if (!V) return; adresOku(); sakla("kat", durum.kat); sakla("gorunum", durum.gorunum); sekmeSec(); ciz(); });
+
+  /* logo: her zaman Öne çıkanlar · Gazeteler (Kenan 03.12.2026) */
+  $(".marka").addEventListener("click", e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // yeni sekmede açma serbest
+    e.preventDefault();
+    if (!V) return;
+    cekmeceKapat();
+    durum.gorunum = "kart"; sakla("gorunum", "kart");
+    katSec("one");
+  });
 
   /* ---------- arama ---------- */
   let zam;
@@ -795,7 +806,7 @@
     k.append(...UST_SIRA.map(([kod, etiket]) => kurBul(kod) && [kurBul(kod), etiket]).filter(Boolean).map(([x, etiket]) =>
       el("button", { type: "button", class: "p-oge" + (x.deg > 0 ? " art" : x.deg < 0 ? " az" : ""), onclick: () => kurAc(x.tur),
         title: x.ad + ": " + sayi(x.satis, basamak(x.satis)) + (x.deg != null ? " (" + (x.deg > 0 ? "+" : "") + sayi(x.deg, 2) + "%)" : "") },
-        el("span", { class: "p-ad" }, etiket, el("i", { "aria-hidden": "true" }, ok(x.deg))),
+        el("span", { class: "p-isim" }, etiket, el("i", { "aria-hidden": "true" }, ok(x.deg))),
         el("b", {}, sayi(x.satis, basamak(x.satis))))));
     k.hidden = false;
     piyasaSigdir();
@@ -822,7 +833,7 @@
       liste.append(l.length ? el("table", { class: "kur-tablo" },
         el("thead", {}, el("tr", {}, el("th", {}, ""), el("th", {}, "Alış"), el("th", {}, "Satış"), el("th", {}, "Değişim"))),
         el("tbody", {}, l.map(x => el("tr", {},
-          el("th", {}, el("span", { class: "kur-ad" }, el("b", {}, x.ad), x.tur === "doviz" ? el("em", {}, x.k) : null)),
+          el("th", {}, el("span", { class: "kur-isim" }, el("b", {}, x.ad), x.tur === "doviz" ? el("em", {}, x.k) : null)),
           el("td", {}, x.alis ? sayi(x.alis, basamak(x.alis)) : "—"),
           el("td", {}, el("b", {}, sayi(x.satis, basamak(x.satis)))),
           el("td", {}, degisimCip(x)))))) : el("p", { class: "c-bos" }, "Eşleşen yok."));
@@ -958,7 +969,7 @@
         const mn = hava.g.temperature_2m_min[i], mx = hava.g.temperature_2m_max[i], yag = hava.g.precipitation_probability_max?.[i];
         return el("li", {},
           el("span", { class: "hg-gun" }, i === 0 ? "Bugün" : i === 1 ? "Yarın" : GUN[g.getDay()]),
-          havaIkon(gtur), el("span", { class: "hg-ad" }, gad, yag >= 30 ? el("em", {}, " · %" + yag) : null),
+          havaIkon(gtur), el("span", { class: "hg-isim" }, gad, yag >= 30 ? el("em", {}, " · %" + yag) : null),
           el("span", { class: "hg-min" }, Math.round(mn) + "°"),
           el("span", { class: "hg-bar" }, el("i", { style: "--a:" + ((mn - tumMin) / aralik).toFixed(3) + ";--b:" + ((mx - tumMin) / aralik).toFixed(3) })),
           el("span", { class: "hg-max" }, Math.round(mx) + "°"));
@@ -991,7 +1002,7 @@
     k.textContent = "";
     k.append(el("div", { class: "kutu-ust" }, el("h2", {}, ikon("borsa", "ik h2-ik"), "Piyasalar"), el("button", { type: "button", class: "kutu-bag", onclick: () => kurAc("doviz") }, "Tümü ve çevirici →")),
       el("ul", { class: "mini-kur" }, l.map(x => el("li", {}, el("button", { type: "button", class: x.deg > 0 ? "art" : x.deg < 0 ? "az" : "", onclick: () => kurAc(x.tur) },
-        el("span", { class: "mk-ad" }, x.ad), el("b", {}, sayi(x.satis, basamak(x.satis))),
+        el("span", { class: "mk-isim" }, x.ad), el("b", {}, sayi(x.satis, basamak(x.satis))),
         x.deg == null ? null : el("span", { class: "mk-deg" }, ikon(x.deg >= 0 ? "artis" : "azalis", "ik mk-ik"), "%" + sayi(Math.abs(x.deg), 2)))))),
       el("p", { class: "kutu-dip" }, kur.kaynak + " · " + saat(new Date(kur.zaman * 1000))));
   };
