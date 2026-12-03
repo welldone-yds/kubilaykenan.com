@@ -978,3 +978,15 @@ body.cevrimdisi .son-dakika { opacity: .6; }
 
 /* 03.12.2026: tek satırlık kaynak adları ızgara hücresini genişletmesin (telefonda sayfa taşıyordu) */
 .gundem-alt > *, .gundem-bilgi > *, .olay-listesi, .olay-listesi li, .olay-listesi button, .ol-metin { min-width: 0; }
+
+/* =====================================================================
+   YENİ LOGO (03.12.2026, Kenan taslak 3'ü seçti): manşet satırlarından G, sağ kol J'nin kancası; "gazetejim" Inter 800 küçük harf
+   ===================================================================== */
+.marka { display: flex; align-items: center; color: #fff; font: inherit; letter-spacing: 0; gap: 0; }
+.m-logo { height: 36px; width: auto; display: block; fill: currentColor; stroke: none; }
+.marka .m-simge { display: none; }
+.gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.kunye-satir { padding-left: 46px; }
+.ab-dev { font-family: var(--sans); font-weight: 800; letter-spacing: -.055em; text-transform: lowercase; }
+@media (max-width: 900px) { .m-logo { height: 31px; } .kunye-satir { padding-left: 40px; } }
+@media (max-width: 600px) { .m-logo { height: 28px; } }

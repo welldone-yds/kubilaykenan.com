@@ -1,7 +1,7 @@
 // Gazetejim servis çalışanı (03.12.2026): ana ekrana kurulabilir, çevrimdışı son veriyi gösterir.
 // Kapsam yalnız /gazetejim-test/ (sitenin kök sw.js'inden önce gelir; veri.json?v=… kopyaları birikmez).
-const KAP = "gj-v14";
-const KABUK = ["./", "stil.css?v=14", "uygulama.js?v=14", "simge.svg", "manifest.webmanifest", "Newsreader-latin.woff2", "Newsreader-latin-ext.woff2"];
+const KAP = "gj-v15";
+const KABUK = ["./", "stil.css?v=15", "uygulama.js?v=15", "simge.svg", "manifest.webmanifest", "Newsreader-latin.woff2", "Newsreader-latin-ext.woff2"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(KAP).then(c => c.addAll(KABUK)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith("gj-") && k !== KAP).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
