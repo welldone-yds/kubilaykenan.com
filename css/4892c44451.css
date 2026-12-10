@@ -403,3 +403,151 @@ body:has(.koyu) .dil-sec a[aria-current] { background: var(--yazi); color: var(-
   .dil-sec a { padding: 5px 7px; min-width: 28px; }
 }
 @media print { .uy-ust, .sahne, .galeri-sar, .son-b, .diger-b { display: none; } .js [data-gor] { opacity: 1; transform: none; } }
+
+/* =====================================================================================================================
+   SIVI CAM (10.12.2026, Kenan: "design bookmark'tan faydalanıp uygulama sayfalarını liquid glass tarzında geliştir").
+   İlham: Liquid Glass UI (yüzen hap menü, kenar kırılması), Dribbble'da sıvı cam uygulama siteleri (renkli ışık lekesi
+   üstünde cam kart, parlak üst kenar). İlke 09.12.2026 turuyla aynı: cam gezinme katmanında ve yüzen öğelerde; içerik
+   kartları (kisi, iz, sss) düz kalır. Cam tarifi tema değişkenlerinden türediği için her uygulamanın rengine bürünür.
+   uy.js html.sivi + .uy-cam ekler; betik ya da backdrop-filter yoksa sayfa eski buzlu şeridiyle kalır.
+   ===================================================================================================================== */
+:root {
+  --cam-ust: color-mix(in srgb, var(--kart) 70%, transparent);
+  --cam-alt: color-mix(in srgb, var(--kart) 42%, transparent);
+  --cam-isik: rgba(255,255,255,.95); --cam-ic: rgba(255,255,255,.42);
+  --cam-kenar1: color-mix(in srgb, var(--vurgu2, var(--vurgu)) 62%, transparent);
+  --cam-kenar2: color-mix(in srgb, var(--vurgu) 32%, transparent);
+  --cam-dis: 0 0 0 1px rgba(0,0,0,.06), 0 16px 36px -8px rgba(0,0,0,.2), 0 3px 8px rgba(0,0,0,.06);
+  --cam-suz: blur(18px) saturate(1.9);
+}
+body:has(.koyu) { --cam-isik: rgba(255,255,255,.2); --cam-ic: rgba(255,255,255,.07);
+  --cam-dis: 0 0 0 1px rgba(255,255,255,.06), 0 18px 40px -8px rgba(0,0,0,.75); }
+
+/* ortak cam gövdesi */
+.uy-cam, .uy-dok-cam, .yuzen, .gal-dug, .anlati-etiket, .anlati-nokta, .cip, .hub .ilkeler li {
+  background: linear-gradient(180deg, var(--cam-ust), var(--cam-alt)); border: 0;
+  -webkit-backdrop-filter: var(--cam-suz); backdrop-filter: var(--cam-suz);
+  box-shadow: inset 0 1px 0 var(--cam-isik), inset 0 0 0 1px var(--cam-ic),
+    inset 0 -12px 18px -14px color-mix(in srgb, var(--vurgu) 26%, transparent), var(--cam-dis); }
+/* ışık kenarı: sol üstte ikinci vurgu, sağ altta ana vurgu rengiyle kıl çizgi (camın ışığı kırdığı yer) */
+.uy-cam::after, .uy-dok-cam::after, .yuzen::after, .anlati-etiket::after, .hub .ilkeler li::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(135deg, var(--cam-kenar1), transparent 26%, transparent 74%, var(--cam-kenar2));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.cip { box-shadow: inset 0 1px 0 var(--cam-isik), inset 0 0 0 1px var(--cam-ic), 0 0 0 1px rgba(0,0,0,.05), 0 6px 16px -8px rgba(0,0,0,.18); }
+
+/* (1) üst şerit: kayınca içeriğin üstünde yüzen cam hap. Cam ayrı öğe (.uy-cam); şeridin kendisi süzgeçsiz kalır. */
+html.sivi .uy-ust, html.sivi .uy-ust.golge { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: transparent; }
+html.sivi .uy-ust::before { content: ""; position: absolute; inset: 0 0 -18px; z-index: -2; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: linear-gradient(180deg, var(--zemin) 8%, color-mix(in srgb, var(--zemin) 62%, transparent) 56%, transparent); }
+html.sivi .uy-ust.golge::before { opacity: 1; }
+.uy-cam { position: absolute; z-index: -1; inset: 7px max(8px, calc(50% - 582px)); border-radius: 25px; pointer-events: none; opacity: 0;
+  transform: translateY(-6px) scaleX(1.02); transition: opacity .3s, transform .5s cubic-bezier(.3, 1.3, .4, 1); }
+.uy-ust.golge .uy-cam { opacity: 1; transform: none; }
+/* Chromium masaüstü: kenarda kırılma (uy.js SVG haritasını üretir, --kirilma verir) */
+.uy-cam.kirik { background: linear-gradient(180deg, color-mix(in srgb, var(--kart) 78%, transparent), color-mix(in srgb, var(--kart) 60%, transparent));
+  backdrop-filter: var(--kirilma) blur(5px) saturate(1.8); }
+/* bölüm hapı artık mercek: parlak üst kenar, altında gölge; yer değiştirirken esner */
+.uy-nav .hap { background: linear-gradient(180deg, color-mix(in srgb, var(--kart) 97%, transparent), color-mix(in srgb, var(--vurgu) 13%, var(--kart)));
+  box-shadow: inset 0 1px 0 var(--cam-isik), inset 0 -1px 0 color-mix(in srgb, var(--vurgu2, var(--vurgu)) 42%, transparent),
+    0 0 0 1px rgba(0,0,0,.05), 0 5px 14px -4px rgba(0,0,0,.18); }
+body:has(.koyu) .uy-nav .hap { background: linear-gradient(180deg, color-mix(in srgb, var(--vurgu) 30%, var(--kart)), color-mix(in srgb, var(--vurgu) 14%, var(--kart))); }
+.uy-nav .hap.kayiyor { animation: uy-esne .5s ease; }
+@keyframes uy-esne { 35% { scale: 1.12 .88; } 70% { scale: .98 1.04; } }
+.uy-nav a:hover { background: none; }
+
+/* (2) giriş: telefonların arkasında süzülen iki renk lekesi (camın kıracağı ışık) + cam yüzen kartlar */
+.isik::before, .isik::after, .hub-giris::before, .hub-giris::after { content: ""; position: absolute; border-radius: 50%; filter: blur(72px); pointer-events: none; }
+.isik::before { width: 420px; height: 420px; left: max(-140px, calc(50% - 540px)); top: 4%; background: var(--vurgu); opacity: .2;
+  animation: suzul 16s ease-in-out infinite alternate; }
+.isik::after { width: 380px; height: 380px; right: max(-140px, calc(50% - 560px)); top: 36%; background: var(--vurgu2, var(--vurgu)); opacity: .26;
+  animation: suzul 19s ease-in-out infinite alternate-reverse; }
+/* koyu temada lekeler daha kısık: siyah zeminde renk çok öne çıkıyor */
+.koyu .isik::before { opacity: .12; } .koyu .isik::after { opacity: .13; }
+@keyframes suzul { to { translate: 64px 42px; scale: 1.16; } }
+.yuzen { border-radius: 22px; }
+.ik-yuzen { box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 6px 12px -6px var(--vurgu); }
+/* kartlar hafifçe süzülür; uy.js fareye göre --px/--py verir (−1…1), her kart ayrı derinlikte kayar */
+.js .yuzen { animation: yuz 6s ease-in-out infinite alternate; }
+.js .y2 { --pk: -20px; animation-duration: 7.5s; animation-delay: -2s; }
+.js .y3 { --pk: 10px; animation-delay: -4s; }
+@keyframes yuz {
+  from { translate: calc(var(--px, 0) * var(--pk, 16px)) calc(var(--py, 0) * 10px - 5px); }
+  to { translate: calc(var(--px, 0) * var(--pk, 16px)) calc(var(--py, 0) * 10px + 6px); } }
+
+/* mağaza düğmesi: parlak üst kenar + üzerine gelince geçen ışık */
+.dug-magaza { position: relative; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,.24); }
+.dug-magaza:not(.pasif)::after { content: ""; position: absolute; inset: 0; pointer-events: none; translate: -130% 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.3) 50%, transparent 65%); transition: translate .7s ease; }
+.dug-magaza:not(.pasif):hover::after { translate: 130% 0; }
+.dug-magaza:not(.pasif):hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 12px 24px -12px rgba(0,0,0,.45); }
+
+/* (3) anlatı: telefonun yanında bulunulan özelliğin cam etiketi, altında cam nokta kapsülü */
+.anlati-etiket { display: none; }
+@media (min-width: 961px) {
+  .js .anlati-etiket { position: absolute; z-index: 3; left: -24px; top: 30px; display: inline-flex; align-items: center; gap: 9px;
+    padding: 9px 16px 9px 12px; border-radius: 99px; font-size: 13.5px; font-weight: 700; letter-spacing: -.005em; white-space: nowrap; }
+  .anlati-etiket i { width: 8px; height: 8px; border-radius: 50%; background: var(--vurgu); box-shadow: 0 0 0 4px color-mix(in srgb, var(--vurgu) 22%, transparent); }
+  .anlati-etiket.degis b { animation: et-degis .45s cubic-bezier(.2, .7, .2, 1); }
+  .anlati-nokta { width: fit-content; margin: 16px auto 0; padding: 8px 12px; border-radius: 99px; }
+  .anlati-nokta i { background: color-mix(in srgb, var(--yazi) 18%, transparent); }
+}
+@keyframes et-degis { from { opacity: 0; translate: 0 7px; filter: blur(3px); } }
+
+/* (4) sayı bandı: koyu zeminde süzülen iki ışık, üstünde cam karolar */
+.sayilar { position: relative; overflow: hidden; isolation: isolate; }
+.sayilar::before, .sayilar::after { content: ""; position: absolute; z-index: -1; width: min(46vw, 560px); aspect-ratio: 1; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+.sayilar::before { left: -8%; top: -60%; background: var(--vurgu2, var(--vurgu)); opacity: .28; animation: suzul 17s ease-in-out infinite alternate; }
+.sayilar::after { right: -6%; bottom: -75%; background: color-mix(in srgb, var(--vurgu) 72%, #fff); opacity: .3; animation: suzul 21s ease-in-out infinite alternate-reverse; }
+.sayilar dl { gap: 16px; }
+.sayilar dl > div { padding: 24px 22px 22px; border-left: 0; border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.05));
+  -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.34), inset 0 0 0 1px rgba(255,255,255,.09), 0 18px 40px -18px rgba(0,0,0,.5); }
+
+/* (5) son çağrı: cam çerçeve + köşede cam baloncuk */
+.son { box-shadow: inset 0 1px 0 rgba(255,255,255,.36), inset 0 0 0 1px rgba(255,255,255,.1), 0 30px 60px -30px color-mix(in srgb, var(--vurgu) 70%, #000); }
+.son::after { content: ""; position: absolute; width: 340px; aspect-ratio: 1; right: -90px; bottom: -150px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 34% 28%, rgba(255,255,255,.34), rgba(255,255,255,.05) 62%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 0 0 1px rgba(255,255,255,.12); animation: suzul 15s ease-in-out infinite alternate-reverse; }
+.son .dugmeler { position: relative; }
+
+/* (6) telefonda yüzen cam indirme çubuğu: giriş düğmesi ekrandan çıkınca alttan gelir, son çağrı ve alt bilgide çekilir (uy.js) */
+.uy-dok { display: none; }
+@media (max-width: 720px) {
+  .js .uy-dok { position: fixed; z-index: 60; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 11px;
+    padding: 8px 9px; border-radius: 27px; translate: 0 calc(100% + 40px); visibility: hidden;
+    transition: translate .55s cubic-bezier(.3, 1.25, .4, 1), visibility 0s .55s; }
+  .js .uy-dok.acik { translate: 0 0; visibility: visible; transition-delay: 0s; }
+  .uy-dok-cam { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; }
+  .uy-dok img { width: 44px; height: 44px; flex: none; border-radius: 22.5%; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+  .uy-dok-ad { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.22; }
+  .uy-dok-ad b { font-size: 15px; letter-spacing: -.01em; }
+  .uy-dok-ad small { font-size: 12px; color: var(--soluk); }
+  .uy-dok-ad b, .uy-dok-ad small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .uy-dok .dug-magaza.kucuk { flex: none; border-radius: 19px; padding: 9px 15px 9px 12px; }
+  .uy-cam { inset: 6px 8px; border-radius: 23px; }
+}
+
+/* (7) uygulamalar sayfası: girişte iki ışık, ilkeler cam karo */
+.hub-giris::before { width: 440px; height: 440px; left: max(-160px, calc(50% - 620px)); top: 4%; background: #D8B229; opacity: .2; animation: suzul 18s ease-in-out infinite alternate; }
+.hub-giris::after { width: 400px; height: 400px; right: max(-160px, calc(50% - 620px)); top: 14%; background: #A84660; opacity: .15; animation: suzul 21s ease-in-out infinite alternate-reverse; }
+.hub .ilkeler li { position: relative; border-radius: 20px; }
+.hub-giris { -webkit-mask-image: linear-gradient(#000 calc(100% - 90px), transparent); mask-image: linear-gradient(#000 calc(100% - 90px), transparent); padding-bottom: 60px; }
+
+/* camsız ya da sade görünüm isteyenler */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --cam-ust: color-mix(in srgb, var(--kart) 97%, transparent); --cam-alt: color-mix(in srgb, var(--kart) 94%, transparent); }
+  .sayilar dl > div { background: rgba(255,255,255,.12); }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root { --cam-ust: var(--kart); --cam-alt: var(--kart); --cam-suz: none; }
+  .sayilar dl > div { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255,255,255,.14); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .isik::before, .isik::after, .hub-giris::before, .hub-giris::after, .sayilar::before, .sayilar::after, .son::after, .js .yuzen, .uy-nav .hap.kayiyor, .anlati-etiket.degis b { animation: none; }
+  .uy-cam { transform: none; transition: opacity .2s; }
+  .js .uy-dok { transition: none; }
+  .dug-magaza::after { display: none; }
+}
+@media print { .uy-dok { display: none !important; } }
