@@ -12,7 +12,7 @@
 <meta property="og:title" content="Yanlışlarım"><meta property="og:description" content="Hata defteri: testlerde ve oyunlarda yanlış yaptığın soru ve kelimeleri aralıklı tekrarla yeniden çöz. Ücretsiz, üyeliksiz; kayıtlar tarayıcında.">
 <meta property="og:image" content="https://kubilaykenan.com/og.png?v=c75e2815"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fontlar/Inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fontlar/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/8350a631ff.css">
+<link rel="stylesheet" href="/css/4b593907df.css">
 <style>
 /* Well-Done maskotu (maskot.svg) kıpırtıları: ana sayfa, düello ve seviye testi ortak. Kapsayıcıya .selam / .ucuyor eklenir. */
 /* maskot kıpırtıları: göz kırpma, püskül, kep, el sallama, hafif süzülme */
@@ -195,7 +195,9 @@
 .oy-menu button { text-align: left; border: 1px solid #F1DCE1; background: #fff; border-radius: 22px; padding: 20px; cursor: pointer; font: 500 14px/1.45 var(--font-sans); color: var(--muted);
   box-shadow: 0 10px 26px rgba(168, 70, 96, .08); transition: transform .2s; min-height: 140px; display: flex; flex-direction: column; gap: 6px; }
 .oy-menu button:hover, .oy-menu button:focus-visible { transform: translateY(-4px); }
-.oy-menu .oy-e { font-size: 30px; line-height: 1; }
+.oy-menu .oy-e { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: #FBEDF0; color: #A84660; margin-bottom: 8px; transition: background .2s, color .2s; }
+.oy-menu .oy-e svg { width: 24px; height: 24px; }
+.oy-menu button:hover .oy-e, .oy-menu button:focus-visible .oy-e { background: #A84660; color: #fff; }
 .oy-menu b { font: 800 19px/1.2 var(--font-display); color: var(--heading); }
 .oy-menu em { font-style: normal; font-size: 12px; font-weight: 700; color: #A84660; margin-top: auto; }
 .oy-alan { background: #FFF6F4; border: 1px solid #F1DCE1; border-radius: 26px; padding: 24px; }
@@ -231,7 +233,7 @@
 .oy-rek { font-weight: 800; color: #A84660; }
 @media (max-width: 560px) { .oy-ikili { grid-template-columns: 1fr; } .oy-cumle { font-size: 17px; } }
 </style><meta name="robots" content="noindex">
-<link rel="stylesheet" href="/css/7971a4ad53.css">
+<link rel="stylesheet" href="/css/a72befba05.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Yanlışlarım: Hata Defteri ve Aralıklı Tekrar", "description": "Hata defteri: testlerde ve oyunlarda yanlış yaptığın soru ve kelimeleri aralıklı tekrarla yeniden çöz. Ücretsiz, üyeliksiz; kayıtlar tarayıcında.", "url": "https://kubilaykenan.com/yanlislarim/", "inLanguage": "tr", "author": {"@type": "Person", "name": "Kubilay Kenan Işıklı", "alternateName": "Kubilay Kenan Hoca", "url": "https://kubilaykenan.com/"}, "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://kubilaykenan.com/"}, {"@type": "ListItem", "position": 2, "name": "Yanlışlarım: Hata Defteri ve Aralıklı Tekrar", "item": "https://kubilaykenan.com/yanlislarim/"}]}]}</script>
 <link rel="alternate" type="application/rss+xml" title="Yazılar · Kubilay Kenan Hoca" href="/feed.xml">
 </head>
@@ -275,7 +277,7 @@
 <h2 style="font-size:18px">Kelimeler</h2><ul class="y-liste y-kelimeler"></ul>
 <p style="font-size:13px;color:var(--muted)">Kayıtlar yalnız bu tarayıcıda durur. Daha çok soru için <a href="/seviye-testi/">seviye testi</a>, <a href="/yokdil-testi/">YÖKDİL testi</a> ya da <a href="/duello/">düello</a>.</p></div></div>
 <div class="oy-alan y-alan" hidden></div>
-<style>.y-ozet{margin-bottom:6px}.y-liste{list-style:none;padding:0;display:grid;gap:8px}.y-liste li{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}
+<style>.y-ozet{margin-bottom:6px}@media(max-width:560px){.y-ozet.r-kartlar{grid-template-columns:repeat(3,1fr);gap:8px}.y-ozet.r-kartlar div{padding:12px 10px}}.y-liste{list-style:none;padding:0;display:grid;gap:8px}.y-liste li{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}
 .y-liste li b{display:block;color:var(--heading);font-size:15px}.y-liste li small{color:var(--muted);font-size:12px}.y-liste li.bos{color:var(--muted);font-size:14px;display:block}
 .y-liste button{border:1px solid var(--line);background:#fff;border-radius:10px;width:36px;height:36px;cursor:pointer;flex:none}</style>
 </section>
@@ -498,6 +500,6 @@ if ("serviceWorker" in navigator) addEventListener("load", () => {
   addEventListener("appinstalled", () => d.forEach(x => { x.hidden = true; })); })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5bfe31e556a84b308a801fb8a0254baf"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="/menu.js?v=7322c5b7" defer></script>
+<script src="/menu.js?v=6c0dd774" defer></script>
 </body>
 </html>

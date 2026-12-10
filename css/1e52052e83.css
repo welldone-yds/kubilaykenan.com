@@ -201,6 +201,7 @@ a:hover > .ik-ok { transform: translateX(3px); }
 .arac-form label { display: grid; gap: 10px; font-size: 14px; font-weight: 600; color: var(--soluk); grid-template-columns: 1fr auto; align-items: center; }
 .arac-form input[type=number] { grid-column: 1 / -1; font: 600 22px var(--metin); color: var(--yazi); background: var(--zemin); border: 1px solid var(--cizgi); border-radius: 14px; padding: 12px 16px; width: 100%; }
 .arac-form input[type=range] { grid-column: 1; accent-color: var(--vurgu); width: 100%; }
+@media (pointer: coarse) { .arac-form input[type=range] { min-height: 40px; } }   /* parmakla tutulacak kadar yüksek */
 .arac-form output { font-weight: 700; color: var(--yazi); font-size: 18px; min-width: 3ch; text-align: right; }
 .arac-sonuc { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--cizgi); padding-top: 18px; color: var(--soluk); font-size: 14px; font-weight: 600; }
 .arac-sonuc b { font-family: var(--baslik); font-size: 40px; color: var(--vurgu); letter-spacing: -.03em; }

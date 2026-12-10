@@ -390,8 +390,8 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans
 .ot .kunye .alan dd{margin: 0; font-size: 13px;}
 .ot .tiles.ar-gun{margin-bottom: 6px;}
 
-/* /anasayfa-de.css */
-/* kubilaykenan.com ana sayfa stilleri (TR) — üretilir: kisisel/ek/css_ayir.py, elle düzenleme.
+/* /anasayfa-en.css */
+/* kubilaykenan.com ana sayfa stilleri (EN) — üretilir: kisisel/ek/css_ayir.py, elle düzenleme.
    Kaynak: kisisel/vitrin.css, maskot.css, ara.css + kisisel_site_uret.py. */
 @font-face { font-family: "Cormorant Garamond"; src: url(/fontlar/CormorantGaramond-Bold.woff2) format("woff2"), url(/fontlar/CormorantGaramond-Bold.ttf) format("truetype"); font-weight: 700; }
 @font-face { font-family: "Dancing Script"; src: url(/fontlar/DancingScript-Bold.woff2) format("woff2"), url(/fontlar/DancingScript-Bold.ttf) format("truetype"); font-weight: 700; }
@@ -1411,6 +1411,11 @@ a.bn:hover, a.bn:focus-visible { transform: translateY(-4px); box-shadow: var(--
   .mega-ust > .mega-ic .mega-dil, .mega-ust > .mega-ic .dil-grup .dil { color: #F6E9ED; border-color: rgba(255,255,255,.3); }
   .mega-ust > .mega-ic .mega-dil:hover { background: rgba(255,255,255,.08); }
   .mega-ust > .mega-ic .mega-ac span { background: #F6E9ED; }
+  /* 10.12.2026: düğmenin zemini beyaz kaldığı için açık renkli çizgiler görünmüyordu; çekmece açılınca zemin açık renk, düğmeler koyuya döner */
+  .mega-ust > .mega-ic .mega-ac { background: transparent; border-color: rgba(255,255,255,.3); }
+  html.mega-acik .mega-ust > .mega-ic .mega-ac { background: #fff; border-color: #E7E0D8; }
+  html.mega-acik .mega-ust > .mega-ic .mega-ac span { background: #3D091B; }
+  html.mega-acik .mega-ust > .mega-ic .mega-dil, html.mega-acik .mega-ust > .mega-ic .dil-grup .dil { color: #3D091B; border-color: #E7E0D8; }
 }
 @media (prefers-color-scheme: dark) and (min-width: 900px) {
   .mega-ust > .mega-ic .mega-oge > .mega-dug { color: #F6E9ED; }

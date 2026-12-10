@@ -12,7 +12,7 @@
 <meta property="og:title" content="YDS ve YÖKDİL Soru Dağılımı"><meta property="og:description" content="YDS, e-YDS ve YÖKDİL&#x27;de hangi bölümden kaç soru çıkıyor: çıkmış sınav arşivinden sayılmış bölüm, soru numarası ve soru sayısı tabloları.">
 <meta property="og:image" content="https://kubilaykenan.com/og.png?v=c75e2815"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fontlar/Inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fontlar/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/4ef23b8a7d.css">
+<link rel="stylesheet" href="/css/d6a98a97fd.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "YDS ve YÖKDİL Soru Dağılımı: Hangi Bölümden Kaç Soru?", "description": "YDS, e-YDS ve YÖKDİL'de hangi bölümden kaç soru çıkıyor: çıkmış sınav arşivinden sayılmış bölüm, soru numarası ve soru sayısı tabloları.", "url": "https://kubilaykenan.com/soru-dagilimi/", "inLanguage": "tr", "author": {"@type": "Person", "name": "Kubilay Kenan Işıklı", "alternateName": "Kubilay Kenan Hoca", "url": "https://kubilaykenan.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://kubilaykenan.com/"}, {"@type": "ListItem", "position": 2, "name": "YDS ve YÖKDİL Soru Dağılımı: Hangi Bölümden Kaç Soru?", "item": "https://kubilaykenan.com/soru-dagilimi/"}]}]}</script>
 <link rel="alternate" type="application/rss+xml" title="Yazılar · Kubilay Kenan Hoca" href="/feed.xml">
 </head>
@@ -40,6 +40,9 @@
 #kk-ags th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
 #kk-ags td.s{color:var(--mu);white-space:nowrap}
 #kk-ags input{width:64px;min-height:40px;border:1px solid var(--ln);border-radius:10px;padding:6px 8px;font:600 15px Inter,sans-serif;color:var(--n)}
+#kk-ags input[type=checkbox]{width:20px;height:20px;min-height:0;padding:0;margin:0;border:0;flex:none;accent-color:var(--n)}
+#kk-ags label.onay{display:flex;align-items:center;gap:10px;flex-basis:100%;min-height:40px;line-height:1.4;cursor:pointer}
+#kk-ags .obp{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px}
 #kk-ags td.net{font-weight:700;color:var(--n);white-space:nowrap}
 #kk-ags .yds{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
 #kk-ags .yds input{width:90px}
@@ -48,7 +51,8 @@
 #kk-ags .sonuc small{display:block;color:#E9D9DF;font-size:13px}
 #kk-ags .uyari{color:var(--uy);font-weight:600;margin-top:10px}
 #kk-ags .not{color:var(--mu);font-size:13px;margin-top:14px}
-@media(max-width:560px){#kk-ags .gizle-dar{display:none}#kk-ags input{width:52px}#kk-ags th,#kk-ags td{padding:7px 3px}}
+@media(max-width:560px){#kk-ags .yds.ikili{display:grid;grid-template-columns:auto 1fr;justify-items:start;gap:10px 14px}
+#kk-ags .gizle-dar{display:none}#kk-ags input{width:52px}#kk-ags th,#kk-ags td{padding:7px 3px}}
 </style><style>
 #kk-ags .ys-iki{display:grid;grid-template-columns:1fr 1fr;gap:16px}#kk-ags .ys-kay{max-height:520px;overflow:auto;border:1px solid var(--ln);border-radius:12px}
 #kk-ags .ys-kay th{position:sticky;top:0;background:#FAF6F1}#kk-ags h2{font-size:22px;margin:26px 0 10px}#kk-ags .kart h2{margin-top:0}
@@ -59,6 +63,9 @@
 #kk-ags .cs-kart b{color:var(--n)}#kk-ags .cs-kart small{color:var(--mu)}#kk-ags .cs-kart span{display:flex;flex-direction:column;gap:2px;margin-top:8px;font-size:14px;font-weight:600}
 #kk-ags .cs-kart a{padding:5px 0}#kk-ags .cs-yil{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 0 8px}#kk-ags .cs-yil a{padding:8px 12px;border-radius:999px;border:1px solid var(--ln);background:#fff;font-weight:600;text-decoration:none;color:var(--n)}
 #kk-ags .hs-sec{display:flex;gap:8px;flex-wrap:wrap}#kk-ags .hs-tbl td:first-child{font-weight:700;color:var(--n);white-space:nowrap}
+@media(max-width:560px){#kk-ags .hs-tbl thead{display:none}#kk-ags .hs-tbl tr{display:block;padding:14px 0;border-bottom:1px solid var(--ln)}#kk-ags .hs-tbl td{display:block;border:0;padding:0;font-size:15px}
+#kk-ags .hs-tbl td:first-child{font:800 19px/1.3 Jost,Inter,sans-serif}#kk-ags .hs-tbl td:not(:first-child)::before{display:block;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mu)}
+#kk-ags .hs-tbl td:nth-child(2)::before{content:"Biçim"}#kk-ags .hs-tbl td:nth-child(3)::before{content:"İçerik"}#kk-ags .hs-tbl td:nth-child(4)::before{content:"Nerede geçer"}}
 @media(max-width:640px){#kk-ags .ys-iki{grid-template-columns:1fr}}
 </style><div class="bas"><span class="cip">Çıkmış sınav arşivinden sayıldı</span><h1>Soru dağılımı</h1>
 <p>YDS, e-YDS ve YÖKDİL'de hangi bölümden kaç soru geliyor? Aşağıdaki tablolar çıkmış sınavların kendisinden sayıldı.</p></div>
@@ -226,6 +233,6 @@ if ("serviceWorker" in navigator) addEventListener("load", () => {
   addEventListener("appinstalled", () => d.forEach(x => { x.hidden = true; })); })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5bfe31e556a84b308a801fb8a0254baf"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="/menu.js?v=7322c5b7" defer></script>
+<script src="/menu.js?v=6c0dd774" defer></script>
 </body>
 </html>

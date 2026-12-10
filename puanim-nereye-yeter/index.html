@@ -12,7 +12,7 @@
 <meta property="og:title" content="Puanım Nereye Yeter?"><meta property="og:description" content="YDS ve YÖKDİL puanın nereye yeter: doktora 55, doçentlik 55, araştırma görevlisi 50, okutman 85, dil tazminatı A-B-C ve aylık tutar; mevzuat maddeleriyle.">
 <meta property="og:image" content="https://kubilaykenan.com/og.png?v=c75e2815"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fontlar/Inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fontlar/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/4ef23b8a7d.css">
+<link rel="stylesheet" href="/css/d6a98a97fd.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "YDS Puanım Nereye Yeter? Doktora, Doçentlik, Dil Tazminatı 2026", "description": "YDS ve YÖKDİL puanın nereye yeter: doktora 55, doçentlik 55, araştırma görevlisi 50, okutman 85, dil tazminatı A-B-C ve aylık tutar; mevzuat maddeleriyle.", "url": "https://kubilaykenan.com/puanim-nereye-yeter/", "inLanguage": "tr", "author": {"@type": "Person", "name": "Kubilay Kenan Işıklı", "alternateName": "Kubilay Kenan Hoca", "url": "https://kubilaykenan.com/"}, "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://kubilaykenan.com/"}, {"@type": "ListItem", "position": 2, "name": "YDS Puanım Nereye Yeter? Doktora, Doçentlik, Dil Tazminatı 2026", "item": "https://kubilaykenan.com/puanim-nereye-yeter/"}]}]}</script>
 <link rel="alternate" type="application/rss+xml" title="Yazılar · Kubilay Kenan Hoca" href="/feed.xml">
 </head>
@@ -40,6 +40,9 @@
 #kk-ags th{color:var(--mu);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
 #kk-ags td.s{color:var(--mu);white-space:nowrap}
 #kk-ags input{width:64px;min-height:40px;border:1px solid var(--ln);border-radius:10px;padding:6px 8px;font:600 15px Inter,sans-serif;color:var(--n)}
+#kk-ags input[type=checkbox]{width:20px;height:20px;min-height:0;padding:0;margin:0;border:0;flex:none;accent-color:var(--n)}
+#kk-ags label.onay{display:flex;align-items:center;gap:10px;flex-basis:100%;min-height:40px;line-height:1.4;cursor:pointer}
+#kk-ags .obp{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px}
 #kk-ags td.net{font-weight:700;color:var(--n);white-space:nowrap}
 #kk-ags .yds{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
 #kk-ags .yds input{width:90px}
@@ -48,12 +51,13 @@
 #kk-ags .sonuc small{display:block;color:#E9D9DF;font-size:13px}
 #kk-ags .uyari{color:var(--uy);font-weight:600;margin-top:10px}
 #kk-ags .not{color:var(--mu);font-size:13px;margin-top:14px}
-@media(max-width:560px){#kk-ags .gizle-dar{display:none}#kk-ags input{width:52px}#kk-ags th,#kk-ags td{padding:7px 3px}}
+@media(max-width:560px){#kk-ags .yds.ikili{display:grid;grid-template-columns:auto 1fr;justify-items:start;gap:10px 14px}
+#kk-ags .gizle-dar{display:none}#kk-ags input{width:52px}#kk-ags th,#kk-ags td{padding:7px 3px}}
 </style>
 <div class="bas"><span class="cip">Mevzuata göre · 10.11.2026</span><h1>Puanım nereye yeter?</h1><p>Dil puanını yaz; doktora, doçentlik, akademik kadrolar ve dil tazminatı eşiklerinden hangilerini geçtiğini gör. Her satırın yanında yönetmeliğin maddesi var.</p></div>
 <div class="kart"><div class="obp" style="margin-top:0"><label for="ny-p"><b>Puanın</b></label><input id="ny-p" type="number" min="0" max="100" step="0.25" inputmode="decimal" style="width:110px">
 <select id="ny-s" aria-label="Sınav" style="min-height:40px;border:1px solid var(--ln);border-radius:10px;padding:4px 8px"><option value="yds">YDS / e-YDS</option><option value="yokdil">YÖKDİL / e-YÖKDİL</option></select>
-<label><input id="ny-y" type="checkbox" checked> Dilimden kurumumda yararlanılıyor (öğretmen, öğretim elemanı, tercüman vb.)</label></div></div>
+<label class="onay"><input id="ny-y" type="checkbox" checked> Dilimden kurumumda yararlanılıyor (öğretmen, öğretim elemanı, tercüman vb.)</label></div></div>
 <div class="sonuc" aria-live="polite"><small>Dil tazminatı (Temmuz–Aralık 2026, aylık brüt)</small><div class="p" id="ny-t">–</div><small id="ny-ta">Yalnız YDS ve e-YDS puanı sayılır</small></div>
 <ul class="ny-liste" id="ny-l"></ul>
 <p class="not">Dil tazminatı: 375 sayılı KHK md. 2; seviyeler A 90–100, B 80–89, C 70–79 (Yabancı Dil Bilgisi Seviye Belirleme Yönetmeliği md. 11). Göstergelere 2026'dan itibaren 100 eklenir (Kamu Görevlileri Hakem Kurulu 2025/1 kararı md. 68). Aylık brüt = gösterge × memur aylık katsayısı (1,575512, Temmuz–Aralık 2026); damga vergisi düşülür, katsayı her altı ayda değişir. Sınav belgesi beş yıl geçerlidir; süre dolunca seviye bir alt düzeye iner, C'de olanın tazminatı kesilir. Öğretmenler, öğretim elemanları, tercümanlar, hâkimler, savcılar ve Dışişleri meslek memurları "dilinden yararlanılan" sayılır; diğerleri amir onayıyla bu gruba girer. Bu sayfa bilgilendirme amaçlıdır; başvurudan önce ilgili kurumun güncel ilanına bak.</p>
@@ -228,6 +232,6 @@ if ("serviceWorker" in navigator) addEventListener("load", () => {
   addEventListener("appinstalled", () => d.forEach(x => { x.hidden = true; })); })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5bfe31e556a84b308a801fb8a0254baf"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="/menu.js?v=7322c5b7" defer></script>
+<script src="/menu.js?v=6c0dd774" defer></script>
 </body>
 </html>
