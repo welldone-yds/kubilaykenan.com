@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://kubilaykenan.com/fitdefter/"><link rel="alternate" hreflang="tr" href="https://kubilaykenan.com/fitdefter/"><link rel="alternate" hreflang="en" href="https://kubilaykenan.com/en/fitdefter/"><link rel="alternate" hreflang="de" href="https://kubilaykenan.com/de/fitdefter/"><link rel="alternate" hreflang="x-default" href="https://kubilaykenan.com/en/fitdefter/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FitDefter: Antrenman ve PT","operatingSystem":"iOS","applicationCategory":"HealthApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"author":{"@type":"Person","name":"Kubilay Kenan Işıklı","url":"https://kubilaykenan.com/"}}</script>
 <link rel="preload" href="/fontlar/Inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fontlar/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/67eac16c8a.css">
+<link rel="stylesheet" href="/css/c951645bd0.css">
 <link rel="icon" href="/fitdefter/simge.png"><link rel="apple-touch-icon" href="/fitdefter/simge.png"><meta name="theme-color" content="#0B0D10"><meta name="apple-itunes-app" content="app-id=6837271125"><link rel="alternate" type="application/rss+xml" title="Yazılar · Kubilay Kenan Hoca" href="/feed.xml">
 </head><body>
 <header class="giris">
@@ -135,4 +135,5 @@ var io=new IntersectionObserver(function(g){g.forEach(function(x){if(x.isInterse
 /* sayılar görününce sayar (01.12.2026); yalnız ilk kaydırmada ve ekranın altındaysa: kaydırmayan gerçek değeri görür */
 (function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;addEventListener('scroll',function(){document.querySelectorAll('.sayilar b').forEach(function(b){if(b.getBoundingClientRect().top<innerHeight)return;var a=b.textContent,m=a.match(/^(\D*)(\d+)(\D*)$/);if(!m||+m[2]<2)return;var n=+m[2];b.textContent=m[1]+'0'+m[3];var io=new IntersectionObserver(function(g){if(!g[0].isIntersecting)return;io.disconnect();var t0=performance.now();(function k(t){var p=Math.min(1,Math.max(0,t-t0)/1100),e=1-Math.pow(1-p,3);b.textContent=m[1]+Math.round(n*e)+m[3];if(p<1)requestAnimationFrame(k);else b.textContent=a})(t0)},{threshold:.6});io.observe(b)})},{once:true,passive:true})})();
 </script>
+<script src="/uyg/cam.js?v=1" defer></script>
 </body></html>

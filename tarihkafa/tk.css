@@ -49,3 +49,6 @@ footer a{margin-right:14px}footer b{color:var(--yazi)}
 .metin{max-width:680px;margin:0 auto;padding:30px 20px 60px}.metin h1{font-size:clamp(34px,6vw,48px);margin:10px 0 18px;max-width:none}.metin h2{font-size:24px;margin:30px 0 6px}.metin p,.metin li{color:var(--soluk)}.metin a{color:var(--vurguk)}.metin b{color:var(--yazi)}
 .metin .tarih{font-size:14px}
 @media (max-width:820px){.ust nav a:first-child{display:none}.k,.k.g3,.k.g4{grid-column:span 6}.telefonlar{margin-bottom:-60px}.tel:first-child,.tel:last-child{display:none}.tel.orta{width:min(68vw,300px)}section{padding:48px 0}}
+
+/* 10.12.2026 sıvı cam (ortak /uyg/cam.css): bu sayfanın renkleri */
+:root{--c-kart:var(--yuzey);--c-zemin:var(--zemin);--c-vurgu:var(--vurgu);--c-vurgu2:var(--altin);--c-yazi:var(--yazi);--c-soluk:var(--soluk);--c-cam-inset:8px 6px}

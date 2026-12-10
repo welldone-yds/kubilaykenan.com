@@ -410,7 +410,12 @@ footer a:hover { color: var(--vurgu); }
   html.js .belir { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
   html.js .belir.gorundu { opacity: 1; transform: none; }
 }
+/* 10.12.2026 sıvı cam (ortak /uyg/cam.css): bu sayfanın renkleri */
+:root { --c-kart: var(--kart); --c-zemin: var(--zemin); --c-vurgu: var(--vurgu); --c-vurgu2: var(--altin); --c-yazi: var(--metin); --c-soluk: var(--ikincil);
+  --c-cam-inset: 6px max(8px, calc(50% - 574px)); }
+@media (prefers-color-scheme: dark) { :root { --c-isik: rgba(255,255,255,.2); --c-ic: rgba(255,255,255,.07); --c-dis: 0 0 0 1px rgba(255,255,255,.06), 0 18px 40px -8px rgba(0,0,0,.75); } }
 </style>
+<link rel="stylesheet" href="/uyg/cam.css?v=1">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "SoftwareApplication",
  "name": "Well-Done", "operatingSystem": "iOS, iPadOS, macOS",
@@ -692,6 +697,7 @@ Weil alles an einem Ort ist, musst du nicht jeden Tag neu entscheiden, was du le
 <a href="/">kubilaykenan.com</a>
 </footer>
 
+<script src="/uyg/cam.js?v=1" defer></script>
 <script>
 // Üst çubuk: kaydırınca alt çizgi
 (() => {
