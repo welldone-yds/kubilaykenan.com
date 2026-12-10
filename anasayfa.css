@@ -197,6 +197,9 @@ footer { color: var(--muted); font-size: 14px; padding: 18px 0 40px; }
 .yazi-govde h2 { font: 800 24px/1.2 var(--font-display); color: var(--heading); margin: 32px 0 10px; }
 .yazi-govde p, .yazi-govde li { font-size: 17.5px; line-height: 1.7; }
 .yazi-govde ul, .yazi-govde ol { padding-left: 22px; }
+/* kart listeleri başlıkla aynı sol çizgide dursun: yukarıdaki 22 px girinti yalnız madde işaretli listelere (10.12.2026) */
+.yazi-govde :is(.yazi-liste, .pdf-liste, .ar-liste) { padding-left: 0; }
+.yazi-govde :is(.yazi-liste, .pdf-liste, .ar-liste) > li { margin-bottom: 0; }
 .yazi-govde li { margin-bottom: 6px; }
 .yazi-govde a:not(.ada-btn) { color: var(--green-dark); }
 .taslak-serit { background: #fff3cd; border: 1px solid #f0d58a; color: #6e5a0e; border-radius: 12px; padding: 10px 14px; font-weight: 600; margin: 8px 0 0; }
@@ -522,7 +525,9 @@ html.mega-acik .ust-cam, html.mega-acik .ust-sar::before { visibility: hidden; }
   .serit { grid-auto-columns: 62vw; }
   .sss-liste details p { padding-left: 20px; }
   .wa-yuzen { width: 52px; height: 52px; right: 14px; bottom: 14px; }
-  .duyuru { font-size: 13px; }
+  .duyuru { font-size: 13px; align-items: center; border-radius: 22px; padding: 6px 14px 6px 6px; }
+  .duyuru span { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; text-wrap: balance; }   /* tek satıra sığmayan duyuru kesilmesin, iki satıra insin (10.12.2026) */
+  .bn-ara kbd { display: none; }   /* telefonda ⌘K ipucu anlamsız; yer metne kalsın */
   .ust nav { gap: 2px; }
   .ust nav a[href^="#hakkimda"], .ust nav a[href^="#about"] { display: none; }
   .ust nav a:not(.dil):not(.ust-cta) { padding: 6px 7px; }
@@ -836,7 +841,7 @@ a.bn:hover, a.bn:focus-visible { transform: translateY(-4px); box-shadow: var(--
 .ara-bos { padding: 18px 16px; color: var(--muted); margin: 0; }
 .ara-alt { display: flex; justify-content: space-between; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 .ara-alt a { color: var(--green-dark); font-weight: 700; text-decoration: none; }
-@media (max-width: 760px) { .ara-dug span, .ara-dug kbd { display: none; } .ara-dug { padding: 8px; } .ara-pen { margin-top: 16px; } }
+@media (max-width: 760px) { .ara-dug span, .ara-dug kbd { display: none; } .ara-dug { padding: 8px; min-width: 40px; min-height: 40px; justify-content: center; } .ara-pen { margin-top: 16px; } }
 @media (max-width: 480px) { .ust nav { gap: 12px; font-size: 14px; } .ust .marka { font-size: 18px; } }
 /* menü kalabalıklaşınca (arama + defter rozeti eklendi): düğmeler tek satır, arama yazısı geniş ekran dışında gizli */
 .ust-cta, .ust nav a { white-space: nowrap; }

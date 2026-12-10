@@ -48,3 +48,61 @@ html.sivi .ust.kaydi::before { opacity: 1; }
 @media print { .uy-dok { display: none !important; } }
 /* Well-Done'da şerit sitenin ana menüsüdür: menü açıkken (menu.js html.mega-acik verir) cam ve perde çekilir */
 html.mega-acik .uy-cam, html.mega-acik .ust::before { visibility: hidden; }
+
+/* ===== 10.12.2026, 3. tur: ortak canlılık (giriş koreografisi, sayı çarkı, akış şeridi, dokunma, kaydırmalı sıra, dev ad) =====
+   Hepsi aşamalı: betik ya da özellik yoksa içerik olduğu gibi görünür; azaltılmış harekette hareket yoktur. */
+
+/* giriş koreografisi: sayfa <head>'inde küçük bir betik html'ye kor-bekle koyar (azaltılmış harekette koymaz), cam.js kor-basla ile başlatır
+   ve bitince ikisini de kaldırır. translate/opacity dışında özellik yok: yerleşim kaymaz, sayfanın kendi transform'u bozulmaz. */
+html.kor-bekle :is(.giris, .kahraman) :is(.cip, .rozet, .alt, .dugmeler, .kucuk, .telefonlar > img, .telefon) { opacity: 0; translate: 0 .5em; }
+html.kor-bekle :is(.giris, .kahraman) .yuzen { opacity: 0; }
+html.kor-bekle :is(.giris, .kahraman) h1:not(.kor-hazir) { opacity: 0; }
+.kw { display: inline-block; }
+html.kor-bekle .kw { opacity: 0; translate: 0 .5em; }
+html.kor-basla :is(.giris, .kahraman) :is(.cip, .rozet, .alt, .dugmeler, .kucuk, .telefonlar > img, .telefon), html.kor-basla .kw {
+  opacity: 1; translate: 0 0; transition: opacity .6s ease var(--kd, 0ms), translate .6s cubic-bezier(.2, .7, .2, 1) var(--kd, 0ms); }
+html.kor-basla :is(.giris, .kahraman) .yuzen { opacity: 1; transition: opacity .5s ease var(--kd, 0ms); }
+
+/* sayı çarkı: her hane 0-9 sütununda döner, gerçek değer aria-label'da */
+.sayilar b { font-variant-numeric: tabular-nums lining-nums; }
+.oc, .oc * { font-style: normal; }
+.oc { display: inline-flex; vertical-align: top; white-space: pre; font-variant-numeric: tabular-nums lining-nums; }
+.oc-m { display: block; height: 1em; line-height: 1; }
+.oc-k { display: block; height: 1.16em; margin-block: -.08em; overflow: hidden; }
+.oc-l { display: block; will-change: transform; transition: transform .9s cubic-bezier(.16, 1, .3, 1) var(--od, 0ms); }
+.oc-l > i { display: block; height: 1.16em; line-height: 1.16; text-align: center; }
+
+/* akış şeridi: sayfada zaten yazan özellik adları, tek satır, iki kopya (ikincisi aria-hidden). Çip görünümü sayfanın kendisinde. */
+.uy-akis { position: relative; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.uy-akis-ic { display: flex; width: max-content; animation: uy-akis 40s linear infinite; }
+.uy-akis ul { display: flex; flex: none; gap: var(--ag, 10px); margin: 0; padding: 0 var(--ag, 10px) 0 0; list-style: none; }
+.uy-akis li { flex: none; white-space: nowrap; }
+@keyframes uy-akis { to { transform: translateX(-50%); } }
+@media (hover: hover) { .uy-akis:hover .uy-akis-ic { animation-play-state: paused; } }
+@media (prefers-reduced-motion: reduce) {
+  .uy-akis { overflow-x: auto; -webkit-mask-image: none; mask-image: none; scrollbar-width: none; }
+  .uy-akis::-webkit-scrollbar { display: none; }
+  .uy-akis-ic { animation: none; }
+  .uy-akis ul[aria-hidden="true"] { display: none; }
+}
+
+/* dokunma geri bildirimi (scale özelliği: sayfaların kendi transform'una dokunmaz) */
+.dugme:not(.pasif), .rozet { transition: scale .15s ease; }
+:is(.dugme:not(.pasif), .dug, .rozet, .serit-ok, a.k):active { scale: .97; }
+
+/* telefonda alt alta dizilen eş kartlar: kaydırmalı sıra. Geniş ekranda sarmalayıcı yok sayılır (display: contents), ızgara bozulmaz. */
+.k-sira { display: contents; }
+@media (max-width: 640px) {
+  .k-sira { display: flex; gap: 12px; grid-column: 1 / -1; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-inline: calc(var(--sira-kenar, 16px) * -1);
+    padding-inline: var(--sira-kenar, 16px); scroll-padding-inline: var(--sira-kenar, 16px); }
+  .k-sira::-webkit-scrollbar { display: none; }
+  .k-sira > * { flex: 0 0 82%; min-width: 0; scroll-snap-align: start; grid-column: auto; }
+  html.js .k-sira > .belir, .k-sira > .belir { opacity: 1; transform: none; }
+}
+
+/* sayfanın en altında dev ad: dekor, çok soluk, alttan hafif kesik. Boyutu cam.js sayfa genişliğine oturtur (önce vw ile yaklaşık). */
+.dev-ad { overflow: hidden; height: .84em; font-size: 16vw; line-height: 1; white-space: nowrap; text-align: center; pointer-events: none; -webkit-user-select: none; user-select: none; }
+.dev-ad > span { display: inline-block; padding-right: .05em; }   /* eksi harf aralığının son harfte yuttuğu pay */
+@media print { .dev-ad { display: none; } }

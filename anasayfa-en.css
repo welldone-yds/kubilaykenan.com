@@ -488,7 +488,9 @@ html.mega-acik .ust-cam, html.mega-acik .ust-sar::before { visibility: hidden; }
   .serit { grid-auto-columns: 62vw; }
   .sss-liste details p { padding-left: 20px; }
   .wa-yuzen { width: 52px; height: 52px; right: 14px; bottom: 14px; }
-  .duyuru { font-size: 13px; }
+  .duyuru { font-size: 13px; align-items: center; border-radius: 22px; padding: 6px 14px 6px 6px; }
+  .duyuru span { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; text-wrap: balance; }   /* tek satıra sığmayan duyuru kesilmesin, iki satıra insin (10.12.2026) */
+  .bn-ara kbd { display: none; }   /* telefonda ⌘K ipucu anlamsız; yer metne kalsın */
   .ust nav { gap: 2px; }
   .ust nav a[href^="#hakkimda"], .ust nav a[href^="#about"] { display: none; }
   .ust nav a:not(.dil):not(.ust-cta) { padding: 6px 7px; }
@@ -802,7 +804,7 @@ a.bn:hover, a.bn:focus-visible { transform: translateY(-4px); box-shadow: var(--
 .ara-bos { padding: 18px 16px; color: var(--muted); margin: 0; }
 .ara-alt { display: flex; justify-content: space-between; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 .ara-alt a { color: var(--green-dark); font-weight: 700; text-decoration: none; }
-@media (max-width: 760px) { .ara-dug span, .ara-dug kbd { display: none; } .ara-dug { padding: 8px; } .ara-pen { margin-top: 16px; } }
+@media (max-width: 760px) { .ara-dug span, .ara-dug kbd { display: none; } .ara-dug { padding: 8px; min-width: 40px; min-height: 40px; justify-content: center; } .ara-pen { margin-top: 16px; } }
 @media (max-width: 480px) { .ust nav { gap: 12px; font-size: 14px; } .ust .marka { font-size: 18px; } }
 /* menü kalabalıklaşınca (arama + defter rozeti eklendi): düğmeler tek satır, arama yazısı geniş ekran dışında gizli */
 .ust-cta, .ust nav a { white-space: nowrap; }

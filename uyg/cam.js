@@ -1,3 +1,101 @@
+/* Ortak canlılık (10.12.2026, 3. tur): giriş koreografisi, sayı çarkı, dokunma, dev ad. Sıvı cam betiğinden bağımsız çalışır
+   (saydamlığı azalt açık olsa da); azaltılmış harekette hiçbiri hareket etmez. */
+(() => {
+  const html = document.documentElement, azalt = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.addEventListener("touchstart", () => {}, { passive: true });   // iOS Safari :active için dokunma dinleyicisi ister
+
+  // giriş koreografisi: simge/çip → başlık (kelime kelime) → metin → düğmeler → telefonlar. Toplam ≤ 1,4 sn, yalnız opacity + translate.
+  const kok = document.querySelector(".giris, .kahraman"), h1 = kok && kok.querySelector("h1");
+  if (html.classList.contains("kor-bekle")) {
+    if (!kok || !h1 || azalt) html.classList.remove("kor-bekle");
+    else {
+      const ilk = h1.innerHTML, etiketti = h1.hasAttribute("aria-label");
+      h1.setAttribute("aria-label", h1.textContent.trim().replace(/\s+/g, " "));
+      const sozler = [];
+      const bol = (d) => [...d.childNodes].forEach((c) => {
+        if (c.nodeType === 3) {
+          const f = document.createDocumentFragment();
+          c.nodeValue.split(/(\s+)/).forEach((s) => {
+            if (!s) return;
+            if (/^\s+$/.test(s)) { f.append(s); return; }
+            const k = document.createElement("span"); k.className = "kw"; k.setAttribute("aria-hidden", "true"); k.textContent = s; sozler.push(k); f.append(k);
+          });
+          c.replaceWith(f);
+        } else if (c.nodeType === 1) bol(c);
+      });
+      bol(h1);
+      const gec = (e, ms) => e.style.setProperty("--kd", ms + "ms"), hepsi = (s) => [...kok.querySelectorAll(s)];
+      const adim = Math.min(45, 420 / Math.max(sozler.length, 1));
+      hepsi(".cip, .rozet").forEach((e) => gec(e, 0));
+      sozler.forEach((k, i) => gec(k, 120 + i * adim));
+      hepsi(".alt").forEach((e) => gec(e, 380));
+      hepsi(".dugmeler").forEach((e) => gec(e, 500));
+      hepsi(".kucuk").forEach((e) => gec(e, 540));
+      const tel = hepsi(".telefonlar > img").sort((a, b) => b.classList.contains("orta") - a.classList.contains("orta"));
+      tel.forEach((e, i) => gec(e, 580 + i * 65));
+      hepsi(".telefon").forEach((e) => gec(e, 580));
+      hepsi(".yuzen").forEach((e, i) => gec(e, 650 + i * 40));
+      h1.classList.add("kor-hazir");
+      requestAnimationFrame(() => requestAnimationFrame(() => html.classList.add("kor-basla")));
+      setTimeout(() => {   // bitti: başlığı özgün hâline döndür, geçici sınıfları kaldır
+        h1.innerHTML = ilk; h1.classList.remove("kor-hazir"); if (!etiketti) h1.removeAttribute("aria-label");
+        html.classList.remove("kor-bekle", "kor-basla");
+      }, 1700);
+    }
+  }
+
+  // sayı çarkı: .sayilar b içindeki her hane 0-9 sütununda döner (≈900 ms, hane başına 40 ms), görününce bir kez.
+  // Yalnız ilk kaydırmada ve o an ekranın altında kalan sayılar için kurulur: kaydırmayan (arama motoru dahil) düz metni görür.
+  if (!azalt && "IntersectionObserver" in window) addEventListener("scroll", () => {
+    document.querySelectorAll(".sayilar b").forEach((b) => {
+      if (b.getBoundingClientRect().top < innerHeight) return;
+      const asil = b.textContent.trim();
+      if (!/\d/.test(asil)) return;
+      const cark = document.createElement("i"); cark.className = "oc"; cark.setAttribute("aria-hidden", "true");
+      const listeler = [], bitis = []; let k = 0, tampon = "";
+      const metin = () => { if (tampon) { const t = document.createElement("i"); t.className = "oc-m"; t.textContent = tampon; cark.append(t); tampon = ""; } };
+      for (const ch of asil) {
+        if (ch < "0" || ch > "9") { tampon += ch; continue; }
+        metin();
+        const d = +ch, bas = (d + 3 + 2 * k) % 10, kol = document.createElement("i"), lst = document.createElement("i");
+        kol.className = "oc-k"; lst.className = "oc-l"; lst.style.setProperty("--od", k * 40 + "ms");
+        lst.innerHTML = "01234567890123456789".split("").map((x) => `<i>${x}</i>`).join("");
+        lst.style.transform = `translateY(${-bas * 5}%)`;
+        kol.append(lst); cark.append(kol); listeler.push(lst); bitis.push(`translateY(${-(10 + d) * 5}%)`); k++;
+      }
+      metin();
+      b.setAttribute("role", "img"); b.setAttribute("aria-label", asil); b.textContent = ""; b.append(cark);
+      const io = new IntersectionObserver((g) => {
+        if (!g[0].isIntersecting) return; io.disconnect();
+        requestAnimationFrame(() => listeler.forEach((l, i) => { l.style.transform = bitis[i]; }));
+      }, { threshold: 0.6 });
+      io.observe(b);
+    });
+  }, { once: true, passive: true });
+
+  // akış şeridi: bir kopya ekrandan darsa (çok geniş ekran) çipleri çoğalt; döngü -%50 kaydığı için iki liste hep eşit kalır
+  if (!azalt) document.querySelectorAll(".uy-akis").forEach((a) => {
+    const ic = a.firstElementChild, u0 = ic && ic.children[0], u1 = ic && ic.children[1];
+    if (!u0 || !u1) return;
+    const ilk = [...u0.children]; let n = 0;
+    while (u0.getBoundingClientRect().width < a.clientWidth && n++ < 4) ilk.forEach((li) => {
+      const k = li.cloneNode(true); k.setAttribute("aria-hidden", "true"); u0.append(k); u1.append(li.cloneNode(true));
+    });
+  });
+
+  // dev ad: sayfa genişliğine oturur
+  const dev = document.querySelector(".dev-ad"), ic = dev && dev.firstElementChild;
+  if (dev && ic) {
+    const sigdir = () => {
+      dev.style.fontSize = "100px";
+      const w = ic.getBoundingClientRect().width, kab = dev.clientWidth;
+      if (w && kab) dev.style.fontSize = (100 * kab / w) * 0.99 + "px";
+    };
+    sigdir(); addEventListener("resize", sigdir);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sigdir);
+  }
+})();
+
 /* Ortak sıvı cam betiği (10.12.2026): FitDefter, TarihKafa, Well-Done. Üst şeridi kayınca yüzen cam hapa çevirir (stil cam.css),
    telefonda giriş düğmesinden yüzen bir indirme çubuğu kurar. Saydamlığı azalt açıksa ya da backdrop-filter yoksa hiçbir şey yapmaz. */
 (() => {
@@ -53,7 +151,7 @@
   if (kopya.href) kopya.href = kopya.href.replace(/ct=[\w-]+/, "ct=site-dok");
   dok.innerHTML = '<i class="uy-dok-cam" aria-hidden="true"></i>' + (resim ? `<img src="${resim.getAttribute("src")}" alt="" width="44" height="44">` : "")
     + '<span class="uy-dok-ad"><b></b><small></small></span>';
-  dok.querySelector("b").textContent = marka.textContent.trim(); dok.querySelector("small").textContent = alt ? alt.textContent.trim() : "";
+  dok.querySelector("b").textContent = marka.textContent.trim(); dok.querySelector("small").textContent = alt ? (alt.dataset.dok || alt.textContent.trim()) : "";
   dok.append(kopya); document.body.append(dok);
   const gor = new Set(); let gecti = false;
   const ayar = () => { const ac = gecti && !gor.size; dok.classList.toggle("acik", ac); dok.inert = !ac; };

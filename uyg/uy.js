@@ -48,7 +48,7 @@
     const io = new IntersectionObserver((kayit) => {
       kayit.forEach((k) => { if (k.isIntersecting) { k.target.classList.add("gor"); io.unobserve(k.target); } });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    ogeler.forEach((o, i) => { o.style.transitionDelay = (o.parentElement.children.length > 2 ? (i % 4) * 70 : 0) + "ms"; io.observe(o); });
+    ogeler.forEach((o, i) => { o.style.transitionDelay = (o.classList.contains("hk") ? [...o.parentElement.children].indexOf(o) % 4 * 90 : o.parentElement.children.length > 2 ? (i % 4) * 70 : 0) + "ms"; io.observe(o); });
   } else ogeler.forEach((o) => o.classList.add("gor"));
 
   document.querySelectorAll(".galeri-sar").forEach((sar) => {
@@ -58,15 +58,52 @@
     const durum = () => { if (sol) sol.disabled = g.scrollLeft < 8; if (sag) sag.disabled = g.scrollLeft + g.clientWidth > g.scrollWidth - 8; };
     sar.querySelectorAll("[data-gal]").forEach((d) => d.addEventListener("click", () => g.scrollBy({ left: adim() * 2 * +d.dataset.gal, behavior: "smooth" })));
     g.addEventListener("scroll", durum, { passive: true }); addEventListener("resize", durum); durum();
+
+    // tur 3: ekran görüntüsünü yerel <dialog> içinde büyüt (ok tuşları, Esc, dışarı tıklama; kapanınca odak düğmeye döner)
+    const dugs = [...sar.querySelectorAll("[data-gal-ac]")];
+    if (!dugs.length || typeof HTMLDialogElement !== "function") return;
+    let dlg, im, cap, onc, snr, idx = 0;
+    const kapatEt = sar.dataset.kapat || "Close";
+    const ok = (sol) => sar.querySelector(sol ? ".gal-dug.sol" : ".gal-dug.sag").innerHTML;
+    const goster = (i) => {
+      idx = Math.max(0, Math.min(dugs.length - 1, i));
+      const d = dugs[idx], a = d.querySelector("img"), t = d.getAttribute("aria-label");
+      im.src = a.src; im.alt = t; cap.textContent = t;
+      onc.disabled = idx === 0; snr.disabled = idx === dugs.length - 1;
+    };
+    const kapat = () => {
+      if (!dlg.open || dlg.classList.contains("kapaniyor")) return;
+      if (azHareket) { dlg.close(); return; }
+      dlg.classList.add("kapaniyor"); setTimeout(() => dlg.close(), 180);
+    };
+    const kur = () => {
+      dlg = document.createElement("dialog"); dlg.className = "buyut"; dlg.setAttribute("aria-label", g.getAttribute("aria-label") || "");
+      dlg.innerHTML = `<div class="buyut-ic"><button type="button" class="buyut-dug buyut-kapat" aria-label="${kapatEt}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`
+        + `<div class="buyut-tel"><span class="tel"><img alt="" width="720" height="1564" decoding="async"></span></div>`
+        + `<div class="buyut-alt"><button type="button" class="buyut-dug buyut-onc" aria-label="${sar.querySelector(".gal-dug.sol").getAttribute("aria-label")}">${ok(true)}</button>`
+        + `<p class="buyut-cap" aria-live="polite"></p><button type="button" class="buyut-dug buyut-snr" aria-label="${sar.querySelector(".gal-dug.sag").getAttribute("aria-label")}">${ok(false)}</button></div></div>`;
+      document.body.appendChild(dlg);
+      im = dlg.querySelector("img"); cap = dlg.querySelector(".buyut-cap"); onc = dlg.querySelector(".buyut-onc"); snr = dlg.querySelector(".buyut-snr");
+      dlg.querySelector(".buyut-kapat").addEventListener("click", kapat);
+      onc.addEventListener("click", () => goster(idx - 1)); snr.addEventListener("click", () => goster(idx + 1));
+      dlg.addEventListener("click", (ev) => { if (!ev.target.closest(".buyut-tel, .buyut-dug, .buyut-cap")) kapat(); });
+      dlg.addEventListener("keydown", (ev) => { if (ev.key === "ArrowLeft") { goster(idx - 1); ev.preventDefault(); } else if (ev.key === "ArrowRight") { goster(idx + 1); ev.preventDefault(); } });
+      dlg.addEventListener("cancel", (ev) => { ev.preventDefault(); kapat(); });
+      dlg.addEventListener("close", () => { dlg.classList.remove("kapaniyor"); dugs[idx].scrollIntoView({ inline: "center", block: "nearest" }); dugs[idx].focus(); });
+    };
+    dugs.forEach((d, i) => d.addEventListener("click", () => { if (!dlg) kur(); goster(i); dlg.showModal(); }));
   });
 
   // özellikler: sabit telefon, metin kaydıkça ekran değişir (01.12.2026; CSS yalnız geniş ekranda gösterir)
   const anl = document.querySelector(".anlati");
   if (anl) {
-    const adimlar = [...anl.querySelectorAll(".satir")], resim = [...anl.querySelectorAll(".anlati-tel img")], nokta = [...anl.querySelectorAll(".anlati-nokta i")];
+    const adimlar = [...anl.querySelectorAll(".satir")], resim = [...anl.querySelectorAll(".anlati-tel img")], nokta = [];
+    const sayac = anl.querySelector(".anlati-sayac b"), ray = anl.querySelector(".anlati-ray b");
     const etiket = anl.querySelector(".anlati-etiket"), etB = etiket && etiket.querySelector("b");
     const sec = (i) => {
       [adimlar, resim, nokta].forEach((L) => L.forEach((x, j) => x.classList.toggle("aktif", j === i)));
+      if (sayac) sayac.textContent = String(i + 1).padStart(2, "0");
+      if (ray) ray.style.transform = "scaleX(" + ((i + 1) / adimlar.length).toFixed(4) + ")";
       const ad = resim[i] && resim[i].dataset.et;   // cam etiket: bulunulan özelliğin adı
       if (etB && ad && etB.textContent !== ad) { etB.textContent = ad; etiket.classList.remove("degis"); void etiket.offsetWidth; etiket.classList.add("degis"); }
     };
@@ -100,29 +137,46 @@
     addEventListener("resize", () => { const a = nav.querySelector("[aria-current]"); if (a) koy(a); });
   }
 
-  // sayılar görününce sıfırdan sayar (01.12.2026; 60fps › Ticker). Aralık ("60–260") ve küçük sayılara dokunmaz.
-  // Yalnız ziyaretçi kaydırınca ve o an ekranın altında kalan sayılar için kurulur: kaydırmayan (arama motoru dahil) hep gerçek değeri görür.
+  // sayı çarkı (tur 3): sayı bandı ilk görününce her hane 0-9 sütununda dönüp yerine oturur. HTML'de gerçek değer düz metin kalır;
+  // aralıklara ("60–260") dokunulmaz, harf içeren parçalar düz metin kalır, binlik ayracı korunur. aria-label gerçek değeri taşır.
   const dtler = [...document.querySelectorAll(".sayilar dt")];
   if (dtler.length && "IntersectionObserver" in window && !azHareket) {
-    addEventListener("scroll", () => {
-      const io = new IntersectionObserver((k) => k.forEach((x) => {
-        if (!x.isIntersecting) return; io.unobserve(x.target);
-        const dt = x.target, { asil, m, ayr, son } = dt._sayac;
-        const bicim = (n) => (ayr ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ayr) : String(n));
-        const t0 = performance.now();
-        const kare = (t) => { const p = Math.min(1, Math.max(0, t - t0) / 1100), e = 1 - Math.pow(1 - p, 3);
-          dt.textContent = m[1] + bicim(Math.round(son * e)) + m[3]; if (p < 1) requestAnimationFrame(kare); else dt.textContent = asil; };
-        requestAnimationFrame(kare);
-      }), { threshold: 0.6 });
-      dtler.forEach((dt) => {
-        if (dt.getBoundingClientRect().top < innerHeight) return;
-        const asil = dt.textContent, m = asil.match(/^(\D*)(\d{1,3}(?:[.,]\d{3})+|\d+)(\D*)$/);
-        if (!m || +m[2].replace(/[.,]/g, "") < 2) return;
-        dt._sayac = { asil, m, ayr: (m[2].match(/[.,]/) || [""])[0], son: +m[2].replace(/[.,]/g, "") };
-        dt.textContent = m[1] + "0" + m[3]; io.observe(dt);
-      });
-    }, { once: true, passive: true });
+    const kur = (dt) => {
+      const asil = dt.textContent.trim();
+      if (/\d\s*[–-]\s*\d/.test(asil)) return;
+      let sira = 0;
+      const html = asil.split(/(\d+)/).map((p) => !/^\d+$/.test(p) ? p.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])) :
+        [...p].map((d) => `<span class="dh" aria-hidden="true" style="--d:${10 + +d};--h:${sira++}"><span>${Array.from({ length: 20 }, (_, i) => `<i>${i % 10}</i>`).join("")}</span></span>`).join("")).join("");
+      dt.setAttribute("aria-label", asil); dt.innerHTML = html;
+      requestAnimationFrame(() => requestAnimationFrame(() => dt.querySelectorAll(".dh").forEach((x) => x.classList.add("don"))));
+    };
+    const io = new IntersectionObserver((k) => k.forEach((x) => { if (x.isIntersecting) { io.unobserve(x.target); kur(x.target); } }), { threshold: 0.6 });
+    dtler.forEach((dt) => io.observe(dt));
   }
+
+  // bento ızgara: imleci izleyen ışık (yalnız fareli ortamda)
+  if (fareli) document.querySelectorAll(".izgara, .hk-liste").forEach((g) => g.addEventListener("pointermove", (ev) => {
+    const c = ev.target.closest && ev.target.closest(".iz, .hk"); if (!c) return;
+    const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (ev.clientX - r.left) + "px"); c.style.setProperty("--my", (ev.clientY - r.top) + "px");
+  }, { passive: true }));
+
+  // telefonda yatay kaydırmalı kartların nokta göstergesi (CSS yalnız ≤640 px'te gösterir)
+  document.querySelectorAll("[data-kay]").forEach((kap) => {
+    const cocuk = [...kap.children]; if (cocuk.length < 2) return;
+    const nk = document.createElement("div"); nk.className = "kay-nokta"; nk.setAttribute("aria-hidden", "true");
+    nk.innerHTML = cocuk.map((_, i) => "<i" + (i ? "" : ' class="aktif"') + "></i>").join(""); kap.after(nk);
+    const noktalar = [...nk.children];
+    let bekle = 0;
+    const guncelle = () => {
+      bekle = 0;
+      const adim = cocuk[1].offsetLeft - cocuk[0].offsetLeft || 1;
+      let i = Math.round(kap.scrollLeft / adim);
+      if (kap.scrollLeft + kap.clientWidth >= kap.scrollWidth - 4) i = cocuk.length - 1;
+      i = Math.max(0, Math.min(cocuk.length - 1, i));
+      noktalar.forEach((n, j) => n.classList.toggle("aktif", j === i));
+    };
+    kap.addEventListener("scroll", () => { if (!bekle) bekle = requestAnimationFrame(guncelle); }, { passive: true });
+  });
 
   // giriş sahnesi: cam kartlar fareye göre hafifçe kayar (uy.css yuz animasyonu --px/--py okur)
   const sahne = document.querySelector(".sahne");
