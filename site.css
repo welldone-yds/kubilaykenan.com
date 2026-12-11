@@ -200,6 +200,11 @@ footer { color: var(--muted); font-size: 14px; padding: 18px 0 40px; }
 .yazi-govde :is(.yazi-liste, .pdf-liste, .ar-liste) > li { margin-bottom: 0; }
 .yazi-govde li { margin-bottom: 6px; }
 .yazi-govde a:not(.ada-btn) { color: var(--green-dark); }
+.yazi-tablo { overflow-x: auto; margin: 14px 0 20px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.yazi-tablo table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.yazi-tablo th, .yazi-tablo td { padding: 11px 14px; text-align: right; } .yazi-tablo :is(th, td):first-child { text-align: left; }
+.yazi-tablo th { background: #F7EFD2; color: var(--heading); font-weight: 700; } .yazi-tablo tbody tr + tr td { border-top: 1px solid var(--line); }
+@media (max-width: 560px) { .yazi-tablo table { font-size: 14.5px; } .yazi-tablo th, .yazi-tablo td { padding: 9px 10px; } }
 .taslak-serit { background: #fff3cd; border: 1px solid #f0d58a; color: #6e5a0e; border-radius: 12px; padding: 10px 14px; font-weight: 600; margin: 8px 0 0; }
 .yazi-liste { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; max-width: 760px; }
 .yazi-liste a { display: block; text-decoration: none; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
