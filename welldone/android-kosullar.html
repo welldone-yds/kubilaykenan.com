@@ -49,6 +49,12 @@ ul, ol { margin: 0; padding-left: 22px; } li { margin: 2px 0; }
 a { color: var(--vurgu); }
 .not { background: var(--yumusak); border-radius: 16px; padding: 14px 18px; margin: 0 0 14px; }
 footer { text-align: center; color: var(--ikincil); font-size: 14px; margin-top: 28px; }
+/* Dokunma alanı (11.12.2026): görünüm ve yerleşim değişmez; parmakla dokunulan alan görünmez ::after ile 44 px olur.
+   :where özgüllüğü sıfırlar, var olan konum kurallarını ezmez. */
+@media (pointer:coarse){
+:where(nav a,footer a,a[href^="mailto:"]){position:relative}
+:where(nav a,footer a,a[href^="mailto:"])::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
+}
 </style>
 </head>
 <body>

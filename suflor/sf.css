@@ -117,3 +117,10 @@ footer a{margin-right:16px;text-decoration:none}footer a:hover{color:var(--yazi)
   *,*::before,*::after{animation:none!important;transition:none!important}
   .giris h1 .kelime,.belir{opacity:1;transform:none}
 }
+
+/* Dokunma alanı (11.12.2026): görünüm ve yerleşim değişmez; parmakla dokunulan alan görünmez ::after ile 44 px olur.
+   :where özgüllüğü sıfırlar, var olan konum kurallarını ezmez. */
+@media (pointer:coarse){
+:where(footer a,.ust a,.iletisim a,a[href^="mailto:"]){position:relative}
+:where(footer a,.ust a,.iletisim a,a[href^="mailto:"])::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
+}

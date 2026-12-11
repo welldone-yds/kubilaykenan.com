@@ -440,7 +440,7 @@ footer a:hover { color: var(--vurgu); }
  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}}
 </script>
 <link rel="alternate" hreflang="tr" href="https://kubilaykenan.com/welldone/"><link rel="alternate" hreflang="en" href="https://kubilaykenan.com/en/welldone/"><link rel="alternate" hreflang="de" href="https://kubilaykenan.com/de/welldone/"><link rel="alternate" hreflang="x-default" href="https://kubilaykenan.com/welldone/">
-<link rel="stylesheet" href="/menu.css?v=db518b5f">
+<link rel="stylesheet" href="/menu.css?v=b5101bcb">
 </head>
 <body>
 <a class="atla" href="#icerik">Skip to content</a>
@@ -468,6 +468,13 @@ you just open it and start, without wondering what to study today.</p>
 <div class="ust-satir"><b>e-YDS 2026/12 İngilizce</b><div class="gun"><strong>59</strong><small>days left</small></div></div>
 <span class="bant">Saturday, 19 December 2026</span>
 </div>
+<script>/* Örnek kart bayatlamasın: sıradaki İngilizce sınav ve kalan gün takvimden (liste üretimde dolar); betik çalışmazsa yukarıdaki sabit örnek kalır. */
+(function(){var L=[["e-YDS 2026/12 İngilizce","2026-12-19"],["e-YDS 2027/1 İngilizce","2027-01-16"],["e-YDS 2027/2 İngilizce","2027-02-06"],["2027-YÖKDİL/1","2027-02-28"],["2027-YDS/1","2027-03-28"],["e-YDS 2027/4 İngilizce","2027-04-24"],["e-YDS 2027/6 İngilizce","2027-06-26"],["2027-YÖKDİL/2","2027-07-25"],["e-YDS 2027/9 İngilizce","2027-08-21"],["e-YDS 2027/10 İngilizce","2027-09-25"],["e-YDS 2027/11 Farsça/İngilizce","2027-10-16"],["2027-YDS/2","2027-11-21"]],k=document.querySelector(".yuzen.y1"),n=new Date(),s=null,g=0;if(!k)return;
+for(var i=0;i<L.length;i++){g=Math.ceil((new Date(L[i][1]+"T00:00:00+03:00")-n)/864e5);if(g>=1){s=L[i];break}}
+if(!s)return;var tr=document.documentElement.lang==="tr";
+k.querySelector(".ust-satir b").textContent=s[0];k.querySelector(".gun strong").textContent=g;
+if(!tr&&g===1)k.querySelector(".gun small").textContent="day left";
+k.querySelector(".bant").textContent=new Date(s[1]+"T12:00:00+03:00").toLocaleDateString(tr?"tr-TR":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Europe/Istanbul"})})();</script>
 
 <div class="yuzen y2" aria-hidden="true">
 <span class="el">Estimated score</span>
@@ -760,6 +767,6 @@ With everything in one place, there is no daily decision about what to study.</p
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5bfe31e556a84b308a801fb8a0254baf"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="/menu.js?v=db518b5f" defer></script>
+<script src="/menu.js?v=b5101bcb" defer></script>
 </body>
 </html>

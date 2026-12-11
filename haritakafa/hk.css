@@ -48,3 +48,10 @@ footer a{margin-right:14px}footer b{color:var(--yazi)}
 .metin{max-width:680px;margin:0 auto;padding:30px 20px 60px}.metin h1{font-size:clamp(34px,6vw,50px);margin:10px 0 18px;max-width:none}.metin h2{font-size:24px;margin:30px 0 6px}.metin p,.metin li{color:var(--soluk)}.metin a{color:var(--vurguk)}.metin b{color:var(--yazi)}
 .metin .tarih{font-size:14px}
 @media (max-width:820px){.ust nav a:first-child{display:none}.k,.k.g3,.k.g4{grid-column:span 6}.telefonlar{margin-bottom:-60px}.tel:first-child,.tel:last-child{display:none}.tel.orta{width:min(68vw,300px)}section{padding:48px 0}}
+
+/* Dokunma alanı (11.12.2026): görünüm ve yerleşim değişmez; parmakla dokunulan alan görünmez ::after ile 44 px olur.
+   :where özgüllüğü sıfırlar, var olan konum kurallarını ezmez. */
+@media (pointer:coarse){
+:where(footer a,.ust a,.iletisim a,a[href^="mailto:"]){position:relative}
+:where(footer a,.ust a,.iletisim a,a[href^="mailto:"])::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
+}

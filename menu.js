@@ -82,6 +82,39 @@
   ust.querySelectorAll(".mega a").forEach((a) => a.addEventListener("click", () => cekmece(false)));
   dar.addEventListener("change", () => cekmece(false));
 
+  // Ok tuşları (11.12.2026). Tab eskisi gibi çalışır; oklar kısa yoldur.
+  // Bilgisayarda: ← → başlıklar arasında, ↓ panoyu açıp ilk bağlantıya; panoda ↑ ↓ bağlantılar arasında (ilkinden ↑ başlığa döner),
+  // ← → komşu başlığa, Home/End ilk/son. Dar ekranda (tam ekran liste): ↑ ↓ görünen bütün satırlar arasında.
+  const baslar = [...ust.querySelectorAll(".mega-dug")];
+  const gorunen = (el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden";
+  ust.querySelector(".mega")?.addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const k = e.key, hedef = e.target.closest("a, button"), oge = hedef?.closest(".mega-oge");
+    if (!oge || !["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight", "Home", "End"].includes(k)) return;
+    let git = null;
+    if (dar.matches) {
+      if (k === "ArrowLeft" || k === "ArrowRight") return;
+      const sira = [...ust.querySelectorAll(".mega-dug, .mega-pano a")].filter(gorunen), i = sira.indexOf(hedef);
+      git = k === "Home" ? sira[0] : k === "End" ? sira[sira.length - 1] : sira[i + (k === "ArrowDown" ? 1 : -1)];
+    } else if (hedef.classList.contains("mega-dug")) {
+      const i = baslar.indexOf(hedef), n = baslar.length;
+      if (k === "ArrowRight") git = baslar[(i + 1) % n];
+      else if (k === "ArrowLeft") git = baslar[(i - 1 + n) % n];
+      else if (k === "Home") git = baslar[0];
+      else if (k === "End") git = baslar[n - 1];
+      else if (k === "ArrowDown" && ogeler.includes(oge)) { goster(oge, true); git = [...oge.querySelectorAll(".mega-pano a")].find(gorunen); }
+    } else {
+      const sira = [...oge.querySelectorAll(".mega-pano a")].filter(gorunen), i = sira.indexOf(hedef), dug = oge.querySelector(".mega-dug");
+      if (k === "ArrowDown") git = sira[i + 1] || sira[0];
+      else if (k === "ArrowUp") git = i > 0 ? sira[i - 1] : dug;
+      else if (k === "Home") git = sira[0];
+      else if (k === "End") git = sira[sira.length - 1];
+      else { const b = baslar.indexOf(dug), n = baslar.length; git = baslar[(b + (k === "ArrowRight" ? 1 : -1) + n) % n]; }
+    }
+    if (!git) return;
+    e.preventDefault(); git.focus();
+  });
+
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     const acik = ogeler.find((o) => o.classList.contains("acik"));

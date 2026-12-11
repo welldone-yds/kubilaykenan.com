@@ -160,3 +160,11 @@ html.sivi .pt .cip{background:linear-gradient(180deg,rgba(139,124,255,.26),rgba(
 @media (max-width:640px){.k-sira>.k{display:flex;flex-direction:column}.k-sira>.k .gorsel{margin-top:auto;padding-top:20px}}
 /* Dar telefon (≤420 px): üst çubuk iki satıra kırılabilir, uzun başlık ve altbilgi bağlantıları taşmaz (Almanca sayfalarda görülmüştü) */
 @media(max-width:420px){.ust{flex-wrap:wrap;row-gap:0}.ust nav{margin-left:auto}.metin h1{font-size:clamp(26px,8.4vw,34px);overflow-wrap:anywhere}footer .sar>span:first-child{display:flex;flex-wrap:wrap;row-gap:4px}}
+
+/* Dokunma alanı (11.12.2026): görünüm ve yerleşim değişmez; parmakla dokunulan alan görünmez ::after ile 44 px olur.
+   :where özgüllüğü sıfırlar, var olan konum kurallarını ezmez. */
+@media (pointer:coarse){
+:where(footer a,.ust a,.iletisim a,a[href^="mailto:"]){position:relative}
+:where(footer a,.ust a,.iletisim a,a[href^="mailto:"])::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
+summary{padding:11px 0;margin:-11px 0}
+}

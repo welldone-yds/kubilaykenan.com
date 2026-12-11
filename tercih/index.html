@@ -12,7 +12,7 @@
 <meta property="og:title" content="Tercih Sihirbazı"><meta property="og:description" content="YKS tercih sihirbazı: puanına ya da sırana göre ÖSYM 2026 yerleştirme sonuçları ve YÖK Atlas sıralarıyla güvenli, hedef, riskli programlar; tercih listeni kur.">
 <meta property="og:image" content="https://kubilaykenan.com/og.png?v=c75e2815"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fontlar/Inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fontlar/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/408e786fe4.css">
+<link rel="stylesheet" href="/css/551cd6cc6d.css">
 <style>
 /* Well-Done maskotu (maskot.svg) kıpırtıları: ana sayfa, düello ve seviye testi ortak. Kapsayıcıya .selam / .ucuyor eklenir. */
 /* maskot kıpırtıları: göz kırpma, püskül, kep, el sallama, hafif süzülme */
@@ -92,7 +92,7 @@
 .du-sec button[disabled] { cursor: default; }
 .du-sec button.dogru { background: #EEF7EE; border-color: #2E7D32; }
 .du-sec button.yanlis { background: #FBEDEC; border-color: #B3261E; }
-.du-sec .rozet { position: absolute; top: -9px; right: 10px; font: 800 10px/1 var(--font-sans); letter-spacing: .05em; padding: 4px 7px; border-radius: 6px; background: #3D091B; color: #fff; }
+.du-sec .rozet { position: absolute; top: -9px; right: 10px; font: 800 11px/1 var(--font-sans); letter-spacing: .05em; padding: 4px 7px; border-radius: 6px; background: #3D091B; color: #fff; }
 .du-alt { display: flex; align-items: center; gap: 12px; margin-top: 18px; min-height: 70px; }
 .du-alt .maskot { width: 64px; height: auto; flex: none; overflow: visible; }
 .du-alt .balon { font-size: 14px; padding: 10px 14px; }
@@ -215,7 +215,7 @@
 .tr-kosul b { display: inline-block; min-width: 58px; color: #7A5D0B; font-family: ui-monospace, Menlo, monospace; }
 .tr-bos { color: var(--s); padding: 22px 12px; text-align: center; margin: 0; }
 .tr-aciklama, .tr-uyari { font-size: 13px; color: var(--s); }
-.tr-uyari { max-width: 900px; margin: 26px auto 0; }
+.tr-uyari { max-width: 60ch; margin: 26px 0 0; }
 
 /* liste */
 .tr-liste { position: sticky; top: 12px; background: #fff; border: 1px solid var(--c); border-radius: 22px; padding: 18px; box-shadow: 0 14px 40px rgba(61, 9, 27, .07); max-height: calc(100vh - 24px); overflow: auto; }
@@ -701,10 +701,12 @@ ${k ? `<p class="kb">Özel koşul ve açıklamalar (ÖSYM kılavuzu)</p><ul clas
   // ---------- açılış: adres > kayıtlı durum ----------
   const q = new URLSearchParams(location.search);
   (async () => {
-    const t = q.get("t"), s = parseInt(q.get("s"), 10), p = parseFloat(q.get("p"));
+    const t = q.get("t"), s = parseInt(q.get("s"), 10), pHam = parseFloat(q.get("p"));
+    const p = pHam >= 100 && pHam <= 560 ? pHam : NaN;   // adresten gelen puan da formdaki sınırda (100–560); ?p=999 "sıra 1" vermesin
     if (t && TUR_AD[t]) {
       if (t !== durum.tur) durum = Object.assign({}, VARS, { tur: t });
-      if (s > 0) { durum.sira = s; durum.siraElle = true; durum.puan = null; }
+      // adresteki sıra kayıtlı sırayla aynıysa (sayfa yenilendi) "tahmini" bilgisi ve puan korunur; farklıysa elle girilmiş sayılır
+      if (s > 0) { if (durum.sira !== s) { durum.sira = s; durum.siraElle = true; durum.puan = null; } }
       else if (p >= 100) { durum.sira = null; }
       if (q.get("il")) durum.sehir = q.get("il").split(",").filter(Boolean);
       if (q.get("q")) durum.ara = q.get("q");
@@ -873,6 +875,6 @@ if ("serviceWorker" in navigator) addEventListener("load", () => {
   addEventListener("appinstalled", () => d.forEach(x => { x.hidden = true; })); })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5bfe31e556a84b308a801fb8a0254baf"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="/menu.js?v=db518b5f" defer></script>
+<script src="/menu.js?v=b5101bcb" defer></script>
 </body>
 </html>

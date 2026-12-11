@@ -12,7 +12,7 @@
 <meta property="og:title" content="Çıkmış Sınav Optik Kontrol"><meta property="og:description" content="Çıkmış YDS ve YÖKDİL sınavlarını kâğıtta çöz, cevaplarını gir: ÖSYM cevap anahtarıyla doğru, yanlış, boş, puan ve bölüm dökümü. Ücretsiz, üyeliksiz.">
 <meta property="og:image" content="https://kubilaykenan.com/og.png?v=c75e2815"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fontlar/Inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fontlar/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/408e786fe4.css">
+<link rel="stylesheet" href="/css/551cd6cc6d.css">
 <style>
 /* Well-Done maskotu (maskot.svg) kıpırtıları: ana sayfa, düello ve seviye testi ortak. Kapsayıcıya .selam / .ucuyor eklenir. */
 /* maskot kıpırtıları: göz kırpma, püskül, kep, el sallama, hafif süzülme */
@@ -92,7 +92,7 @@
 .du-sec button[disabled] { cursor: default; }
 .du-sec button.dogru { background: #EEF7EE; border-color: #2E7D32; }
 .du-sec button.yanlis { background: #FBEDEC; border-color: #B3261E; }
-.du-sec .rozet { position: absolute; top: -9px; right: 10px; font: 800 10px/1 var(--font-sans); letter-spacing: .05em; padding: 4px 7px; border-radius: 6px; background: #3D091B; color: #fff; }
+.du-sec .rozet { position: absolute; top: -9px; right: 10px; font: 800 11px/1 var(--font-sans); letter-spacing: .05em; padding: 4px 7px; border-radius: 6px; background: #3D091B; color: #fff; }
 .du-alt { display: flex; align-items: center; gap: 12px; margin-top: 18px; min-height: 70px; }
 .du-alt .maskot { width: 64px; height: auto; flex: none; overflow: visible; }
 .du-alt .balon { font-size: 14px; padding: 10px 14px; }
@@ -327,7 +327,8 @@
     for (let n = 1; n <= 80; n++) {
       const b = bolumAd(n);
       if (b !== onceki) { h += `<li class="o-bas">${b}</li>`; onceki = b; }
-      h += `<li><span>${n}</span>${[...H].map(c => `<button type="button" data-n="${n}" data-c="${c}" aria-pressed="${cevap[n - 1] === c}" aria-label="${n}. soru ${c}">${c}</button>`).join("")}</li>`;
+      const durak = H.includes(cevap[n - 1]) ? cevap[n - 1] : "A";   // satır başına tek Tab durağı: işaretli şık, yoksa A
+      h += `<li><span>${n}</span>${[...H].map(c => `<button type="button" data-n="${n}" data-c="${c}" tabindex="${c === durak ? 0 : -1}" aria-pressed="${cevap[n - 1] === c}" aria-label="${n}. soru ${c}">${c}</button>`).join("")}</li>`;
     }
     $(".o-form").innerHTML = h;
     $("#o-hizli").value = cevap.join("").replace(/\s+$/, "");
@@ -338,8 +339,20 @@
   $(".o-form").addEventListener("click", e => {
     const b = e.target.closest("[data-n]"); if (!b) return;
     const i = +b.dataset.n - 1; cevap[i] = cevap[i] === b.dataset.c ? " " : b.dataset.c;   // aynı şıkka yeniden basınca silinir
-    b.parentElement.querySelectorAll("[data-c]").forEach(x => x.setAttribute("aria-pressed", cevap[i] === x.dataset.c));
+    b.parentElement.querySelectorAll("[data-c]").forEach(x => { x.setAttribute("aria-pressed", cevap[i] === x.dataset.c); x.tabIndex = x === b ? 0 : -1; });
     $("#o-hizli").value = cevap.join("").replace(/\s+$/, ""); kaydet(); sayac();
+  });
+  // Klavye (11.12.2026): 400 düğme 400 Tab durağıydı. Artık Tab sorudan soruya geçer; ← → şıklar, ↑ ↓ sorular arasında gezer, Home/End A/E.
+  $(".o-form").addEventListener("keydown", e => {
+    const b = e.target.closest("[data-n]"); if (!b || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    let n = +b.dataset.n, c = H.indexOf(b.dataset.c);
+    if (e.key === "ArrowRight") c = Math.min(4, c + 1); else if (e.key === "ArrowLeft") c = Math.max(0, c - 1);
+    else if (e.key === "ArrowDown") n = Math.min(80, n + 1); else if (e.key === "ArrowUp") n = Math.max(1, n - 1);
+    else if (e.key === "Home") c = 0; else if (e.key === "End") c = 4; else return;
+    e.preventDefault();
+    const h = $(`[data-n="${n}"][data-c="${H[c]}"]`); if (!h) return;
+    h.parentElement.querySelectorAll("[data-c]").forEach(x => { x.tabIndex = x === h ? 0 : -1; });
+    h.focus();
   });
   $("#o-hizli").addEventListener("input", e => {   // hızlı giriş: harfler sırayla; boş için nokta, tire ya da boşluk
     const t = e.target.value.toUpperCase().replace(/[^ABCDE.\- ]/g, "").replace(/[.\-]/g, " ").slice(0, 80);
@@ -531,6 +544,6 @@ if ("serviceWorker" in navigator) addEventListener("load", () => {
   addEventListener("appinstalled", () => d.forEach(x => { x.hidden = true; })); })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5bfe31e556a84b308a801fb8a0254baf"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="/menu.js?v=db518b5f" defer></script>
+<script src="/menu.js?v=b5101bcb" defer></script>
 </body>
 </html>

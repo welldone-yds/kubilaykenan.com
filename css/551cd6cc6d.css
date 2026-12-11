@@ -405,7 +405,7 @@ a { color: inherit; }
 .marka { display: inline-flex; align-items: center; gap: 10px; font: 800 20px/1 var(--font-display); color: var(--heading); text-decoration: none; white-space: nowrap; }
 .marka-isaret { flex: none; width: 34px; height: 34px; display: block; }
 .marka span { display: grid; gap: 4px; }
-.marka small { font: 600 10px/1 var(--font-sans); letter-spacing: .3em; text-transform: uppercase; color: #8A6A0E; }
+.marka small { font: 600 11px/1 var(--font-sans); letter-spacing: .26em; text-transform: uppercase; color: #8A6A0E; }
 .ust .marka { padding: 5px 0; margin: -5px 0; }   /* parmakla dokunma alanı ~44 px, görünüm aynı */
 .ust nav { display: flex; align-items: center; gap: 18px; font-weight: 600; font-size: 15px; }
 .ust nav a { color: var(--heading); text-decoration: none; padding-block: 11px; }

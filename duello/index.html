@@ -12,7 +12,7 @@
 <meta property="og:title" content="Kelime Düellosu"><meta property="og:description" content="YDS kelimeleriyle hızlı düello: 10 kelime, her biri için 10 saniye; eş anlamlısını ya da Türkçe anlamını rakibinden önce bul. Ücretsiz, kayıt yok.">
 <meta property="og:image" content="https://kubilaykenan.com/og/duello.jpg?v=ebdb71e0"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fontlar/Inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fontlar/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/408e786fe4.css">
+<link rel="stylesheet" href="/css/551cd6cc6d.css">
 <style>
 /* Well-Done maskotu (maskot.svg) kıpırtıları: ana sayfa, düello ve seviye testi ortak. Kapsayıcıya .selam / .ucuyor eklenir. */
 /* maskot kıpırtıları: göz kırpma, püskül, kep, el sallama, hafif süzülme */
@@ -92,7 +92,7 @@
 .du-sec button[disabled] { cursor: default; }
 .du-sec button.dogru { background: #EEF7EE; border-color: #2E7D32; }
 .du-sec button.yanlis { background: #FBEDEC; border-color: #B3261E; }
-.du-sec .rozet { position: absolute; top: -9px; right: 10px; font: 800 10px/1 var(--font-sans); letter-spacing: .05em; padding: 4px 7px; border-radius: 6px; background: #3D091B; color: #fff; }
+.du-sec .rozet { position: absolute; top: -9px; right: 10px; font: 800 11px/1 var(--font-sans); letter-spacing: .05em; padding: 4px 7px; border-radius: 6px; background: #3D091B; color: #fff; }
 .du-alt { display: flex; align-items: center; gap: 12px; margin-top: 18px; min-height: 70px; }
 .du-alt .maskot { width: 64px; height: auto; flex: none; overflow: visible; }
 .du-alt .balon { font-size: 14px; padding: 10px 14px; }
@@ -354,6 +354,7 @@
   const yaz = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
   let veri = null, rakip = oku("duello-rakip") || "kalfa", turlar = [], t = 0, ben = 0, o = 0, zam = null, bas = 0, bitti = false;
+  let odakI = -1;   // cevap verilirken odaktaki seçeneğin sırası; yeni turda odak oraya döner (-1: odak oyunda değildi)
   const yukle = () => veri || (veri = fetch(CELD_KIPI ? kok.dataset.celd : kok.dataset.veri).then(r => r.json()));
   yukle();
 
@@ -406,6 +407,7 @@
     t = 0; ben = 0; o = 0; bitti = false;
     $("[data-o-ad]").textContent = RAKIP[rakip].ad;
     const av = $(".du-skor .rakip"); av.className = "du-av rakip " + rakip; av.textContent = RAKIP[rakip].ad[0];
+    odakI = giris.contains(document.activeElement) || son.contains(document.activeElement) ? 0 : -1;   // klavyeyle başlatıldı: odak ilk seçeneğe
     giris.hidden = true; son.hidden = true; oyun.hidden = false;
     konus($(".du-alt"), `${not}${RAKIP[rakip].ad} hazır. Başlıyoruz!`, "selam");
     tur();
@@ -422,6 +424,8 @@
       b.disabled = false; b.className = ""; b.lang = s.tr ? "en" : (s.ne.startsWith("Türkçe") ? "tr" : "en");
       b.textContent = s.secenek[i];
     });
+    // odak, cevap verilen düğmenin yerine döner (düğmeler devre dışı kalınca sayfanın başına düşüyordu)
+    if (odakI >= 0) { $$(".du-sec button")[odakI]?.focus({ preventScroll: true }); odakI = -1; }
     $(".du-durum [data-not]").textContent = "";
     bas = performance.now();
     const cubuk = $(".du-sure i");
@@ -449,6 +453,7 @@
     const benP = secim === s.d ? puan(gecen) : 0, botP = s.botGercek != null && s.botSecim === s.d ? puan(s.botGercek) : 0;
     ben += benP; o += botP; s.benP = benP;
     const dug = $$(".du-sec button");
+    odakI = dug.indexOf(document.activeElement);
     dug.forEach((b, i) => { b.disabled = true; if (i === s.d) b.classList.add("dogru"); else if (i === secim) b.classList.add("yanlis"); });
     if (s.botGercek != null) { const r = document.createElement("span"); r.className = "rozet"; r.textContent = RAKIP[rakip].ad; dug[s.botSecim].appendChild(r); }
     $(".du-sure i").style.transition = "none";
@@ -465,6 +470,7 @@
 
   const sonuc = () => {
     bitti = true; oyun.hidden = true; son.hidden = false;
+    if (odakI >= 0) { const h = $(".du-son h2"); h.tabIndex = -1; h.focus({ preventScroll: true }); odakI = -1; }
     const R = RAKIP[rakip], dogru = turlar.filter(s => s.benSecim === s.d).length;
     const baslik = ben > o ? `${R.bel} yendin!` : ben < o ? `${R.yon} yenildin.` : "Berabere!";
     $(".du-son h2").textContent = baslik;
@@ -502,7 +508,11 @@
 
   $("[data-basla]").addEventListener("click", basla);
   $("[data-tekrar]").addEventListener("click", basla);
-  $("[data-rakip-degis]").addEventListener("click", () => { son.hidden = true; giris.hidden = false; rekorGoster(); });
+  $("[data-rakip-degis]").addEventListener("click", e => {
+    const klavye = document.activeElement === e.currentTarget;
+    son.hidden = true; giris.hidden = false; rekorGoster();
+    if (klavye) (giris.querySelector("[aria-pressed=true], [aria-checked=true]") || $("[data-basla]")).focus();
+  });
 })();
 </script>
 <script>
@@ -653,6 +663,6 @@ if ("serviceWorker" in navigator) addEventListener("load", () => {
   addEventListener("appinstalled", () => d.forEach(x => { x.hidden = true; })); })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5bfe31e556a84b308a801fb8a0254baf"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="/menu.js?v=db518b5f" defer></script>
+<script src="/menu.js?v=b5101bcb" defer></script>
 </body>
 </html>
