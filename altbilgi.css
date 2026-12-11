@@ -97,3 +97,8 @@ p, li { text-wrap: pretty; }
 /* Rakamlar: sayaç, tablo ve istatistiklerde sütunlar kaymasın */
 td, th, output, .sayilar b, .sayi, .akis-no, .ks-g, .bn-sonuc strong, .sinav .sayi, #kk-ph b, #kk-ph strong, .sy { font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) { body .bn-ara span { white-space: normal; line-height: 1.3; } }   /* uzun yer tutucu (DE) kesilmesin, iki satıra insin */
+/* Dokunmatik tablette (iPad) dokunma hedefleri ≥ 40 px; fareli ekranda görünüm aynı */
+@media (pointer: coarse) and (min-width: 761px) {
+  body .ab-ep, body .ks-k a { display: inline-flex; align-items: center; min-height: 40px; }
+  body details summary { padding-block: 9px; }
+}

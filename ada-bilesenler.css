@@ -1,7 +1,7 @@
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px;line-height:1.6}
 .ada-h{font-family:var(--font-display);color:var(--heading);margin:0;letter-spacing:0}
 .ada-h b{color:var(--green);font-weight:inherit}
-:where(.ada-btn,.ada-chips button,.ada-stepper button):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+:where(.ada-btn,.ada-chips button,.ada-stepper button):focus-visible{outline:3px solid #3D091B;outline-offset:2px;box-shadow:0 0 0 2px #fff}
 /* Button */
 .ada-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 15px/1 var(--font-sans);padding:12px 18px;border-radius:var(--radius-pill);border:0;cursor:pointer;text-decoration:none;background:var(--green);color:var(--on-bright);transition:transform .15s,background .15s}
 .ada-btn svg{width:16px;height:16px;flex:none}

@@ -11,6 +11,7 @@
 /* /fitdefter/fd.css */
 /* FitDefter sayfaları (16.11.2026) — uygulamanın "Volt" kimliği: koyu zemin, limon yeşili vurgu, PT için çivit. */
 :root{--zemin:#0B0D10;--yuzey:#14171C;--yuzey2:#1B1F26;--cizgi:rgba(255,255,255,.09);--yazi:#F2F4F7;--soluk:rgba(242,244,247,.66);--volt:#C6F432;--volt-koyu:#0B0D10;--pt:#8B7CFF;--sar:min(1120px,calc(100% - 32px))}
+.atla{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--volt);color:var(--volt-koyu);padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none}.atla:focus{left:12px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--zemin);color:var(--yazi);font:400 17px/1.6 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
@@ -168,3 +169,5 @@ html.sivi .pt .cip{background:linear-gradient(180deg,rgba(139,124,255,.26),rgba(
 .ozellik-akis li:nth-child(4n+3){color:var(--pt);background:rgba(139,124,255,.1);border-color:rgba(139,124,255,.22)}
 .dev-ad{font-family:Jost,system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;color:#15181c;margin-top:10px}
 @media (max-width:640px){.k-sira>.k{display:flex;flex-direction:column}.k-sira>.k .gorsel{margin-top:auto;padding-top:20px}}
+/* Dar telefon (≤420 px): üst çubuk iki satıra kırılabilir, uzun başlık ve altbilgi bağlantıları taşmaz (Almanca sayfalarda görülmüştü) */
+@media(max-width:420px){.ust{flex-wrap:wrap;row-gap:0}.ust nav{margin-left:auto}.metin h1{font-size:clamp(26px,8.4vw,34px);overflow-wrap:anywhere}footer .sar>span:first-child{display:flex;flex-wrap:wrap;row-gap:4px}}

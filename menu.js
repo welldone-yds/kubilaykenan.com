@@ -33,6 +33,7 @@
       clearTimeout(bekle);
       bekle = setTimeout(() => { goster(o, true); uzerineAcildi = performance.now(); }, 70);
     });
+    o.addEventListener("focusout", (e) => { if (!dar.matches && e.relatedTarget && !o.contains(e.relatedTarget)) goster(o, false); });
     o.addEventListener("pointerleave", () => {
       if (dar.matches || !fare.matches) return;
       clearTimeout(bekle);
@@ -58,11 +59,24 @@
       }
     }
   };
-  const cekmece = (durum) => {
+  // Dar ekranda menü açıkken arkadaki sayfa inert olur (şeridin kardeşleri; menünün kendisi, arama penceresi ve betikler hariç).
+  const inertler = [];
+  const arkayiKilitle = (durum) => {
+    if (!durum) { inertler.splice(0).forEach((e) => { e.inert = false; }); return; }
+    for (let yol = ust; yol && yol !== document.body; yol = yol.parentElement) {
+      [...yol.parentElement.children].forEach((k) => {
+        if (k === yol || k.matches("dialog, script, style, svg, link")) return;
+        k.inert = true; inertler.push(k);
+      });
+    }
+  };
+  const cekmece = (durum, geri) => {
     if (dar.matches || !durum) serbestBirak(durum);
     document.documentElement.classList.toggle("mega-acik", durum);
     ac?.setAttribute("aria-expanded", String(durum));
-    if (!durum) kapat();
+    arkayiKilitle(durum && dar.matches);
+    if (durum && dar.matches) ust.querySelector(".mega-dug")?.focus();
+    if (!durum) { kapat(); if (geri) ac?.focus(); }
   };
   ac?.addEventListener("click", () => cekmece(!document.documentElement.classList.contains("mega-acik")));
   ust.querySelectorAll(".mega a").forEach((a) => a.addEventListener("click", () => cekmece(false)));
@@ -71,8 +85,9 @@
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     const acik = ogeler.find((o) => o.classList.contains("acik"));
-    cekmece(false);
-    acik?.querySelector(".mega-dug").focus();
+    const cekmeceAcikti = document.documentElement.classList.contains("mega-acik");
+    cekmece(false, dar.matches && cekmeceAcikti);
+    if (!dar.matches) acik?.querySelector(".mega-dug").focus();
   });
   document.addEventListener("click", (e) => { if (!ust.contains(e.target)) kapat(); });
 })();
@@ -94,9 +109,9 @@
   };
   const ogeler = [
     [kok, "ev", tr ? "Ana sayfa" : de ? "Start" : "Home"],
-    ["/sozluk/", "soz", tr ? "Sözlük" : de ? "Wörterbuch" : "Dictionary"],
+    ["/sozluk/", "soz", tr ? "Sözlük" : de ? "Wörter" : "Dictionary"],
     ["/puan-hesaplama/", "puan", tr ? "Puan" : de ? "Punkte" : "Score"],
-    [kok + "#sinav", "takvim", tr ? "Sınavlar" : de ? "Prüfungen" : "Exams"],
+    [kok + "#sinav", "takvim", tr ? "Sınavlar" : de ? "Termine" : "Exams"],
     [null, "ara", tr ? "Ara" : de ? "Suche" : "Search"],
   ];
   const nav = document.createElement("nav");

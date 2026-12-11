@@ -37,9 +37,12 @@
       hepsi(".yuzen").forEach((e, i) => gec(e, 650 + i * 40));
       h1.classList.add("kor-hazir");
       requestAnimationFrame(() => requestAnimationFrame(() => html.classList.add("kor-basla")));
+      // Giriş metni (.alt) çoğu ekranda sayfanın en büyük öğesi (LCP). Opaklık geçişi bileşimleyicide yürüdüğü için tarayıcı onu ancak
+      // bir sonraki gerçek boyamada "göründü" sayıyor; geçişi biter bitmez (380 + 600 ms) kalıcı hâline alınırsa bu an 1700 ms'yi beklemez.
+      setTimeout(() => hepsi(".alt").forEach((e) => e.classList.add("kor-tamam")), 1040);
       setTimeout(() => {   // bitti: başlığı özgün hâline döndür, geçici sınıfları kaldır
         h1.innerHTML = ilk; h1.classList.remove("kor-hazir"); if (!etiketti) h1.removeAttribute("aria-label");
-        html.classList.remove("kor-bekle", "kor-basla");
+        html.classList.remove("kor-bekle", "kor-basla"); hepsi(".kor-tamam").forEach((e) => e.classList.remove("kor-tamam"));
       }, 1700);
     }
   }

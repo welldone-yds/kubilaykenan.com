@@ -108,7 +108,7 @@
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px;line-height:1.6}
 .ada-h{font-family:var(--font-display);color:var(--heading);margin:0;letter-spacing:0}
 .ada-h b{color:var(--green);font-weight:inherit}
-:where(.ada-btn,.ada-chips button,.ada-stepper button):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+:where(.ada-btn,.ada-chips button,.ada-stepper button):focus-visible{outline:3px solid #3D091B;outline-offset:2px;box-shadow:0 0 0 2px #fff}
 /* Button */
 .ada-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 15px/1 var(--font-sans);padding:12px 18px;border-radius:var(--radius-pill);border:0;cursor:pointer;text-decoration:none;background:var(--green);color:var(--on-bright);transition:transform .15s,background .15s}
 .ada-btn svg{width:16px;height:16px;flex:none}
@@ -1078,6 +1078,7 @@ a.bn:hover, a.bn:focus-visible { transform: translateY(-4px); box-shadow: var(--
 .bn-ara { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 8px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px;
           background: #FCFAF7; color: var(--muted); font: 500 15px/1.2 var(--font-sans); text-align: left; cursor: text; transition: border-color .2s, box-shadow .2s; }
 .bn-ara:hover, .bn-ara:focus-visible { border-color: var(--green); box-shadow: 0 0 0 4px var(--focus); outline: none; }
+.bn-ara:focus-visible { outline: 3px solid #3D091B; outline-offset: 2px; }
 .bn-ara svg { width: 18px; height: 18px; flex: none; }
 .bn-ara span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bn-ara kbd { font: 700 12px/1 var(--font-sans); padding: 5px 7px; border-radius: 7px; border: 1px solid var(--line); background: #fff; color: var(--muted); }
@@ -1173,7 +1174,7 @@ a.bn:hover, a.bn:focus-visible { transform: translateY(-4px); box-shadow: var(--
   .ara-pen::backdrop { background: rgba(31, 3, 12, .22); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
   .ara-pen form, .ara-alt { border-color: rgba(61, 9, 27, .09); }
   .ara-pen .kapat { background: rgba(255, 255, 255, .7); border-color: rgba(61, 9, 27, .1); }
-  .ara-sonuc a:hover, .ara-sonuc a[aria-selected="true"] { background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(251, 246, 230, .8));
+  .ara-sonuc a:hover, .ara-sonuc a[aria-current="true"] { background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(251, 246, 230, .8));
              box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(216, 178, 41, .35), 0 0 0 1px rgba(61, 9, 27, .05), 0 4px 12px rgba(61, 9, 27, .08); }
   .ara-pen[open] { animation: ara-yuksel .32s cubic-bezier(.3, 1.3, .45, 1); }
   .ara-pen[open]::backdrop { animation: ara-perde .25s ease; }
@@ -1190,7 +1191,7 @@ a.bn:hover, a.bn:focus-visible { transform: translateY(-4px); box-shadow: var(--
 .ara-pen .kapat { border: 1px solid var(--line); background: #fff; border-radius: 8px; font: 700 12px/1 var(--font-sans); color: var(--muted); padding: 6px 8px; cursor: pointer; }
 .ara-sonuc { list-style: none; margin: 0; padding: 8px; overflow-y: auto; max-height: 420px; }
 .ara-sonuc a { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: baseline; padding: 11px 12px; border-radius: 14px; text-decoration: none; color: inherit; }
-.ara-sonuc a:hover, .ara-sonuc a[aria-selected="true"] { background: var(--green-wash, #FBF6E6); }
+.ara-sonuc a:hover, .ara-sonuc a[aria-current="true"] { background: var(--green-wash, #FBF6E6); }
 .ara-sonuc b { font: 800 18px/1.2 var(--font-display); color: var(--heading); }
 .ara-sonuc .tur { font: 700 11px/1 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--green-dark); justify-self: start; }
 .ara-sonuc .tr { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
@@ -1204,6 +1205,13 @@ a.bn:hover, a.bn:focus-visible { transform: translateY(-4px); box-shadow: var(--
 @media (max-width: 1360px) { .ara-dug span { display: none; } .ara-dug { padding: 8px 10px; } }
 /* telefonda menü: arama + defter simgeleri sığsın diye yazılı bağlantılardan yalnız Sözlük ve dil kalır (diğerleri sayfa içinde var) */
 @media (max-width: 480px) { .ust nav > a:not(.dil):not(.defter-dug):not([href="/sozluk/"]) { display: none; } .ust nav { gap: 8px; } }
+/* Dokunmatik ekranda klavye kısayolu yok: "Esc" yerine kapatma işareti, ok/Enter ipucu yerine yalnız bağlantı */
+@media (pointer: coarse) {
+  .ara-pen .kapat { font-size: 0; padding: 0; width: 34px; height: 34px; border-radius: 50%; flex: none; }
+  .ara-pen .kapat::before { content: "\2715"; font-size: 15px; line-height: 34px; }
+  .ara-alt { justify-content: flex-end; }
+  .ara-alt span { display: none; }
+}
 /* Kelime defteri + seri (21.10.2026): üst çubuk rozeti, yıldız düğmesi, seri çipi (her sayfada) ve /defter/ sayfası. */
 .defter-dug { position: relative; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--line);
               background: var(--bant, #F6F1EC); color: var(--heading) !important; text-decoration: none; padding: 0 !important; }
@@ -1282,7 +1290,7 @@ a.bn:hover, a.bn:focus-visible { transform: translateY(-4px); box-shadow: var(--
 }
 .mega-dug:hover, .mega-oge.acik > .mega-dug { background: var(--green-wash, #FBF6E6); }
 .mega-oge.aktif > .mega-dug { color: var(--green-dark, #7A5D0B); }
-.mega-dug:focus-visible { outline: 3px solid var(--focus, rgba(216, 178, 41, .45)); outline-offset: 2px; }
+.mega-dug:focus-visible { outline: 3px solid #3D091B; outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
 .mega-ok { width: 12px; height: 12px; transition: transform .2s ease; }
 .mega-oge.acik .mega-ok { transform: rotate(180deg); }
 
@@ -1300,7 +1308,8 @@ a.bn:hover, a.bn:focus-visible { transform: translateY(-4px); box-shadow: var(--
   display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; text-decoration: none;
   color: var(--text, #3B3236);
 }
-.mega-sat:hover, .mega-sat:focus-visible { background: var(--green-wash, #FBF6E6); outline: none; }
+.mega-sat:hover { background: var(--green-wash, #FBF6E6); }
+.mega-sat:focus-visible { background: var(--green-wash, #FBF6E6); outline: 3px solid #3D091B; outline-offset: -3px; }
 .mega-sat b { display: block; color: var(--heading, #3D091B); font: 650 15px/1.25 var(--font-sans, Inter, system-ui, sans-serif); }
 .mega-sat small { display: block; margin-top: 2px; color: var(--muted, #6E6266); font-size: 13px; line-height: 1.35; }
 .mega-simge {
@@ -1330,6 +1339,15 @@ a.bn:hover, a.bn:focus-visible { transform: translateY(-4px); box-shadow: var(--
 /* 16.11.2026: uygulama menüleri eklenince 1280 px'te sağdaki "Well-Done" düğmesi taşıyordu (yatay kaydırma) → dizüstünde gizle;
    Well-Done zaten menüde. */
 @media (max-width: 1640px) { .mega-arac .ust-cta { display: none; } }   /* 1512 px MacBook'ta da taşıyordu */
+/* 11.12.2026: iPad yatay ve dar dizüstünde (900–1180 px) menü + arama + TR/EN/DE sığmıyor, sayfa yatay kayıyor, dil düğmeleri kesiliyordu
+   (ana sayfada 900 px'te 185, 1024'te 61 px). Menü sıklaşır, ⌘K ipucu gizlenir; 1024'ün altında marka yazısı da gizlenir, Çift K işareti kalır
+   (bağlantının adı aria-label'da durur). Ölçüm: /, /en/, /de/, /danismanlik/, /yazilar/ 900–1180 arası taşma 0. */
+@media (min-width: 900px) and (max-width: 1180px) {
+  .mega-dug { padding: 0 7px; font-size: 14px; }
+  .mega-arac { gap: 6px; }
+  .mega-arac .ara-dug kbd { display: none; }
+}
+@media (min-width: 900px) and (max-width: 1023px) { .mega-ust .marka span { display: none; } }
 
 /* Telefon ve dikey iPad: ☰ ile tam ekran, katlanır liste */
 @media (max-width: 899px) {
@@ -1381,6 +1399,8 @@ a.bn:hover, a.bn:focus-visible { transform: translateY(-4px); box-shadow: var(--
 /* Well-Done şeridinde menü .ust-ic kabının içinde: aynı yatay düzen */
 .mega-ust > .mega-ic { flex: 1; width: 100%; display: flex; align-items: center; gap: 14px; }
 @media (max-width: 899px) { .mega-ust > .mega-ic { justify-content: space-between; padding-inline: 16px; } }
+/* tam ekran menü açıkken yüzen WhatsApp düğmesi menünün üstünde kalıyordu (.ust-sar yığını 40, düğme 50) */
+@media (max-width: 899px) { html.mega-acik .wa-yuzen { display: none; } }
 
 /* Gruplu pano (10.11.2026): Çalış ve Araçlar'da bağlantılar başlıklı sütunlara ayrılır */
 .mega-pano.mega-genis { width: min(1060px, calc(100vw - 32px)); }
@@ -1448,6 +1468,11 @@ a.bn:hover, a.bn:focus-visible { transform: translateY(-4px); box-shadow: var(--
   .alt-sekme::before { content: ""; position: absolute; z-index: -3; left: -10px; right: -10px; top: -26px; pointer-events: none;
                bottom: calc(-10px - env(safe-area-inset-bottom));
                background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .7) 58%, rgba(255, 255, 255, .96)); }
+  /* iPhone Safari (iOS 26+): ekranın alt kenarına değen sabit öğe görünce araç çubuğu bölgesini opak gri bir şeride çevirip sayfayı orada
+     kesiyor (simülatörde görüldü, 10.12.2026). Perde çubuğun alt kenarında biterse sayfa kenardan kenara akar, Safari'nin hapı üstünde yüzer. */
+  @supports (-webkit-touch-callout: none) { .alt-sekme::before { bottom: 0; } }
+  /* Dokunmatikte yazı alanı odaktayken (ekran klavyesi açık) yüzen alt çubuk klavyenin üst şeridinin altına sıkışıyordu */
+  @media (pointer: coarse) { html:has(:is(input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=submit], [type=reset], [type=file], [type=color]), textarea):focus) :is(.alt-sekme, .wa-yuzen) { visibility: hidden; } }
   .as-cam { position: absolute; inset: 0; z-index: -2; border-radius: inherit; pointer-events: none;
             background: linear-gradient(180deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, .46));
             -webkit-backdrop-filter: blur(18px) saturate(1.9); backdrop-filter: blur(18px) saturate(1.9);
@@ -1480,6 +1505,7 @@ a.bn:hover, a.bn:focus-visible { transform: translateY(-4px); box-shadow: var(--
   .alt-sekme a:active svg, .alt-sekme button:active svg { scale: .88; }
   .alt-sekme a:focus-visible, .alt-sekme button:focus-visible { outline: 2px solid #D8B229; outline-offset: -2px; }
   html.alt-sekmeli body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  html.alt-sekmeli { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   /* ortak alt bilgi o boşluğu doldurur: çubuk beyaz bir şeridin değil mürdüm zeminin üstünde yüzer, dev imza çubuğun üstünde kalır */
   html.alt-sekmeli .altbilgi { margin-bottom: calc(-80px - env(safe-area-inset-bottom)); padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
   html.alt-sekmeli .wa-yuzen { bottom: calc(90px + env(safe-area-inset-bottom)); }
@@ -1497,6 +1523,9 @@ a.bn:hover, a.bn:focus-visible { transform: translateY(-4px); box-shadow: var(--
   }
 }
 @media print { .alt-sekme { display: none !important; } }
+
+/* Yalnız ekran okuyucuya okunan metin */
+.yalniz-okur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* /altbilgi.css */
 /* Ortak alt bilgi (10.11.2026) — ek/alt_bilgi.py ekler. Mürdüm zemin, altın vurgu. Sayfanın .sayfa kutusundan taşar (tam genişlik). */
@@ -1598,3 +1627,8 @@ p, li { text-wrap: pretty; }
 /* Rakamlar: sayaç, tablo ve istatistiklerde sütunlar kaymasın */
 td, th, output, .sayilar b, .sayi, .akis-no, .ks-g, .bn-sonuc strong, .sinav .sayi, #kk-ph b, #kk-ph strong, .sy { font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) { body .bn-ara span { white-space: normal; line-height: 1.3; } }   /* uzun yer tutucu (DE) kesilmesin, iki satıra insin */
+/* Dokunmatik tablette (iPad) dokunma hedefleri ≥ 40 px; fareli ekranda görünüm aynı */
+@media (pointer: coarse) and (min-width: 761px) {
+  body .ab-ep, body .ks-k a { display: inline-flex; align-items: center; min-height: 40px; }
+  body details summary { padding-block: 9px; }
+}

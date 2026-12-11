@@ -1,5 +1,6 @@
 /* TarihKafa sayfası (07.12.2026): uygulamanın kimliği — parşömen zemin, mürekkep metin, mühür kırmızısı. Başlıklar serif (sistem: New York/Georgia), metin Inter. */
-:root{--zemin:#F3EBDD;--zemin2:#EADFCB;--yuzey:#FBF7EF;--yazi:#2B2118;--soluk:#6F604E;--cizgi:#DCCDB3;--vurgu:#8C2A1C;--vurguk:#6E1F14;--altin:#A97A2B;--koyu:#2B2118;--serif:"New York","Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif}
+:root{--zemin:#F3EBDD;--zemin2:#EADFCB;--yuzey:#FBF7EF;--yazi:#2B2118;--soluk:#665746;--cizgi:#DCCDB3;--vurgu:#8C2A1C;--vurguk:#6E1F14;--altin:#A97A2B;--koyu:#2B2118;--serif:"New York","Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif}
+.atla{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--koyu);color:var(--yuzey);padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none}.atla:focus{left:12px}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--zemin);color:var(--yazi);font:400 17px/1.6 Inter,-apple-system,system-ui,sans-serif}
 a{color:inherit}img{display:block;max-width:100%;height:auto}

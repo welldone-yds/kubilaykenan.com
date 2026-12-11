@@ -12,7 +12,7 @@
 <meta property="og:title" content="Çevrim dışısın"><meta property="og:description" content="İnternet yokken de sözlük, düello, seviye testi ve puan hesaplama açılır.">
 <meta property="og:image" content="https://kubilaykenan.com/og.png?v=c75e2815"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fontlar/Inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fontlar/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/4b593907df.css">
+<link rel="stylesheet" href="/css/408e786fe4.css">
 <style>
 /* Well-Done maskotu (maskot.svg) kıpırtıları: ana sayfa, düello ve seviye testi ortak. Kapsayıcıya .selam / .ucuyor eklenir. */
 /* maskot kıpırtıları: göz kırpma, püskül, kep, el sallama, hafif süzülme */
@@ -129,7 +129,7 @@
 <div class="sayfa">
 <header class="ust"><a class="marka" href="/" aria-label="Kubilay Kenan Hoca, ana sayfa"><svg class="marka-isaret" width="34" height="34" aria-hidden="true" focusable="false" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#3D091B"/><rect x="120" y="112" width="70" height="288" fill="#D8B229"/><polyline points="300,112 190,256 300,400" fill="none" stroke="#D8B229" stroke-width="70" stroke-linejoin="miter" stroke-miterlimit="10"/><polyline points="400,112 290,256 400,400" fill="none" stroke="#E9B8C4" stroke-width="70" stroke-linejoin="miter" stroke-miterlimit="10"/></svg><span>Kubilay Kenan<small>Hoca</small></span></a>
 <nav><a class="dar-gizle" href="/#hakkimda">Hakkımda</a><a href="/sozluk/">Sözlük</a><a href="/#araclar">Araçlar</a><a href="/yazilar/">Yazılar</a><a class="dar-gizle" href="/#iletisim">İletişim</a><button type="button" class="ara-dug" aria-label="Sözlükte ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg><span>Kelime ara</span><kbd>Ctrl K</kbd></button><a class="defter-dug" href="/defter/" hidden aria-label="Kelime defterim" title="Kelime defterim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-say>0</span></a></nav></header>
-<dialog class="ara-pen" id="ara-pen" aria-label="Sözlükte ara"><form role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg><input type="search" placeholder="Kelime ya da Türkçe anlam…" aria-label="Sözlükte ara" autocomplete="off" enterkeyhint="go"><button type="button" class="kapat">Esc</button></form><ul class="ara-sonuc" role="listbox"></ul><p class="ara-bos"></p><div class="ara-alt"><span>↑↓ seç · Enter aç</span><a href="/sozluk/">Tüm sözlük →</a></div></dialog>
+<dialog class="ara-pen" id="ara-pen" aria-label="Sözlükte ara"><form role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg><input type="search" placeholder="Kelime ya da Türkçe anlam…" aria-label="Sözlükte ara" autocomplete="off" enterkeyhint="go"><button type="button" class="kapat" aria-label="Kapat (Esc)">Esc</button></form><ul class="ara-sonuc"></ul><p class="ara-bos" role="status"></p><p class="yalniz-okur" role="status" data-ara-say></p><div class="ara-alt"><span>↑↓ seç · Enter aç</span><a href="/sozluk/">Tüm sözlük →</a></div></dialog>
 <main id="icerik">
 
 <section class="du"><div class="du-kart" style="text-align:center"><div class="du-maskot selam "><svg class="maskot" viewBox="-8 14 256 230" aria-hidden="true" focusable="false">
@@ -174,26 +174,28 @@
   const TUR = tr ? { v: "fiil", n: "isim", adj: "sıfat", adv: "zarf", phr: "kalıp", conj: "bağlaç", prep: "edat" }
                  : de ? { v: "Verb", n: "Nomen", adj: "Adj.", adv: "Adv.", phr: "Wendung", conj: "Konj.", prep: "Präp." }
                  : { v: "verb", n: "noun", adj: "adj.", adv: "adv.", phr: "phrase", conj: "conj.", prep: "prep." };
-  const g = pen.querySelector("input"), ul = pen.querySelector(".ara-sonuc"), bos = pen.querySelector(".ara-bos");
+  const g = pen.querySelector("input"), ul = pen.querySelector(".ara-sonuc"), bos = pen.querySelector(".ara-bos"), say = pen.querySelector("[data-ara-say]");
+  const sayiMetni = n => n + (tr ? " sonuç" : de ? " Ergebnisse" : " results");   // ekran okuyucuya sonuç sayısı
   const yalin = s => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i");
   let veri = null, secili = 0, sonuclar = [];
   const yukle = () => veri || (veri = fetch("/sozluk/ara.json").then(r => r.json()).then(d => d.v.map(x => ({ x, k: yalin(x[1]), t: yalin(x[3] + " " + x[4]) }))));
   const ac = () => { pen.showModal(); g.value = ""; g.focus(); yukle(); goster(); };
   const goster = async () => {
     const q = yalin(g.value.trim());
-    if (!q) { ul.innerHTML = ""; bos.textContent = tr ? "Kelime ya da Türkçe anlam yaz: abandon, sürdürmek…" : de ? "Wort oder türkische Bedeutung eingeben…" : "Type a word or a Turkish meaning…"; bos.hidden = false; sonuclar = []; return; }
+    if (!q) { ul.innerHTML = ""; bos.textContent = tr ? "Kelime ya da Türkçe anlam yaz: abandon, sürdürmek…" : de ? "Wort oder türkische Bedeutung eingeben…" : "Type a word or a Turkish meaning…"; bos.hidden = false; sonuclar = []; if (say) say.textContent = ""; return; }
     const L = await yukle();
     const a = [], b = [], c = [];
     for (const s of L) { if (s.k.startsWith(q)) a.push(s); else if (s.k.includes(q)) b.push(s); else if (q.length > 2 && s.t.includes(q)) c.push(s); }
     sonuclar = [...a.sort((m, n) => m.k.length - n.k.length), ...b, ...c].slice(0, 8);
     secili = 0;
-    ul.innerHTML = sonuclar.map(({ x }, i) => `<li><a href="${SZ}${x[0]}/" aria-selected="${i === 0}"><b lang="en"></b><span class="tur"></span><span class="tr"></span></a></li>`).join("");
+    ul.innerHTML = sonuclar.map(({ x }, i) => `<li><a href="${SZ}${x[0]}/" ${i === 0 ? 'aria-current="true"' : ""}><b lang="en"></b><span class="tur"></span><span class="tr"></span></a></li>`).join("");
     ul.querySelectorAll("a").forEach((el, i) => { const x = sonuclar[i].x; el.querySelector("b").textContent = x[1]; el.querySelector(".tur").textContent = TUR[x[2]] || x[2];
       el.querySelector(".tr").textContent = x[3].split(";")[0]; });
     bos.hidden = sonuclar.length > 0;
+    if (say) say.textContent = sonuclar.length ? sayiMetni(sonuclar.length) : "";
     if (!sonuclar.length) bos.textContent = tr ? "Bulunamadı. Sözlükte 1.388 kelime var; başka bir yazımla dene." : de ? "Kein Treffer. Versuch eine andere Schreibweise." : "No match. Try another spelling.";
   };
-  const isaretle = () => ul.querySelectorAll("a").forEach((el, i) => { el.setAttribute("aria-selected", String(i === secili)); if (i === secili) el.scrollIntoView({ block: "nearest" }); });
+  const isaretle = () => ul.querySelectorAll("a").forEach((el, i) => { if (i === secili) { el.setAttribute("aria-current", "true"); el.scrollIntoView({ block: "nearest" }); if (say) say.textContent = [...el.children].map(c => c.textContent).join(", "); } else el.removeAttribute("aria-current"); });
   dug.addEventListener("click", ac);
   g.addEventListener("input", goster);
   g.addEventListener("keydown", e => {

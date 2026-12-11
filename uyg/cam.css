@@ -62,6 +62,7 @@ html.kor-bekle .kw { opacity: 0; translate: 0 .5em; }
 html.kor-basla :is(.giris, .kahraman) :is(.cip, .rozet, .alt, .dugmeler, .kucuk, .telefonlar > img, .telefon), html.kor-basla .kw {
   opacity: 1; translate: 0 0; transition: opacity .6s ease var(--kd, 0ms), translate .6s cubic-bezier(.2, .7, .2, 1) var(--kd, 0ms); }
 html.kor-basla :is(.giris, .kahraman) .yuzen { opacity: 1; transition: opacity .5s ease var(--kd, 0ms); }
+html.kor-bekle :is(.giris, .kahraman) .alt.kor-tamam { opacity: 1; translate: none; transition: none; }   /* geçişi biten giriş metni: kalıcı hâl (LCP) */
 
 /* sayı çarkı: her hane 0-9 sütununda döner, gerçek değer aria-label'da */
 .sayilar b { font-variant-numeric: tabular-nums lining-nums; }

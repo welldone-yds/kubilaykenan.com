@@ -32,7 +32,10 @@ h1, h2, h3 { font-family: var(--baslik); font-weight: var(--baslik-w); letter-sp
 p { margin: 0; text-wrap: pretty; }
 .ic { width: 100%; max-width: var(--ic); margin: 0 auto; padding: 0 24px; }
 .ic.dar { max-width: 860px; }
-em { font-style: normal; color: var(--vurgu); }
+/* --vurgu-metin: vurgu rengi açık zeminde küçük yazı için yeterince koyu değilse (Bütçe mavisi 3,6:1) temada verilen koyu tonu; yoksa vurgu.
+   Koyu bölümde özgün vurguya döner. */
+em { font-style: normal; color: var(--vurgu-metin, var(--vurgu)); }
+.koyu { --vurgu-metin: var(--vurgu); }
 .koyu em, .koyu .et { color: var(--vurgu); }
 .atla { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--yazi); color: var(--zemin); padding: 10px 14px; border-radius: 10px; }
 .atla:focus { left: 12px; }
@@ -75,7 +78,7 @@ em { font-style: normal; color: var(--vurgu); }
 .koyu .dug-magaza.acik { background: var(--vurgu-yazi); color: var(--vurgu); }
 .ik-dug { width: 24px; height: 24px; flex: none; }
 .dug-magaza.kucuk .ik-dug { width: 18px; height: 18px; }
-.dug-ikinci { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 18px; border-radius: 14px; color: var(--vurgu); }
+.dug-ikinci { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 18px; border-radius: 14px; color: var(--vurgu-metin, var(--vurgu)); }
 .dug-ikinci:hover { background: color-mix(in srgb, var(--vurgu) 9%, transparent); }
 .dug-ikinci.kucuk { font-size: 13.5px; padding: 8px 12px; }
 .ik-ok { width: 18px; height: 18px; transition: transform .2s; }
@@ -124,7 +127,7 @@ a:hover > .ik-ok { transform: translateX(3px); }
 .bolum { padding: 120px 0; }
 .bas { text-align: center; max-width: 780px; margin: 0 auto 60px; }
 .bas.sol { text-align: left; margin: 0; }
-.et { display: inline-block; font-size: 15px; font-weight: 700; color: var(--vurgu); margin-bottom: 14px; letter-spacing: -.005em; }
+.et { display: inline-block; font-size: 15px; font-weight: 700; color: var(--vurgu-metin, var(--vurgu)); margin-bottom: 14px; letter-spacing: -.005em; }
 .bas h2, .satir-metin h2, .giz-metin h2, .arac h2 { font-size: clamp(32px, 4.6vw, 56px); line-height: 1.06; }
 .serif .bas h2, .serif .satir-metin h2, .serif .giz-metin h2 { line-height: 1.08; }
 .bas p { font-size: clamp(17px, 1.7vw, 20px); color: var(--soluk); margin-top: 18px; }
@@ -238,7 +241,7 @@ a:hover > .ik-ok { transform: translateX(3px); }
 .gizlilik-b { background: var(--zemin2); border-top: 1px solid var(--cizgi); }
 .giz { display: grid; grid-template-columns: 1.2fr .8fr; gap: 64px; align-items: center; }
 .giz-metin > p { font-size: 19px; color: var(--soluk); margin-top: 18px; }
-.metin-bag { display: inline-flex; align-items: center; gap: 6px; margin-top: 26px; font-weight: 600; color: var(--vurgu); text-decoration: none; }
+.metin-bag { display: inline-flex; align-items: center; gap: 6px; margin-top: 26px; font-weight: 600; color: var(--vurgu-metin, var(--vurgu)); text-decoration: none; }
 .metin-bag:hover { text-decoration: underline; }
 .etiket { background: var(--kart); border: 1px solid var(--cizgi); border-radius: var(--r); padding: 34px 30px; text-align: center; box-shadow: var(--golge); }
 .etiket-bas { display: block; font-size: 12.5px; font-weight: 700; color: var(--soluk); letter-spacing: .02em; padding-bottom: 18px; margin-bottom: 22px; border-bottom: 1px solid var(--cizgi); }
@@ -258,7 +261,7 @@ a:hover > .ik-ok { transform: translateX(3px); }
 details[open] .arti::after { transform: rotate(0); }
 .sss details p { padding: 0 40px 26px 2px; color: var(--soluk); font-size: 16.5px; line-height: 1.65; }
 .sss-alt { text-align: center; margin-top: 34px; color: var(--soluk); }
-.sss-alt a { color: var(--vurgu); font-weight: 600; }
+.sss-alt a { color: var(--vurgu-metin, var(--vurgu)); font-weight: 600; }
 
 /* son çağrı */
 .son-b { padding: 0 0 40px; }
@@ -289,7 +292,7 @@ details[open] .arti::after { transform: rotate(0); }
 .uy-alt-marka b { color: var(--yazi); font-size: 15.5px; }
 .uy-alt-bag { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .uy-alt a { text-decoration: none; } .uy-alt a:hover { color: var(--yazi); text-decoration: underline; }
-.uy-telif { font-size: 12.5px; margin-top: 26px; opacity: .8; }
+.uy-telif { font-size: 12.5px; margin-top: 26px; }
 
 /* ---------- hub ---------- */
 .hub-giris { padding-bottom: 20px; }
@@ -306,11 +309,11 @@ details[open] .arti::after { transform: rotate(0); }
 .hk-metin { padding: 34px 0 34px 34px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .hk-metin img { width: 72px; height: 72px; border-radius: 22.5%; box-shadow: 0 10px 24px -12px rgba(0,0,0,.45); margin-bottom: 14px; }
 .hk-durum { font-size: 12.5px; font-weight: 700; color: var(--soluk); }
-.hk-durum.canli { color: #1F9D55; }
+.hk-durum.canli { color: #177A42; }
 .hk h2 { font-size: 30px; letter-spacing: -.03em; }
-.hk-kisa { font-weight: 650; color: var(--hk); font-size: 16px; }
+.hk-kisa { font-weight: 650; color: var(--hk-yazi, var(--hk)); font-size: 16px; }
 .hk-metin p:not(.hk-kisa) { font-size: 15px; color: var(--soluk); line-height: 1.55; }
-.hk-dug { margin-top: auto; padding-top: 16px; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--hk); }
+.hk-dug { margin-top: auto; padding-top: 16px; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--hk-yazi, var(--hk)); }
 .hk-gorsel { position: relative; }
 .hk-gorsel .tel { position: absolute; width: 230px; left: 10px; top: 40px; transform: rotate(4deg); transition: transform .4s; }
 .hk:hover .hk-gorsel .tel { transform: rotate(2deg) translateY(-6px); }
@@ -443,7 +446,7 @@ html.sivi .uy-ust::before { content: ""; position: absolute; inset: 0 0 -18px; z
   background: linear-gradient(180deg, var(--zemin) 8%, color-mix(in srgb, var(--zemin) 62%, transparent) 56%, transparent); }
 html.sivi .uy-ust.golge::before { opacity: 1; }
 .uy-cam { position: absolute; z-index: -1; inset: 7px max(8px, calc(50% - 582px)); border-radius: 25px; pointer-events: none; opacity: 0;
-  transform: translateY(-6px) scaleX(1.02); transition: opacity .3s, transform .5s cubic-bezier(.3, 1.3, .4, 1); }
+  transform: translateY(-6px) scaleX(1.008); transition: opacity .3s, transform .5s cubic-bezier(.3, 1.3, .4, 1); }
 .uy-ust.golge .uy-cam { opacity: 1; transform: none; }
 /* Chromium masaüstü: kenarda kırılma (uy.js SVG haritasını üretir, --kirilma verir) */
 .uy-cam.kirik { background: linear-gradient(180deg, color-mix(in srgb, var(--kart) 78%, transparent), color-mix(in srgb, var(--kart) 60%, transparent));
@@ -630,9 +633,10 @@ body:has(.koyu) .uy-nav .hap { background: linear-gradient(180deg, color-mix(in 
 .js [data-gor].gor h2 em { background-size: 100% .3em; }
 
 /* ---- diğer uygulamalar ---- */
-.diger { grid-template-columns: repeat(2, 1fr); }
-@media (min-width: 641px) { .diger { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 900px) { .diger { grid-template-columns: repeat(4, 1fr); } }
+.diger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 641px) { .diger { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .diger { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.dk { min-width: 0; overflow-wrap: anywhere; }
 .dk-alt { margin-top: auto; padding-top: 14px; flex-direction: column; align-items: flex-start; gap: 6px; }
 .dk-kisa { margin-bottom: 4px; }
 .dk-plat { line-height: 1.3; }
@@ -792,3 +796,9 @@ html:has(dialog.buyut[open]) { overflow: hidden; }
 .sayilar dl > div { container-type: inline-size; min-width: 0; }
 .sayilar dt { white-space: nowrap; }
 .sayilar dt { font-size: clamp(34px, 4.6vw, 60px); font-size: min(clamp(34px, 4.6vw, 60px), max(18px, calc(100cqw / (var(--n, 4) * .66)))); }
+/* Dokunmatik tablette (iPad) dil seçici ve alt bağlantıların dokunma alanı ≥ 40 px: görünmez ::after ile büyür, görünüm ve yerleşim aynı kalır */
+@media (pointer: coarse) and (min-width: 761px) {
+  .dil-sec a, .uy-alt-bag a { position: relative; }
+  .dil-sec a::after { content: ""; position: absolute; inset: -7px -2px; }
+  .uy-alt-bag a::after { content: ""; position: absolute; inset: -10px -4px; }
+}

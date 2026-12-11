@@ -12,7 +12,7 @@
 }
 .mega-dug:hover, .mega-oge.acik > .mega-dug { background: var(--green-wash, #FBF6E6); }
 .mega-oge.aktif > .mega-dug { color: var(--green-dark, #7A5D0B); }
-.mega-dug:focus-visible { outline: 3px solid var(--focus, rgba(216, 178, 41, .45)); outline-offset: 2px; }
+.mega-dug:focus-visible { outline: 3px solid #3D091B; outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
 .mega-ok { width: 12px; height: 12px; transition: transform .2s ease; }
 .mega-oge.acik .mega-ok { transform: rotate(180deg); }
 
@@ -30,7 +30,8 @@
   display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; text-decoration: none;
   color: var(--text, #3B3236);
 }
-.mega-sat:hover, .mega-sat:focus-visible { background: var(--green-wash, #FBF6E6); outline: none; }
+.mega-sat:hover { background: var(--green-wash, #FBF6E6); }
+.mega-sat:focus-visible { background: var(--green-wash, #FBF6E6); outline: 3px solid #3D091B; outline-offset: -3px; }
 .mega-sat b { display: block; color: var(--heading, #3D091B); font: 650 15px/1.25 var(--font-sans, Inter, system-ui, sans-serif); }
 .mega-sat small { display: block; margin-top: 2px; color: var(--muted, #6E6266); font-size: 13px; line-height: 1.35; }
 .mega-simge {
@@ -60,6 +61,15 @@
 /* 16.11.2026: uygulama menüleri eklenince 1280 px'te sağdaki "Well-Done" düğmesi taşıyordu (yatay kaydırma) → dizüstünde gizle;
    Well-Done zaten menüde. */
 @media (max-width: 1640px) { .mega-arac .ust-cta { display: none; } }   /* 1512 px MacBook'ta da taşıyordu */
+/* 11.12.2026: iPad yatay ve dar dizüstünde (900–1180 px) menü + arama + TR/EN/DE sığmıyor, sayfa yatay kayıyor, dil düğmeleri kesiliyordu
+   (ana sayfada 900 px'te 185, 1024'te 61 px). Menü sıklaşır, ⌘K ipucu gizlenir; 1024'ün altında marka yazısı da gizlenir, Çift K işareti kalır
+   (bağlantının adı aria-label'da durur). Ölçüm: /, /en/, /de/, /danismanlik/, /yazilar/ 900–1180 arası taşma 0. */
+@media (min-width: 900px) and (max-width: 1180px) {
+  .mega-dug { padding: 0 7px; font-size: 14px; }
+  .mega-arac { gap: 6px; }
+  .mega-arac .ara-dug kbd { display: none; }
+}
+@media (min-width: 900px) and (max-width: 1023px) { .mega-ust .marka span { display: none; } }
 
 /* Telefon ve dikey iPad: ☰ ile tam ekran, katlanır liste */
 @media (max-width: 899px) {
@@ -111,6 +121,8 @@
 /* Well-Done şeridinde menü .ust-ic kabının içinde: aynı yatay düzen */
 .mega-ust > .mega-ic { flex: 1; width: 100%; display: flex; align-items: center; gap: 14px; }
 @media (max-width: 899px) { .mega-ust > .mega-ic { justify-content: space-between; padding-inline: 16px; } }
+/* tam ekran menü açıkken yüzen WhatsApp düğmesi menünün üstünde kalıyordu (.ust-sar yığını 40, düğme 50) */
+@media (max-width: 899px) { html.mega-acik .wa-yuzen { display: none; } }
 
 /* Gruplu pano (10.11.2026): Çalış ve Araçlar'da bağlantılar başlıklı sütunlara ayrılır */
 .mega-pano.mega-genis { width: min(1060px, calc(100vw - 32px)); }
@@ -178,6 +190,11 @@
   .alt-sekme::before { content: ""; position: absolute; z-index: -3; left: -10px; right: -10px; top: -26px; pointer-events: none;
                bottom: calc(-10px - env(safe-area-inset-bottom));
                background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .7) 58%, rgba(255, 255, 255, .96)); }
+  /* iPhone Safari (iOS 26+): ekranın alt kenarına değen sabit öğe görünce araç çubuğu bölgesini opak gri bir şeride çevirip sayfayı orada
+     kesiyor (simülatörde görüldü, 10.12.2026). Perde çubuğun alt kenarında biterse sayfa kenardan kenara akar, Safari'nin hapı üstünde yüzer. */
+  @supports (-webkit-touch-callout: none) { .alt-sekme::before { bottom: 0; } }
+  /* Dokunmatikte yazı alanı odaktayken (ekran klavyesi açık) yüzen alt çubuk klavyenin üst şeridinin altına sıkışıyordu */
+  @media (pointer: coarse) { html:has(:is(input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=submit], [type=reset], [type=file], [type=color]), textarea):focus) :is(.alt-sekme, .wa-yuzen) { visibility: hidden; } }
   .as-cam { position: absolute; inset: 0; z-index: -2; border-radius: inherit; pointer-events: none;
             background: linear-gradient(180deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, .46));
             -webkit-backdrop-filter: blur(18px) saturate(1.9); backdrop-filter: blur(18px) saturate(1.9);
@@ -210,6 +227,7 @@
   .alt-sekme a:active svg, .alt-sekme button:active svg { scale: .88; }
   .alt-sekme a:focus-visible, .alt-sekme button:focus-visible { outline: 2px solid #D8B229; outline-offset: -2px; }
   html.alt-sekmeli body { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  html.alt-sekmeli { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   /* ortak alt bilgi o boşluğu doldurur: çubuk beyaz bir şeridin değil mürdüm zeminin üstünde yüzer, dev imza çubuğun üstünde kalır */
   html.alt-sekmeli .altbilgi { margin-bottom: calc(-80px - env(safe-area-inset-bottom)); padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
   html.alt-sekmeli .wa-yuzen { bottom: calc(90px + env(safe-area-inset-bottom)); }
@@ -227,6 +245,9 @@
   }
 }
 @media print { .alt-sekme { display: none !important; } }
+
+/* Yalnız ekran okuyucuya okunan metin */
+.yalniz-okur { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* /altbilgi.css */
 /* Ortak alt bilgi (10.11.2026) — ek/alt_bilgi.py ekler. Mürdüm zemin, altın vurgu. Sayfanın .sayfa kutusundan taşar (tam genişlik). */
@@ -328,3 +349,8 @@ p, li { text-wrap: pretty; }
 /* Rakamlar: sayaç, tablo ve istatistiklerde sütunlar kaymasın */
 td, th, output, .sayilar b, .sayi, .akis-no, .ks-g, .bn-sonuc strong, .sinav .sayi, #kk-ph b, #kk-ph strong, .sy { font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) { body .bn-ara span { white-space: normal; line-height: 1.3; } }   /* uzun yer tutucu (DE) kesilmesin, iki satıra insin */
+/* Dokunmatik tablette (iPad) dokunma hedefleri ≥ 40 px; fareli ekranda görünüm aynı */
+@media (pointer: coarse) and (min-width: 761px) {
+  body .ab-ep, body .ks-k a { display: inline-flex; align-items: center; min-height: 40px; }
+  body details summary { padding-block: 9px; }
+}

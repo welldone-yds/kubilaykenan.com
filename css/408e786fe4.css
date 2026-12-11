@@ -108,7 +108,7 @@
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px;line-height:1.6}
 .ada-h{font-family:var(--font-display);color:var(--heading);margin:0;letter-spacing:0}
 .ada-h b{color:var(--green);font-weight:inherit}
-:where(.ada-btn,.ada-chips button,.ada-stepper button):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+:where(.ada-btn,.ada-chips button,.ada-stepper button):focus-visible{outline:3px solid #3D091B;outline-offset:2px;box-shadow:0 0 0 2px #fff}
 /* Button */
 .ada-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 15px/1 var(--font-sans);padding:12px 18px;border-radius:var(--radius-pill);border:0;cursor:pointer;text-decoration:none;background:var(--green);color:var(--on-bright);transition:transform .15s,background .15s}
 .ada-btn svg{width:16px;height:16px;flex:none}
@@ -636,7 +636,7 @@ footer { color: var(--muted); font-size: 14px; padding: 18px 0 40px; }
 .sz-bar { background: #fff; padding: 10px 0; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
 @media (min-width: 761px) and (min-height: 700px) { .sz-bar { position: sticky; top: 0; z-index: 5; } }
 .sz-ara { display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; padding: 0 12px; }
-.sz-ara:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px var(--focus); }
+.sz-ara:focus-within { border-color: #3D091B; box-shadow: 0 0 0 3px var(--focus); }
 .sz-ara svg { flex: none; width: 18px; height: 18px; color: var(--muted); }
 .sz-ara input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 16px/1.4 var(--font-sans); color: var(--heading); padding: 12px 10px; }
 .sz-ara button { flex: none; font: 700 14px/1 var(--font-sans); color: #fff; background: var(--navy); border: 0; border-radius: 10px; padding: 9px 14px; cursor: pointer; }
@@ -683,6 +683,7 @@ footer { color: var(--muted); font-size: 14px; padding: 18px 0 40px; }
 .sz-cift { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; } .sz-cift a { display: block; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; text-decoration: none; color: var(--muted); background: #fff; }
 .sz-cift a b { display: block; color: var(--heading); font-size: 17px; }
 @media (max-width: 560px) { .sz-cift { grid-template-columns: 1fr; } .sz-durum a { margin-left: 0; } .sz-tablo { font-size: 14px; } .sz-tablo td, .sz-tablo th { padding: 8px 4px; } .sz-tablo td:first-child, .sz-tablo td.sy { white-space: normal; overflow-wrap: break-word; } .sz-tablo th { letter-spacing: 0; } }
+@media (max-width: 350px) { .sz-tablo { display: block; overflow-x: auto; max-width: 100%; } .pdf-kart .dugmeler .ada-btn { white-space: normal; } }
 .sz-cta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 26px; }
 .sz-cta a { display: block; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; background: var(--bant); color: var(--heading); font-weight: 700; text-decoration: none; }
 .sz-cta a:hover { border-color: var(--green); }
@@ -730,7 +731,7 @@ footer { color: var(--muted); font-size: 14px; padding: 18px 0 40px; }
 .pdf-kart p { margin: 0 0 8px; font-size: 15.5px; line-height: 1.5; }
 .pdf-kart .bilgi { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
 @media (max-width: 860px) { .pdf-liste { grid-template-columns: 1fr; } }
-@media (max-width: 480px) { .pdf-kart { grid-template-columns: 96px 1fr; gap: 12px; padding: 12px; } .pdf-kart .dugmeler .ada-btn { width: 100%; justify-content: center; white-space: nowrap; padding-inline: 10px; } }
+@media (max-width: 480px) { .pdf-kart { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 12px; } .pdf-kart .dugmeler .ada-btn { width: 100%; justify-content: center; white-space: nowrap; padding-inline: 10px; } }
 @media (max-width: 760px) {
   .sz-harf, .sz-filt { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
   .sz-harf::-webkit-scrollbar, .sz-filt::-webkit-scrollbar { display: none; }
@@ -758,7 +759,7 @@ footer { color: var(--muted); font-size: 14px; padding: 18px 0 40px; }
   .ara-pen::backdrop { background: rgba(31, 3, 12, .22); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
   .ara-pen form, .ara-alt { border-color: rgba(61, 9, 27, .09); }
   .ara-pen .kapat { background: rgba(255, 255, 255, .7); border-color: rgba(61, 9, 27, .1); }
-  .ara-sonuc a:hover, .ara-sonuc a[aria-selected="true"] { background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(251, 246, 230, .8));
+  .ara-sonuc a:hover, .ara-sonuc a[aria-current="true"] { background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(251, 246, 230, .8));
              box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(216, 178, 41, .35), 0 0 0 1px rgba(61, 9, 27, .05), 0 4px 12px rgba(61, 9, 27, .08); }
   .ara-pen[open] { animation: ara-yuksel .32s cubic-bezier(.3, 1.3, .45, 1); }
   .ara-pen[open]::backdrop { animation: ara-perde .25s ease; }
@@ -775,7 +776,7 @@ footer { color: var(--muted); font-size: 14px; padding: 18px 0 40px; }
 .ara-pen .kapat { border: 1px solid var(--line); background: #fff; border-radius: 8px; font: 700 12px/1 var(--font-sans); color: var(--muted); padding: 6px 8px; cursor: pointer; }
 .ara-sonuc { list-style: none; margin: 0; padding: 8px; overflow-y: auto; max-height: 420px; }
 .ara-sonuc a { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: baseline; padding: 11px 12px; border-radius: 14px; text-decoration: none; color: inherit; }
-.ara-sonuc a:hover, .ara-sonuc a[aria-selected="true"] { background: var(--green-wash, #FBF6E6); }
+.ara-sonuc a:hover, .ara-sonuc a[aria-current="true"] { background: var(--green-wash, #FBF6E6); }
 .ara-sonuc b { font: 800 18px/1.2 var(--font-display); color: var(--heading); }
 .ara-sonuc .tur { font: 700 11px/1 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--green-dark); justify-self: start; }
 .ara-sonuc .tr { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
@@ -789,6 +790,13 @@ footer { color: var(--muted); font-size: 14px; padding: 18px 0 40px; }
 @media (max-width: 1360px) { .ara-dug span { display: none; } .ara-dug { padding: 8px 10px; } }
 /* telefonda menü: arama + defter simgeleri sığsın diye yazılı bağlantılardan yalnız Sözlük ve dil kalır (diğerleri sayfa içinde var) */
 @media (max-width: 480px) { .ust nav > a:not(.dil):not(.defter-dug):not([href="/sozluk/"]) { display: none; } .ust nav { gap: 8px; } }
+/* Dokunmatik ekranda klavye kısayolu yok: "Esc" yerine kapatma işareti, ok/Enter ipucu yerine yalnız bağlantı */
+@media (pointer: coarse) {
+  .ara-pen .kapat { font-size: 0; padding: 0; width: 34px; height: 34px; border-radius: 50%; flex: none; }
+  .ara-pen .kapat::before { content: "\2715"; font-size: 15px; line-height: 34px; }
+  .ara-alt { justify-content: flex-end; }
+  .ara-alt span { display: none; }
+}
 /* Kelime defteri + seri (21.10.2026): üst çubuk rozeti, yıldız düğmesi, seri çipi (her sayfada) ve /defter/ sayfası. */
 .defter-dug { position: relative; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--line);
               background: var(--bant, #F6F1EC); color: var(--heading) !important; text-decoration: none; padding: 0 !important; }
