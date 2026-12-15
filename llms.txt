@@ -20,8 +20,15 @@ Sınav hazırlığından günlük işlere: hepsi ücretsiz, reklamsız ve hesaps
 
 ## Uygulama rehberleri
 
+- [Antrenman takip uygulaması seçerken 6 soru](https://kubilaykenan.com/yazilar/antrenman-takip-uygulamasi-secerken/): App Store'da "antrenman takip" aramasının ilk 30 uygulamasına baktım: 15'i dinlenme sayacından, 10'u yapay zekâdan söz ediyor, 5'i sonraki antrenman için ağırlık öneriyor. Seçerken altı soru.
+- [Bütçe takip uygulaması seçerken 6 soru](https://kubilaykenan.com/yazilar/butce-takip-uygulamasi-secerken/): App Store'da "bütçe takip" aramasının ilk 30 uygulamasına baktım: 8'i bankana bağlanmadığını açıkça yazıyor, 9'u taksitten söz ediyor. Harcamalarını yazmadan önce altı soru.
 - [iPhone'da ücretsiz teleprompter uygulaması seçerken 6 soru](https://kubilaykenan.com/yazilar/iphone-ucretsiz-teleprompter-uygulamasi/): App Store'da "teleprompter" aramasının ilk 30 uygulamasını inceledim: hepsi ücretsiz iniyor, 22'si içeride satın alma sunuyor. Ücretsiz sürümün nerede bittiğini anlamak için altı soru.
 - [KPSS ve AGS coğrafyası için harita uygulaması nasıl seçilir?](https://kubilaykenan.com/yazilar/kpss-ags-cografya-harita-uygulamasi/): KPSS'de coğrafya sorularının en büyük payı ekonomik coğrafyada. Harita uygulaması seçerken bakılacak yedi nokta ve App Store'daki 30 uygulamadan çıkan sayılar.
+- [KPSS ve AGS tarihi için uygulama nasıl seçilir?](https://kubilaykenan.com/yazilar/kpss-ags-tarih-uygulamasi/): KPSS Genel Kültür'ün %45'i tarih, en büyük pay Atatürk İlkeleri ve İnkılap Tarihi'nde. Tarih uygulaması seçerken bakılacak yedi nokta ve App Store'daki 30 uygulamadan çıkan sayılar.
+- [Namaz vakti uygulaması seçerken 6 nokta](https://kubilaykenan.com/yazilar/namaz-vakti-uygulamasi-secerken/): İki uygulama aynı şehirde neden farklı vakit gösterir? App Store'da "namaz vakitleri" aramasının ilk 30 uygulamasından çıkan sayılar ve hesap yöntemi, konum, reklam için bakılacak altı nokta.
+- [Pomodoro uygulaması seçerken 5 soru](https://kubilaykenan.com/yazilar/pomodoro-uygulamasi-secerken/): App Store'da "pomodoro" aramasının ilk 30 uygulamasına baktım: hepsi ücretsiz iniyor, 26'sı içeride satın alma sunuyor, 7'si uygulama engelliyor. Sana hangisinin gerektiğini bulmak için beş soru.
+- [YDS'de kaç bağlaç sorusu var, uygulamayla nasıl çalışılır?](https://kubilaykenan.com/yazilar/yds-baglac-calismak-icin-uygulama/): 29 YDS'yi saydım: şıkları bağlaçlardan ve geçiş ifadelerinden oluşan soru neredeyse her sınavda 8 tane. En çok çıkan 20 ifade, cevapların üçte ikisi. Uygulama seçerken bakacağın beş nokta.
+- [YDS ve YÖKDİL uygulaması seçerken 7 soru](https://kubilaykenan.com/yazilar/yds-yokdil-uygulamasi-secerken/): App Store'da "yds yökdil" aramasının ilk 30 uygulamasına baktım: 13'ünün adında "kelime" geçiyor, 6'sı deneme sınavından, 3'ü çıkmış sorudan söz ediyor. İndirmeden önce yedi soru.
 
 ## My mobile apps (9 apps, in English)
 
