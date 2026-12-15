@@ -38,6 +38,8 @@
   background: var(--green-soft, #F7EFD2); color: var(--heading, #3D091B);
 }
 .mega-simge svg { width: 20px; height: 20px; }
+.mega-uyg { background: none; }
+.mega-uyg img { display: block; width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); }
 .mega-one {
   display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 16px; text-decoration: none;
   background: var(--navy, #3D091B); color: var(--on-navy-muted, #E8D3D8);

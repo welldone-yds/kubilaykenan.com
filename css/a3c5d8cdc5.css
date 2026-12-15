@@ -313,7 +313,11 @@ details[open] .arti::after { transform: rotate(0); }
 .hk h2 { font-size: 30px; letter-spacing: -.03em; }
 .hk-kisa { font-weight: 650; color: var(--hk-yazi, var(--hk)); font-size: 16px; }
 .hk-metin p:not(.hk-kisa) { font-size: 15px; color: var(--soluk); line-height: 1.55; }
-.hk-dug { margin-top: auto; padding-top: 16px; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--hk-yazi, var(--hk)); }
+.hk-bag { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.hk-bag:focus-visible { outline: 3px solid var(--hk-yazi, var(--hk)); outline-offset: -4px; }
+.hk-alt { margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.hk-alt .dug-magaza { position: relative; z-index: 2; min-height: 44px; box-sizing: border-box; }
+.hk-dug { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--hk-yazi, var(--hk)); }
 .hk-gorsel { position: relative; }
 .hk-gorsel .tel { position: absolute; width: 230px; left: 10px; top: 40px; transform: rotate(4deg); transition: transform .4s; }
 .hk:hover .hk-gorsel .tel { transform: rotate(2deg) translateY(-6px); }
