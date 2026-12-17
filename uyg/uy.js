@@ -214,4 +214,64 @@
     };
     f.addEventListener("input", hesap); hesap();
   }
+
+  // Araç rafı (Bütçe, 17.12.2026): uygulamanın Araçlar ekranı. Açılışta sabitlenen + iki grup; görünürken aramaya sorgular yazılır,
+  // liste ad + açıklama + gizli anahtar sözcükle süzülür (uygulamadaki Arac.eslesir gibi). Az hareket / betik yoksa yalnız açılış hâli.
+  const ar = document.querySelector("[data-ar]");
+  if (ar) {
+    const d = JSON.parse(ar.dataset.ar);
+    const dilKodu = document.documentElement.lang || "tr";
+    const simdi = new Date();
+    const ayAd = simdi.toLocaleDateString(dilKodu, { month: "long" });
+    const ozel = { "{yil}": d.yil.replace("{y}", simdi.getFullYear()), "{ay}": d.ay.replace("{a}", ayAd.charAt(0).toLocaleUpperCase(dilKodu) + ayAd.slice(1)) };
+    const A = d.araclar.map((a) => [ozel[a[0]] || a[0], a[1], a[2], a[3], a[4], a[5]]);
+    const S = {
+      liste: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>', ok: '<path d="M7 7l10 10M17 9v8H9"/>',
+      tak: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+      yil: '<path d="M12 3l2.2 5.6L20 9.3l-4.5 3.8 1.4 5.9L12 16l-4.9 3 1.4-5.9L4 9.3l5.8-.7z"/>', arti: '<path d="M12 5v14M5 12h14"/>',
+      para: '<rect x="3" y="7" width="18" height="11" rx="2"/><circle cx="12" cy="12.5" r="2.5"/>', cubuk: '<path d="M5 20V11M10 20V5M15 20v-7M20 20V8"/>',
+      akis: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>', bayrak: '<path d="M6 21V4h11l-2.5 4 2.5 4H6"/>',
+      kopya: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+      kalkan: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>'
+    };
+    const k = (t) => t.toLocaleLowerCase(dilKodu);
+    const kac = (t) => String(t).replace(/[&<>"]/g, (c) => "&#" + c.charCodeAt(0) + ";");
+    const satir = (a, q) => {
+      let ad = kac(a[0]);
+      const i = q ? k(a[0]).indexOf(k(q)) : -1;
+      if (i >= 0) ad = kac(a[0].slice(0, i)) + "<mark>" + kac(a[0].slice(i, i + q.length)) + "</mark>" + kac(a[0].slice(i + q.length));
+      return '<div class="ar-sat"><span class="s" style="background:' + a[2] + '"><svg viewBox="0 0 24 24">' + S[a[3]] + "</svg></span><span><b>" + ad +
+        "</b><small>" + kac(a[1]) + "</small></span><i></i></div>";
+    };
+    const grup = (b, l, q) => '<div class="ar-grup"><h4>' + kac(b) + '</h4><div class="ar-kart">' + l.map((a) => satir(a, q)).join("") + "</div></div>";
+    const liste = ar.querySelector(".ar-liste"), yaz = ar.querySelector(".ar-yaz"), yer = ar.querySelector(".ar-yer"), kutu = ar.querySelector(".ar-ara");
+    const olagan = () => {
+      liste.innerHTML = grup(d.sabit, A.filter((a) => a[5] === 2)) + grup(d.gruplar["1"], A.filter((a) => a[5] === 1)) +
+        grup(d.gruplar["3"], A.filter((a) => a[5] === 3)) + '<p class="ar-ipucu">' + kac(d.ipucu) + "</p>";
+      liste.style.minHeight = ""; liste.style.minHeight = liste.offsetHeight + "px";   // aramada kart küçülmesin, sayfa zıplamasın
+    };
+    const suz = (q) => {
+      const bul = A.filter((a) => k(a[0] + " " + a[1] + " " + a[4]).includes(k(q)));
+      liste.innerHTML = bul.length ? grup(d.sonuc, bul.slice(0, 5), q) : '<p class="ar-bos">' + kac(d.bos.replace("{q}", q)) + "</p>";
+    };
+    const temiz = () => { yaz.textContent = ""; yer.hidden = false; kutu.classList.remove("yaziyor"); };
+    olagan();
+    if (!azHareket && "IntersectionObserver" in window) {
+      let tur = 0;
+      const bekle = (ms, t) => new Promise((ok, hayir) => setTimeout(() => (t === tur ? ok() : hayir()), ms));
+      const dongu = async () => {
+        const t = ++tur;
+        try {
+          temiz(); olagan(); await bekle(2200, t);
+          for (const q of d.sorgular) {
+            yer.hidden = true; kutu.classList.add("yaziyor");
+            for (const h of q) { yaz.textContent += h; suz(yaz.textContent); await bekle(170, t); }
+            await bekle(2600, t); temiz(); olagan(); await bekle(1800, t);
+          }
+          dongu();
+        } catch (_) { /* görünmez oldu: durdu */ }
+      };
+      new IntersectionObserver((g) => { if (g[0].isIntersecting) dongu(); else { tur++; temiz(); olagan(); } }, { threshold: 0.3 }).observe(ar);
+    }
+  }
 })();
