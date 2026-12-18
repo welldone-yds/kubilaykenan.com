@@ -314,3 +314,14 @@
     }
   }
 })();
+
+// ===================== 4. TUR (18.12.2026): fotoğraf büyütme =====================
+(function () {
+  "use strict";
+  var d = document.getElementById("buyut"); if (!d || !d.showModal) return;
+  var img = d.querySelector("img");
+  Array.prototype.forEach.call(document.querySelectorAll(".kare"), function (k) {
+    k.addEventListener("click", function (e) { e.preventDefault(); img.src = k.getAttribute("href"); img.alt = k.querySelector("img").alt; d.showModal(); });
+  });
+  d.addEventListener("click", function (e) { if (e.target !== img) d.close(); });
+})();
