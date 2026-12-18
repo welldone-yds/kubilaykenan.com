@@ -190,6 +190,7 @@
       }
     }
     function ciz(a) {                       // a: -1 … 1 (salınım)
+      a = a * (window.__siddet || 1);
       var d = KIP[kip].d;
       kolonlar.forEach(function (o) { o.l.setAttribute("x1", o.x + d[o.kat] * a); o.l.setAttribute("y1", Y[o.kat]); o.l.setAttribute("x2", o.x + d[o.kat + 1] * a); o.l.setAttribute("y2", Y[o.kat + 1]); });
       kirisler.forEach(function (o) { o.l.setAttribute("x1", X[0] + d[o.kat] * a); o.l.setAttribute("x2", X[2] + d[o.kat] * a); o.l.setAttribute("y1", Y[o.kat]); o.l.setAttribute("y2", Y[o.kat]); });
@@ -232,6 +233,7 @@
       [gP, gT, gK].forEach(function (g) { g.style.setProperty("--dol", ((g.value - g.min) / (g.max - g.min) * 100) + "%"); });
       $("#o-parsel").textContent = sayi(parsel) + " m²"; $("#o-taks").textContent = sayi(taks, 2); $("#o-kaks").textContent = sayi(kaks, 2);
       var kat = kaks / taks;
+      var tu = document.getElementById("taks-uyari"); if (tu) tu.hidden = taks <= 0.4;
       $("#s-taban").textContent = sayi(parsel * taks) + " m²"; $("#s-toplam").textContent = sayi(parsel * kaks) + " m²";
       $("#s-kat").textContent = kat < 1 ? "1 kattan az" : "≈ " + sayi(kat, 1) + " kat";
       while (cizim.firstChild) cizim.removeChild(cizim.firstChild);
@@ -335,4 +337,62 @@
     window.scrollTo({ top: 0, behavior: az ? "auto" : "smooth" });
     if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
   });
+})();
+
+// ===================== 5. TUR (18.12.2026): projeni anlat, deprem etkisi, yüzen düğme =====================
+(function () {
+  "use strict";
+  var $ = function (s, k) { return (k || document).querySelector(s); };
+  var $$ = function (s, k) { return Array.prototype.slice.call((k || document).querySelectorAll(s)); };
+
+  // deprem etkisi kaydırıcısı
+  var sd = $("#d-siddet"), so = $("#o-siddet");
+  if (sd) {
+    var sdGuncelle = function () {
+      var v = +sd.value; window.__siddet = v;
+      sd.style.setProperty("--dol", ((v - sd.min) / (sd.max - sd.min) * 100) + "%");
+      so.textContent = v < .65 ? "hafif" : v < 1.15 ? "orta" : "şiddetli";
+    };
+    sd.addEventListener("input", sdGuncelle); sdGuncelle();
+  }
+
+  // projeni anlat → WhatsApp mesajı (hiçbir yere gönderilmez; yalnız bağlantı hazırlanır)
+  var f = $("#anlat");
+  if (f) {
+    var balon = $("#anlat-mesaj"), wa = $("#anlat-wa"), kopya = $("#anlat-kopya"), son = "";
+    var metin = function () {
+      var tur = (f.querySelector("[name=tur]:checked") || {}).value;
+      var konu = $$("[name=konu]:checked", f).map(function (x) { return x.value.toLocaleLowerCase("tr"); });
+      var ilce = f.elements.ilce.value, parsel = f.elements.parsel.value, kat = f.elements.kat.value, not = f.elements.not.value.trim();
+      var bas = "Merhaba Hüseyin Bey, ";
+      var yapi = tur && tur !== "Diğer" ? tur.toLocaleLowerCase("tr") + " projem" : "projem";
+      bas += konu.length ? yapi + " için " + konu.join(", ") + (konu.length > 1 ? " konularında" : " konusunda") + " bilgi almak istiyorum." : yapi + " hakkında bilgi almak istiyorum.";
+      var s = [bas], ek = [];
+      if (ilce) ek.push("İlçe: " + ilce);
+      if (parsel) ek.push("Parsel alanı: " + Number(parsel).toLocaleString("tr-TR") + " m²");
+      if (kat) ek.push("Kat sayısı: " + kat);
+      if (ek.length) s.push(ek.join("\n"));
+      if (not) s.push(not);
+      return s.join("\n\n");
+    };
+    var guncelle = function () {
+      var m = metin(); if (m === son) return; son = m;
+      balon.textContent = m; wa.href = "https://wa.me/905376637941?text=" + encodeURIComponent(m);
+      balon.classList.remove("yeni"); void balon.offsetWidth; balon.classList.add("yeni");
+    };
+    f.addEventListener("input", guncelle); f.addEventListener("change", guncelle);
+    f.addEventListener("submit", function (e) { e.preventDefault(); });
+    kopya.addEventListener("click", function () {
+      var bitti = function () { kopya.textContent = "Kopyalandı"; setTimeout(function () { kopya.textContent = "Kopyala"; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(son).then(bitti, function () {});
+    });
+    guncelle();
+  }
+
+  // masaüstünde yüzen WhatsApp düğmesi: biraz kaydırınca belirir, iletişim bölümünde çekilir
+  var yw = $(".yuzen-wa"), il = $("#iletisim");
+  if (yw) {
+    var bak = function () { var r = il ? il.getBoundingClientRect() : { top: 1e9 }; yw.classList.toggle("acik", scrollY > 700 && r.top > innerHeight * .6); };
+    window.addEventListener("scroll", bak, { passive: true }); bak();
+  }
 })();

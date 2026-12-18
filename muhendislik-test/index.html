@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" href="gorsel/simge-180.png">
 <link rel="apple-touch-icon" href="gorsel/simge-180.png">
 <link rel="preload" href="font/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stil.css?v=4">
+<link rel="stylesheet" href="stil.css?v=5">
 </head>
 <body>
 <div class="ilerleme" aria-hidden="true"></div>
@@ -54,7 +54,7 @@
     <div class="giris-metin">
       <p class="etiket"><span class="nokta"></span>Erzincan · İnşaat mühendisliği bürosu</p>
       <h1>Güvenli, ekonomik ve estetik yapılar için <em>bilimsel mühendislik.</em></h1>
-      <p class="giris-aciklama">Erzincan’da, birinci derece deprem kuşağında inşa edilecek her yapı zemin özelliklerine uygun olmalı ve 2018 Türkiye Bina Deprem Yönetmeliği (TBDY 2018) hükümlerine göre özenle hesaplanmalı, şantiyede eksiksiz uygulanabilecek detaylarla projelendirilmelidir.</p>
+      <p class="giris-aciklama">Kuzey Anadolu Fayı üzerindeki Erzincan’da inşa edilecek her yapı zemin özelliklerine uygun olmalı ve 2018 Türkiye Bina Deprem Yönetmeliği (TBDY 2018) hükümlerine göre özenle hesaplanmalı, şantiyede eksiksiz uygulanabilecek detaylarla projelendirilmelidir.</p>
       <div class="dugmeler">
         <a class="dugme dugme-altin" href="tel:+905376637941">
           <svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
@@ -115,7 +115,7 @@
 
   <div class="cerceve">
     <dl class="kunye cam">
-      <div><dt>Deprem kuşağı</dt><dd>1. derece</dd></div>
+      <div><dt>Fay hattı</dt><dd>Kuzey Anadolu Fayı</dd></div>
       <div><dt>Yönetmelik</dt><dd>TBDY 2018</dd></div>
       <div><dt>Standart</dt><dd>TS 500</dd></div>
       <div><dt>Hizmet bölgesi</dt><dd>Erzincan Merkez ve ilçeler</dd></div>
@@ -206,7 +206,7 @@
     <div class="statik-metin">
       <p class="etiket">03 / Betonarme statik proje</p>
       <h2>Sağlam, ekonomik ve estetik yapılar için bilime dayalı mühendislik çözümleri</h2>
-      <p class="bolum-aciklama">1. derece deprem kuşağında yer alan Erzincan’da inşa edilecek her yapı; zemin verilerine uyumlu, 2018 Türkiye Bina Deprem Yönetmeliği (TBDY 2018) esaslarına göre titizlikle hesaplanmış ve şantiyede hatasız uygulanabilir detaylarla projelendirilmelidir.</p>
+      <p class="bolum-aciklama">Kuzey Anadolu Fayı üzerinde yer alan Erzincan’da inşa edilecek her yapı; zemin verilerine uyumlu, 2018 Türkiye Bina Deprem Yönetmeliği (TBDY 2018) esaslarına göre titizlikle hesaplanmış ve şantiyede hatasız uygulanabilir detaylarla projelendirilmelidir.</p>
       <div class="ilkeler">
         <div class="ilke">
           <p class="ilke-etiket">01 · Can güvenliği</p>
@@ -238,11 +238,24 @@
         <g class="d-ok" id="d-ok"><path d="M12 60h34m-9-6l9 6-9 6"/></g>
       </svg>
       <p class="deprem-aciklama" id="deprem-aciklama" aria-live="polite"></p>
+      <label class="siddet"><span>Deprem etkisi <output id="o-siddet">orta</output></span><input type="range" id="d-siddet" min="0.3" max="1.5" step="0.05" value="1"></label>
       <ul class="deprem-anahtar">
         <li><i class="m-altin"></i>Kiriş ucunda kontrollü hasar</li>
         <li><i class="m-kirmizi"></i>Kolonda hasar</li>
         <li class="soluk-not">Şematik gösterimdir, ölçekli değildir.</li>
       </ul>
+    </div>
+    <div class="gecmis">
+      <div class="gecmis-bas">
+        <p class="kutu-etiket">Erzincan ve deprem · kayıtlı veriler</p>
+        <p class="gecmis-aciklama">Bu şehirde deprem hesabı bir formalite değildir. Aşağıdaki iki tarih, taşıyıcı sistemin neden her projenin ilk konusu olduğunu anlatır.</p>
+      </div>
+      <dl class="olaylar">
+        <div><dt>27.12.1939</dt><dd><b>7,8–7,9</b><span>büyüklüğünde deprem · yaklaşık 33.000 can kaybı</span></dd></div>
+        <div><dt>13.03.1992</dt><dd><b>6,8</b><span>büyüklüğünde deprem · 653 can kaybı, 8.057 hasarlı ya da yıkık bina</span></dd></div>
+        <div><dt>01.01.2019</dt><dd><b>Koordinata göre hesap</b><span>“1. derece deprem bölgesi” kavramı kalktı; tasarım, parselin tam konumundaki yer ivmesine göre yapılıyor</span></dd></div>
+      </dl>
+      <p class="kaynak">Kaynak: 1939 ve 1992 depremlerine ilişkin yayımlanmış kayıtlar (1939 için 7,8 moment, 7,9 yüzey dalgası büyüklüğü) · AFAD Türkiye Deprem Tehlike Haritası, <a href="https://tdth.afad.gov.tr/" rel="noopener" target="_blank">tdth.afad.gov.tr</a></p>
     </div>
   </div>
 </section>
@@ -383,13 +396,14 @@
       </div>
       <div class="hesap-gorsel">
         <svg class="hesap-cizim" viewBox="0 0 420 320" role="img" aria-labelledby="hesap-baslik"><title id="hesap-baslik">Parsel üzerinde yapılaşma şeması</title><g id="h-cizim"></g></svg>
+        <p class="taks-uyari" id="taks-uyari" hidden>Planda açıkça yazmıyorsa TAKS en çok 0,40 olabilir.</p>
         <dl class="hesap-sonuc" aria-live="polite">
           <div><dt>Taban alanı (en çok)</dt><dd id="s-taban"></dd></div>
           <div><dt>Toplam inşaat alanı (en çok)</dt><dd id="s-toplam"></dd></div>
           <div><dt>Yaklaşık kat</dt><dd id="s-kat"></dd></div>
         </dl>
       </div>
-      <p class="hesap-not">Taban alanı = parsel × TAKS · Toplam inşaat alanı = parsel × KAKS · Kat ≈ KAKS ÷ TAKS. Örnek hesaptır; kat adedi, çekme mesafeleri ve emsal dışı alanlar imar durumu belgesiyle belirlenir.</p>
+      <p class="hesap-not">Taban alanı = parsel × TAKS · Toplam inşaat alanı = parsel × KAKS · Kat ≈ KAKS ÷ TAKS. Örnek hesaptır; kat adedi, çekme mesafeleri ve emsal dışı alanlar imar durumu belgesiyle belirlenir. Ayrık veya blok nizamda, uygulama imar planında açıkça belirlenmemişse TAKS %40’ı geçemez (Planlı Alanlar İmar Yönetmeliği md. 5/6, 01.07.2026 değişikliği).</p>
     </div>
   </div>
 </section>
@@ -405,6 +419,7 @@
     <div class="mevzuat">
       <div class="madde">
         <h3><span class="sira">A</span>2018 Türkiye Bina Deprem Yönetmeliği</h3>
+        <p class="rg">Resmî Gazete 18.03.2018 · yürürlük 01.01.2019</p>
         <p>Türkiye Deprem Tehlike Haritası üzerinden parselin tam koordinatına ait yer ivmesi değerlerini esas alır. Yeni yapılacak tüm binaların deprem etkileri altında tasarım kurallarını ve mevcut binaların değerlendirme esaslarını zorunlu kılar.</p>
       </div>
       <div class="madde">
@@ -413,7 +428,13 @@
       </div>
       <div class="madde">
         <h3><span class="sira">C</span>Planlı Alanlar İmar Yönetmeliği</h3>
+        <p class="rg">Resmî Gazete 03.07.2017, sayı 30113 · son değişiklik 01.07.2026</p>
         <p>İmar planı bulunan alanlarda parsel büyüklükleri, çekme mesafeleri, kat yükseklikleri, emsal (KAKS), taban alanı katsayısı (TAKS) ve proje çizim standartlarını belirleyerek yapılaşmanın teknik asgari şartlarını güvence altına alır.</p>
+      </div>
+      <div class="madde">
+        <h3><span class="sira">D</span>Şantiye Şefleri Hakkında Yönetmelik</h3>
+        <p class="rg">Resmî Gazete 02.03.2019, sayı 30702 · son değişiklik 16.09.2025</p>
+        <p>Yapı ruhsatına tabi yapım ve yıkım işlerinde şantiye şefinin görev, yetki ve sorumluluklarını düzenler. Şantiye şefi, herhangi bir imalata başlamadan en az bir gün önce denetim sorumlularına haber vermek zorundadır.</p>
       </div>
     </div>
   </div>
@@ -493,6 +514,11 @@
       <p class="unvan">İnşaat Mühendisi</p>
       <p>İnşaat Mühendisliği ve Kamu Yönetimi lisans eğitimlerimin ardından, belediye bünyesinde imar uygulamaları, yapı ruhsatı incelemeleri, yapı kullanma izin süreçleri ve saha teknik denetimleri üzerine edindiğim kamu tecrübesini; Erzincan Merkez’de kurduğum serbest mühendislik ofisinde yapı sahiplerinin ve yatırımcıların hizmetine sunuyorum.</p>
       <p>Amacım; yalnızca bilgisayar yazılımlarından çıkan standart raporlar üretmek değil, her bir taşıyıcı elemanın hesabını mühendislik mantığıyla denetleyerek şantiyede hatasız uygulanabilecek yalın, anlaşılır ve güvenli projeler hazırlamaktır.</p>
+      <ol class="yol">
+        <li><span>Eğitim</span>İnşaat Mühendisliği ve Kamu Yönetimi lisans</li>
+        <li><span>Kamu</span>Belediyede imar, yapı ruhsatı, iskan ve saha denetimi</li>
+        <li><span>Bugün</span>Erzincan Merkez’de serbest mühendislik ofisi</li>
+      </ol>
     </div>
   </div>
 </section>
@@ -526,6 +552,29 @@
       <h2>Projenizi konuşalım</h2>
       <p class="bolum-aciklama">Proje ve danışmanlık süreçlerinde şeffaf, planlı ve aşamalı bir yöntem izliyor; Erzincan Merkez’deki ofisimde doğrudan yüz yüze ve telefonla iletişim sağlıyorum.</p>
     </div>
+    <form class="anlat cam-koyu" id="anlat" novalidate>
+      <div class="anlat-sol">
+        <p class="kutu-etiket">Projenizi anlatın</p>
+        <h3>Birkaç dokunuşla ön bilgi verin, mesajınız hazır olsun</h3>
+        <fieldset><legend>Yapı türü</legend><div class="cipler"><label class="cip"><input type="radio" name="tur" value="Konut"><span>Konut</span></label><label class="cip"><input type="radio" name="tur" value="Ticari yapı"><span>Ticari yapı</span></label><label class="cip"><input type="radio" name="tur" value="Müstakil ev"><span>Müstakil ev</span></label><label class="cip"><input type="radio" name="tur" value="Diğer"><span>Diğer</span></label></div></fieldset>
+        <fieldset><legend>Hangi konuda destek?</legend><div class="cipler"><label class="cip"><input type="checkbox" name="konu" value="Statik proje"><span>Statik proje</span></label><label class="cip"><input type="checkbox" name="konu" value="İmar ve ruhsat"><span>İmar ve ruhsat</span></label><label class="cip"><input type="checkbox" name="konu" value="Şantiye şefliği"><span>Şantiye şefliği</span></label></div></fieldset>
+        <div class="anlat-satir">
+          <label>İlçe<select name="ilce"><option value="">Seçin</option><option>Merkez</option><option>Çayırlı</option><option>İliç</option><option>Kemah</option><option>Kemaliye</option><option>Otlukbeli</option><option>Refahiye</option><option>Tercan</option><option>Üzümlü</option></select></label>
+          <label>Parsel alanı (m²)<input type="number" name="parsel" inputmode="numeric" min="0" placeholder="örn. 600"></label>
+          <label>Kat sayısı<input type="number" name="kat" inputmode="numeric" min="0" max="60" placeholder="örn. 4"></label>
+        </div>
+        <label class="anlat-not-alan">Eklemek istediğiniz<textarea name="not" rows="2" placeholder="Arsanın durumu, mevcut yapı, aklınızdaki süre…"></textarea></label>
+      </div>
+      <div class="anlat-sag">
+        <p class="kutu-etiket">Mesajınız</p>
+        <div class="balon" id="anlat-mesaj" aria-live="polite"></div>
+        <div class="dugmeler">
+          <a class="dugme dugme-altin" id="anlat-wa" href="https://wa.me/905376637941" target="_blank" rel="noopener">WhatsApp’tan gönder</a>
+          <button class="dugme dugme-cizgi-acik" type="button" id="anlat-kopya">Kopyala</button>
+        </div>
+        <p class="anlat-uyari">Yazdıklarınız bu sayfadan çıkmaz; yalnız siz gönderirseniz WhatsApp’a aktarılır.</p>
+      </div>
+    </form>
     <div class="iletisim">
       <div class="kutu cam-koyu">
         <p class="kutu-etiket">Telefon &amp; WhatsApp</p>
@@ -566,6 +615,7 @@
         <a class="dugme dugme-altin kucuk" href="https://www.google.com/maps/dir/?api=1&amp;destination=Nermi+Tombul+Caddesi+No:7,+Atat%C3%BCrk+Mahallesi,+Erzincan+Merkez" rel="noopener" target="_blank">Yol tarifi al</a>
       </div>
     </div>
+    <div class="bolge"><p class="kutu-etiket">Hizmet bölgesi</p><ul><li>Merkez</li><li>Çayırlı</li><li>İliç</li><li>Kemah</li><li>Kemaliye</li><li>Otlukbeli</li><li>Refahiye</li><li>Tercan</li><li>Üzümlü</li></ul></div>
   </div>
 </section>
 
@@ -596,7 +646,8 @@
     <svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12l2 2 4-4"/></svg>Ruhsat</a>
 </div>
 
-<script src="uygulama.js?v=5" defer></script>
+<script src="uygulama.js?v=6" defer></script>
+<a class="yuzen-wa cam-koyu" href="https://wa.me/905376637941?text=Merhaba%2C%20projem%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1.2-1.6-2-1-1 .8c-1-.5-1.6-1.2-2-2l.8-1-1-2z"/></svg>WhatsApp’tan yaz</a>
 <dialog class="buyut" id="buyut" aria-label="Fotoğraf"><img alt=""><button type="button" class="buyut-kapat" aria-label="Kapat">×</button></dialog>
 </body>
 </html>
