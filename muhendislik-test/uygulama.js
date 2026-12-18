@@ -248,3 +248,69 @@
     guncelle();
   })();
 })();
+
+// ===================== 3. TUR (18.12.2026): çizim, ilerleme, derinlik =====================
+(function () {
+  "use strict";
+  var $ = function (s, k) { return (k || document).querySelector(s); };
+  var $$ = function (s, k) { return Array.prototype.slice.call((k || document).querySelectorAll(s)); };
+  var AZ = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var kok = document.documentElement;
+
+  // hizmet çizimleri: görünce çizilir
+  var cizimler = $$(".hizmet-cizim");
+  if ("IntersectionObserver" in window && !AZ) {
+    var g = new IntersectionObserver(function (k) { k.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("cizildi"); g.unobserve(e.target); } }); }, { threshold: .35 });
+    cizimler.forEach(function (c, i) { c.style.transitionDelay = (i * .15) + "s"; g.observe(c); });
+  } else cizimler.forEach(function (c) { c.classList.add("cizildi"); });
+
+  // sayfa ilerleme çizgisi + adım çizgisi
+  var adimlar = $(".adimlar"), adim = $$(".adim"), bekle = false;
+  function kaydi() {
+    bekle = false;
+    var boy = kok.scrollHeight - innerHeight;
+    kok.style.setProperty("--kaydi", boy > 0 ? Math.min(1, scrollY / boy).toFixed(4) : 0);
+    if (adimlar) {
+      var r = adimlar.getBoundingClientRect();
+      var p = Math.max(0, Math.min(1, (innerHeight * .82 - r.top) / (innerHeight * .5)));
+      adimlar.style.setProperty("--adim", p.toFixed(3));
+      adim.forEach(function (a, i) { a.classList.toggle("gecti", p > i / adim.length + .02); });
+    }
+  }
+  window.addEventListener("scroll", function () { if (!bekle) { bekle = true; requestAnimationFrame(kaydi); } }, { passive: true });
+  window.addEventListener("resize", kaydi); kaydi();
+
+  // ruhsat: genel ilerleme halkası
+  var hDol = $("#h-dol"), gSayi = $("#g-sayi"), cubuk = $$(".g-cubuklar i");
+  function genel() {
+    var top = 0, haz = 0;
+    $$(".asama").forEach(function (a, i) {
+      var t = $$("input[type=checkbox]", a), h = t.filter(function (x) { return x.checked; }).length;
+      top += t.length; haz += h;
+      if (cubuk[i]) cubuk[i].style.setProperty("--oran", (t.length ? h / t.length * 100 : 0) + "%");
+    });
+    if (!top) return;
+    hDol.style.strokeDashoffset = 100 - haz / top * 100; hDol.style.opacity = haz ? 1 : 0; gSayi.textContent = haz + " / " + top;
+  }
+  if (hDol) {
+    document.addEventListener("change", function (e) { if (e.target && e.target.type === "checkbox") genel(); });
+    var sf = $("#sifirla"); if (sf) sf.addEventListener("click", function () { setTimeout(genel, 0); });
+    setTimeout(genel, 0);
+  }
+
+  // imleç: kart ışığı + pafta eğimi
+  if (!AZ && matchMedia("(pointer: fine)").matches) {
+    var kartlar = $$(".hizmet, .neden"), pafta = $(".pafta"), giris = $(".giris");
+    kartlar.forEach(function (k) {
+      k.addEventListener("pointermove", function (e) { var r = k.getBoundingClientRect(); k.style.setProperty("--mx", (e.clientX - r.left) + "px"); k.style.setProperty("--my", (e.clientY - r.top) + "px"); });
+    });
+    if (pafta && giris) {
+      giris.addEventListener("pointermove", function (e) {
+        var r = pafta.getBoundingClientRect();
+        var dx = (e.clientX - (r.left + r.width / 2)) / innerWidth, dy = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+        pafta.style.setProperty("--ey", (dx * 9).toFixed(2)); pafta.style.setProperty("--ex", (-dy * 9).toFixed(2));
+      });
+      giris.addEventListener("pointerleave", function () { pafta.style.setProperty("--ey", 0); pafta.style.setProperty("--ex", 0); });
+    }
+  }
+})();
