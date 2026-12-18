@@ -325,3 +325,14 @@
   });
   d.addEventListener("click", function (e) { if (e.target !== img) d.close(); });
 })();
+
+// Amblem ve isme basınca sayfanın en üstüne çık (adres çubuğundaki çapayı da temizle)
+(function () {
+  var m = document.querySelector(".ust .marka"); if (!m) return;
+  m.addEventListener("click", function (e) {
+    e.preventDefault();
+    var az = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: az ? "auto" : "smooth" });
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+  });
+})();
