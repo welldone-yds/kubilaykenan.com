@@ -397,6 +397,36 @@
   }
 })();
 
+// ===================== 7. TUR (19.12.2026): sismogram, kırık yayılımı, ölçekli eksen, iki zemin =====================
+(function () {
+  "use strict";
+  var svg = document.getElementById("ova-svg"), iz = document.getElementById("ova-iz"), eksen = document.getElementById("ova-eksen"), pen = document.getElementById("ova-iz-pen"); if (!svg || !iz || !eksen || !pen) return;
+  var NS = "http://www.w3.org/2000/svg", SURE = 5.2, kirik = null, eX = 5, b1 = document.getElementById("zb-1"), b2 = document.getElementById("zb-2"), nokta = {};
+  ["1045", "1482", "1584", "1784", "1890", "1939", "1992"].forEach(function (y) { var u = document.createElement("u"); u.style.left = ((+y - 1000) / 1026 * 100) + "%"; eksen.appendChild(u); nokta[y] = u; });
+  function zarf(t, son) { return t < .3 ? 0 : Math.min(1, (t - .3) * 6) * Math.exp(-(t - .3) * son); }
+  function egik(g, a) { if (g) g.setAttribute("transform", "translate(100 120) skewX(" + a.toFixed(2) + ") translate(-100 -120)"); }
+  window.__ovaSec = function (y, d, e, az) {
+    for (var k in nokta) nokta[k].className = k === y ? "secili" : (+k < +y ? "gecti" : "");
+    var g = 24 * (.3 + .7 * d), yol = "M0 28";
+    for (var x = 2; x <= 640; x += 2) { var t = x / 640 * SURE; yol += "L" + x + " " + (28 + zarf(t, 1.1) * g * (Math.sin(t * 38) * .55 + Math.sin(t * 61 + 1) * .3 + Math.sin(t * 17 + 2) * .15)).toFixed(1); }
+    iz.setAttribute("d", yol); pen.setAttribute("width", az ? 640 : 0);
+    eX = e[0];
+    if (!kirik) { var grup = svg.querySelector("g[clip-path]"); if (grup) { kirik = document.createElementNS(NS, "line"); kirik.setAttribute("stroke", "#FFE1D9"); kirik.setAttribute("stroke-width", 5); kirik.setAttribute("stroke-linecap", "round"); kirik.setAttribute("y1", 2.3); kirik.setAttribute("y2", 2.3); kirik.setAttribute("opacity", 0); grup.appendChild(kirik); } }
+    egik(b1, 0); egik(b2, 0);
+  };
+  window.__ovaKare = function (p, d) {
+    pen.setAttribute("width", (640 * Math.max(0, Math.min(1, p / SURE))).toFixed(1));
+    var g = .3 + .7 * d;
+    egik(b1, Math.sin(p * 15) * zarf(p, 1.7) * 2.6 * g);          // anakaya: küçük, hızlı söner
+    egik(b2, Math.sin(p * 8.5) * zarf(p, .62) * 7.5 * g);         // alüvyon: büyük, yavaş, uzun
+    if (kirik) {
+      var L = (p - .25) * 4.2 * (.4 + .6 * d);
+      if (L > 0 && p < 2.6) { kirik.setAttribute("x1", (eX - L).toFixed(2)); kirik.setAttribute("x2", (eX + L).toFixed(2)); kirik.setAttribute("opacity", Math.max(0, 1 - p / 2.6).toFixed(2)); }
+      else kirik.setAttribute("opacity", 0);
+    }
+  };
+})();
+
 // ===================== 6. TUR (18.12.2026): Erzincan Ovası, üç boyutlu canlı kesit =====================
 // Dünya koordinatı: x doğu (0..10), y güney (0..6), z yukarı. Fay y = F boyunca, doğu-batı. Şematik.
 (function () {
@@ -505,7 +535,8 @@
     secili = y; var o = OLAY[y]; if (elle) oto = false;
     dugme.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.yil === y ? "true" : "false"); });
     eYil.textContent = y; eOz.textContent = o.oz; eM.textContent = o.m;
-    dolu.style.setProperty("--dolu", (YILLAR.indexOf(y) / (YILLAR.length - 1) * 100) + "%");
+    dolu.style.setProperty("--dolu", ((+y - 1000) / 1026 * 100) + "%");
+    if (window.__ovaSec) window.__ovaSec(y, o.d, o.e, AZ);
     bilgi.classList.remove("degisti"); void bilgi.offsetWidth; bilgi.classList.add("degisti");
     merkez.setAttribute("cx", o.e[0]); merkez.setAttribute("cy", o.e[1]); halka.forEach(function (h) { h.setAttribute("cx", o.e[0]); h.setAttribute("cy", o.e[1]); });
     t0 = performance.now(); sonOto = t0;
@@ -522,6 +553,7 @@
     halka.forEach(function (h, i) { var r = (p - .35 - i * .42) * 2.7; if (r > 0 && r < 8.5) { h.setAttribute("r", r.toFixed(2)); h.setAttribute("opacity", (1 - r / 8.5).toFixed(2)); } else h.setAttribute("opacity", 0); });
     merkez.setAttribute("opacity", p > .2 && p < 5 ? (.6 + .4 * Math.sin(p * 9)).toFixed(2) : 0);
     dolgu.setAttribute("fill-opacity", p < 3.5 ? (.75 + .25 * Math.abs(Math.sin(p * 7)) * Math.exp(-p * .5)).toFixed(2) : .75);
+    if (window.__ovaKare) window.__ovaKare(p, o.d);
     if (oto && t - sonOto > 6400) sec(YILLAR[(YILLAR.indexOf(secili) + 1) % YILLAR.length], false);
     requestAnimationFrame(kare);
   }

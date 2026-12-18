@@ -1,7 +1,7 @@
 // kubilaykenan.com servis çalışanı (21.10.2026): siteyi telefona "uygulama gibi" kurulabilir ve çevrimdışı kullanılabilir yapar.
 // Üretici sürümü ve ön bellek listesini aşağıya yazar; sürüm, ön belleğe alınan dosyaların içerik özetidir (içerik değişince yenilenir).
 // Sayfalar: önce ağ, olmazsa önbellek (güncel içerik önce). Veri/stil/görsel: önbellekten hemen, arkada tazele.
-const SURUM = "5f88328eb4";
+const SURUM = "39d8f76e3b";
 const KAP = "kk-" + SURUM;
 const ON_BELLEK = ["/cevrimdisi/", "/css/211515c20d.css", "/fontlar/Inter-latin.woff2", "/fontlar/Inter-tr.woff2", "/fontlar/Jost-latin.woff2", "/fontlar/Jost-tr.woff2", "/favicon.svg", "/simge-192.png", "/manifest.webmanifest"];   // her ziyaretçi: çevrimdışı sayfası, stiller, fontlar
 const TAM_BELLEK = ["/", "/en/", "/sozluk/", "/sozluk/calis/", "/haftanin-10-kelimesi/", "/deneme/", "/plan/", "/calisma-plani/", "/deneme/veri.json", "/duello/", "/seviye-testi/", "/puan-hesaplama/", "/defter/", "/sayac/", "/fontlar/CormorantGaramond-Bold.woff2", "/fontlar/DancingScript-Bold.woff2", "/sozluk/ara.json", "/sozluk/veri.json?v=45db7baa", "/duello/veri.json?v=2c237a45", "/duello/celdirici.json?v=41c93dcc", "/seviye-testi/veri.json?v=4841a6b1", "/simge.png", "/apple-touch-180.png", "/css/26e4a18a37.css", "/css/3ec9f2ca7d.css", "/css/5490c00d5b.css", "/css/5842f3ea3c.css", "/css/5ae4ee1862.css", "/css/850cafb36f.css", "/css/90a76406b4.css", "/css/9dae4fa063.css", "/css/a85c27267a.css", "/css/c4d2ca0ce7.css", "/css/d2d83f8d0f.css", "/css/d33648ff5e.css", "/css/ddf9dd175d.css", "/css/ec6eff076a.css", "/css/f07a5ae584.css", "/css/f716f3c5c4.css", "/css/fc89416789.css", "/pdf/"]; // yalnız ana ekrana kurulmuş sitede (sayfa "tam" mesajı gönderir; 01.12.2026)

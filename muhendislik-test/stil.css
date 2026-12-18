@@ -757,3 +757,46 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.15); }
   #ova-svg text { font-size: 13px; }
   #ova-svg text.e-kesit, #ova-svg text.e-ova { font-size: 12px; }
 }
+
+/* =====================================================================
+   7. TUR (19.12.2026): sismogram, ölçekli zaman ekseni, iki zemin, çağrı
+   ===================================================================== */
+.ova-sahne .ova-ipucu { left: auto; right: 18px; top: 18px; bottom: auto; }
+.ova-sismo { position: relative; border-top: 1px solid rgba(255,255,255,.1); background: rgba(10,13,18,.35); }
+.ova-sismo svg { display: block; width: 100%; height: 64px; }
+.ova-sismo span { position: absolute; left: 18px; top: 8px; font: 500 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #8B94A1; }
+.ova-iz-taban { fill: none; stroke: rgba(255,255,255,.12); stroke-width: 1; stroke-dasharray: 3 5; vector-effect: non-scaling-stroke; }
+#ova-iz { fill: none; stroke: #FF8A75; stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ova-yillar { padding-top: 44px; }
+.ova-yillar .ova-cizgi { overflow: visible; top: 8px; }
+.ova-cizgi i { border-radius: 2px; }
+.ova-cizgi b { position: absolute; top: 12px; font: 500 10.5px var(--mono); letter-spacing: .06em; color: #8B94A1; transform: translateX(-50%); }
+.ova-cizgi b:first-of-type { transform: none; }
+.ova-cizgi b.son { transform: translateX(-100%); color: var(--altin-parlak); text-transform: uppercase; }
+.ova-cizgi u { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #12161D; border: 1.5px solid #6B7584; transition: transform .35s cubic-bezier(.3,1.6,.5,1), background .25s, border-color .25s, box-shadow .25s; }
+.ova-cizgi u.gecti { border-color: #DDB045; background: #DDB045; }
+.ova-cizgi u.secili { border-color: #FF6B55; background: #FF6B55; transform: scale(1.7); box-shadow: 0 0 0 5px rgba(255,107,85,.22); }
+.ova-zemin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(22px, 4vw, 56px); align-items: center; margin-top: clamp(30px, 4vw, 52px); }
+.ova-zemin-metin h4 { color: #fff; font: 500 clamp(22px, 2.5vw, 30px)/1.18 var(--baslik); letter-spacing: -.015em; margin: 12px 0 12px; }
+.ova-zemin-metin p { color: #B9C0CA; font-size: 16px; line-height: 1.6; }
+.ova-zemin-metin .kaynak { margin-top: 12px; }
+.ova-zemin-sahne { display: grid; grid-template-columns: 1fr 1fr; border-radius: 20px; overflow: hidden; padding: 0; }
+.ova-zemin-sahne figure { margin: 0; padding: 18px 18px 20px; }
+.ova-zemin-sahne figure + figure { border-left: 1px solid rgba(255,255,255,.1); }
+.ova-zemin-sahne svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ova-zemin-sahne figcaption { margin-top: 12px; display: grid; gap: 3px; font-size: 13.5px; color: #B9C0CA; }
+.ova-zemin-sahne figcaption b { color: #fff; font: 600 15.5px var(--baslik); }
+.zm-kaya { fill: #2C3642; } .zm-aluvyon { fill: #E3B84C; fill-opacity: .38; }
+.zm-cizgi { fill: none; stroke: #47525F; stroke-width: 1; } .zm-nokta { fill: none; stroke: #E3B84C; stroke-width: 1.4; stroke-dasharray: 1.5 7; stroke-linecap: round; }
+.zm-ust { fill: none; stroke: #8B94A1; stroke-width: 1.5; }
+.zb-govde { fill: rgba(255,255,255,.07); stroke: #E4E7EB; stroke-width: 1.6; } .zb-kat { fill: none; stroke: #E4E7EB; stroke-width: 1; opacity: .55; }
+#zb-2 .zb-govde { stroke: #F2CF74; } #zb-2 .zb-kat { stroke: #F2CF74; }
+.ova-cagri { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; margin-top: 26px; padding: 22px 26px; border-radius: 16px; border: 1px solid rgba(227,184,76,.35); background: linear-gradient(135deg, rgba(227,184,76,.14), rgba(227,184,76,.03)); }
+.ova-cagri p { color: #fff; font: 500 clamp(18px, 2vw, 22px)/1.3 var(--baslik); max-width: 30ch; }
+.ova-cagri .dugmeler { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 980px) { .ova-zemin { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  .ova-sahne .ova-ipucu { position: static; }
+  .ova-zemin-sahne figure { padding: 12px 10px 14px; }
+  .ova-cagri { padding: 20px; } .ova-cagri .dugme { flex: 1 1 100%; }
+}
