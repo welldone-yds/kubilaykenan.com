@@ -116,3 +116,135 @@
   var yil = $("#yil");
   if (yil) yil.textContent = new Date().getFullYear();
 })();
+
+// ===================== 2. TUR (18.12.2026): sıvı cam + görselleştirmeler =====================
+(function () {
+  "use strict";
+  var $ = function (s, k) { return (k || document).querySelector(s); };
+  var $$ = function (s, k) { return Array.prototype.slice.call((k || document).querySelectorAll(s)); };
+  var AZ_HAREKET = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function svg(ad, oz) { var e = document.createElementNS(SVGNS, ad); for (var k in oz) e.setAttribute(k, oz[k]); return e; }
+
+  // ---- Üst menüde kayan mercek: bulunduğun bölümün altına esneyerek gelir ----
+  var gezinti = $(".gezinti"), mercek = $(".mercek");
+  function mercekKoy(a) {
+    if (!mercek || !gezinti) return;
+    if (!a) { mercek.style.opacity = "0"; return; }
+    mercek.style.left = a.offsetLeft + "px"; mercek.style.width = a.offsetWidth + "px"; mercek.style.opacity = "1";
+  }
+  if (gezinti && "MutationObserver" in window) {
+    var izle = function () { mercekKoy($(".gezinti a.etkin")); };
+    $$(".gezinti a").forEach(function (a) {
+      new MutationObserver(izle).observe(a, { attributes: true, attributeFilter: ["class"] });
+      a.addEventListener("mouseenter", function () { mercekKoy(a); });
+    });
+    gezinti.addEventListener("mouseleave", izle);
+    window.addEventListener("resize", izle);
+  }
+
+  // ---- Cam yüzeylerde imleci izleyen ışık + yüzen etiketlerde hafif kayma ----
+  if (!AZ_HAREKET && window.matchMedia("(pointer: fine)").matches) {
+    var camlar = $$(".cam, .cam-koyu");
+    var yuzenler = $$(".yuzen");
+    var bekliyor = false, sonX = 0, sonY = 0;
+    window.addEventListener("pointermove", function (e) {
+      sonX = e.clientX; sonY = e.clientY;
+      if (bekliyor) return; bekliyor = true;
+      requestAnimationFrame(function () {
+        bekliyor = false;
+        camlar.forEach(function (c) {
+          var r = c.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > innerHeight) return;
+          c.style.setProperty("--mx", (sonX - r.left) + "px"); c.style.setProperty("--my", (sonY - r.top) + "px");
+        });
+        var dx = (sonX / innerWidth - .5), dy = (sonY / innerHeight - .5);
+        yuzenler.forEach(function (y, i) { var k = i ? -14 : 18; y.style.setProperty("--px", (dx * k).toFixed(1)); y.style.setProperty("--py", (dy * k).toFixed(1)); });
+      });
+    }, { passive: true });
+  }
+
+  // ---- Deprem görselleştirmesi: güçlü kolon – zayıf kiriş / zayıf kolon ----
+  (function () {
+    var kutu = $("#deprem"); if (!kutu) return;
+    var gC = $("#d-cerceve"), gG = $("#d-golge"), gM = $("#d-mafsal"), ok = $("#d-ok"), aciklama = $("#deprem-aciklama"), secici = $(".secici", kutu);
+    var X = [100, 210, 320], Y = [262, 192, 122, 52];          // kolon aksları, kat kotları (zemin → çatı)
+    var KIP = {
+      guclu: { d: [0, 10, 20, 30], metin: "<b>Güçlü kolon – zayıf kiriş.</b> Deprem enerjisi kiriş uçlarındaki kontrollü hasarla sönümlenir. Kolonlar ayakta kalır, yer değiştirme katlara dengeli dağılır; bina hasar alsa da göçmez." },
+      zayif: { d: [0, 34, 38, 41], metin: "<b>Zayıf kolon.</b> Hasar tek bir katın kolonlarında toplanır. O kat yana yatar (yumuşak kat) ve üstündeki katlar bütün hâlinde üzerine çöker. Yönetmeliğin önlemek istediği davranış budur." }
+    };
+    var kip = "guclu", kolonlar = [], kirisler = [], mafsallar = [];
+    // gölge: yüksüz hâl
+    X.forEach(function (x) { gG.appendChild(svg("line", { x1: x, y1: Y[0], x2: x, y2: Y[3] })); });
+    for (var k = 1; k < 4; k++) gG.appendChild(svg("line", { x1: X[0], y1: Y[k], x2: X[2], y2: Y[k] }));
+    for (var kat = 0; kat < 3; kat++) X.forEach(function (x) { var l = svg("line", {}); gC.appendChild(l); kolonlar.push({ l: l, x: x, kat: kat }); });
+    for (k = 1; k < 4; k++) { var l = svg("line", { "class": "kiris" }); gC.appendChild(l); kirisler.push({ l: l, kat: k }); }
+
+    function mafsalKur() {
+      while (gM.firstChild) gM.removeChild(gM.firstChild); mafsallar = [];
+      function ekle(x, kat, dx, dy, renk) { var c = svg("circle", { r: 6.5, fill: renk, stroke: "#12161D", "stroke-width": 1.5 }); gM.appendChild(c); mafsallar.push({ c: c, x: x, kat: kat, dx: dx, dy: dy }); }
+      if (kip === "guclu") {
+        for (var k = 1; k < 4; k++) { ekle(X[0], k, 17, 0, "#E3B84C"); ekle(X[1], k, -17, 0, "#E3B84C"); ekle(X[1], k, 17, 0, "#E3B84C"); ekle(X[2], k, -17, 0, "#E3B84C"); }
+      } else {
+        X.forEach(function (x) { ekle(x, 0, 0, -14, "#E0563F"); ekle(x, 1, 0, 14, "#E0563F"); });
+      }
+    }
+    function ciz(a) {                       // a: -1 … 1 (salınım)
+      var d = KIP[kip].d;
+      kolonlar.forEach(function (o) { o.l.setAttribute("x1", o.x + d[o.kat] * a); o.l.setAttribute("y1", Y[o.kat]); o.l.setAttribute("x2", o.x + d[o.kat + 1] * a); o.l.setAttribute("y2", Y[o.kat + 1]); });
+      kirisler.forEach(function (o) { o.l.setAttribute("x1", X[0] + d[o.kat] * a); o.l.setAttribute("x2", X[2] + d[o.kat] * a); o.l.setAttribute("y1", Y[o.kat]); o.l.setAttribute("y2", Y[o.kat]); });
+      var siddet = Math.abs(a);
+      mafsallar.forEach(function (m) {
+        // zayıf kolonda mafsal kolonun üstünde: kolon ekseni boyunca yerleşir
+        var x = m.x + d[m.kat] * a + m.dx + (m.dy ? (d[m.kat + (m.dy < 0 ? 1 : -1)] - d[m.kat]) * a * (Math.abs(m.dy) / 70) : 0);
+        m.c.setAttribute("cx", x); m.c.setAttribute("cy", Y[m.kat] + m.dy); m.c.setAttribute("opacity", (.25 + .75 * siddet).toFixed(2)); m.c.setAttribute("r", (5 + 2.5 * siddet).toFixed(1));
+      });
+      if (ok) { ok.setAttribute("transform", a < 0 ? "translate(420 0) scale(-1 1)" : ""); ok.setAttribute("opacity", (.3 + .7 * siddet).toFixed(2)); }
+    }
+    function sec(yeni) {
+      kip = yeni; secici.dataset.kip = yeni;
+      $$("button", secici).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.kip === yeni ? "true" : "false"); });
+      aciklama.innerHTML = KIP[yeni].metin; mafsalKur(); if (AZ_HAREKET || !oynuyor) ciz(1);
+    }
+    $$("button", secici).forEach(function (b) { b.addEventListener("click", function () { sec(b.dataset.kip); }); });
+    var oynuyor = false, t0 = 0;
+    function kare(t) { if (!oynuyor) return; if (!t0) t0 = t; ciz(Math.sin((t - t0) / 620)); requestAnimationFrame(kare); }
+    sec("guclu"); ciz(1);
+    if (!AZ_HAREKET && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (k) { var g = k[0].isIntersecting; if (g && !oynuyor) { oynuyor = true; requestAnimationFrame(kare); } else if (!g) { oynuyor = false; } }, { threshold: .15 }).observe(kutu);
+    }
+  })();
+
+  // ---- TAKS / KAKS: kaydırmalı örnek, izometrik şema ----
+  (function () {
+    var gP = $("#g-parsel"), gT = $("#g-taks"), gK = $("#g-kaks"), cizim = $("#h-cizim"); if (!gP || !cizim) return;
+    var sayi = function (n, o) { return n.toLocaleString("tr-TR", { minimumFractionDigits: o || 0, maximumFractionDigits: o || 0 }); };
+    var S = 150, CX = 210, CY = 150;
+    function iz(x, y, z) { return [(CX + (x - y) * .866 * S).toFixed(1), (CY + (x + y) * .5 * S - z * S).toFixed(1)]; }
+    function yuz(noktalar, renk, saydam) { var p = svg("polygon", { points: noktalar.map(function (n) { return n.join(","); }).join(" "), fill: renk }); if (saydam) p.setAttribute("fill-opacity", saydam); cizim.appendChild(p); return p; }
+    function kutuCiz(a, b, z0, z1, saydam) {
+      yuz([iz(a, b, z0), iz(b, b, z0), iz(b, b, z1), iz(a, b, z1)], "#A8842B", saydam);   // sol yüz
+      yuz([iz(b, a, z0), iz(b, b, z0), iz(b, b, z1), iz(b, a, z1)], "#C9A03C", saydam);   // sağ yüz
+      yuz([iz(a, a, z1), iz(b, a, z1), iz(b, b, z1), iz(a, b, z1)], "#F1D58A", saydam);   // üst
+    }
+    function guncelle() {
+      var parsel = +gP.value, taks = +gT.value, kaks = +gK.value;
+      [gP, gT, gK].forEach(function (g) { g.style.setProperty("--dol", ((g.value - g.min) / (g.max - g.min) * 100) + "%"); });
+      $("#o-parsel").textContent = sayi(parsel) + " m²"; $("#o-taks").textContent = sayi(taks, 2); $("#o-kaks").textContent = sayi(kaks, 2);
+      var kat = kaks / taks;
+      $("#s-taban").textContent = sayi(parsel * taks) + " m²"; $("#s-toplam").textContent = sayi(parsel * kaks) + " m²";
+      $("#s-kat").textContent = kat < 1 ? "1 kattan az" : "≈ " + sayi(kat, 1) + " kat";
+      while (cizim.firstChild) cizim.removeChild(cizim.firstChild);
+      yuz([iz(0, 1, 0), iz(1, 1, 0), iz(1, 1, -.04), iz(0, 1, -.04)], "#CFCABD"); yuz([iz(1, 0, 0), iz(1, 1, 0), iz(1, 1, -.04), iz(1, 0, -.04)], "#DCD8CD");
+      yuz([iz(0, 0, 0), iz(1, 0, 0), iz(1, 1, 0), iz(0, 1, 0)], "#EFECE4");                                     // parsel
+      var kenar = Math.sqrt(taks), a = (1 - kenar) / 2, b = a + kenar;
+      var iz0 = yuz([iz(a, a, 0), iz(b, a, 0), iz(b, b, 0), iz(a, b, 0)], "#E3B84C", .25); iz0.setAttribute("stroke-dasharray", "4 3");   // taban izi
+      var tam = Math.floor(kat + 1e-9), artik = kat - tam, adet = tam + (artik > .05 ? 1 : 0);
+      var h = Math.min(.15, .88 / Math.max(adet, 1));
+      for (var i = 0; i < tam; i++) kutuCiz(a, b, i * h, (i + 1) * h);
+      if (artik > .05) kutuCiz(a, b, tam * h, tam * h + h * artik, .45);
+    }
+    [gP, gT, gK].forEach(function (g) { g.addEventListener("input", guncelle); });
+    guncelle();
+  })();
+})();

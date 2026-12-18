@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" href="gorsel/simge-180.png">
 <link rel="apple-touch-icon" href="gorsel/simge-180.png">
 <link rel="preload" href="font/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stil.css?v=1">
+<link rel="stylesheet" href="stil.css?v=2">
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -29,10 +29,12 @@
       <span class="marka-yazi"><b>Hüseyin Işıklı</b><small>İnşaat Mühendisi</small></span>
     </a>
     <nav class="gezinti" aria-label="Bölümler">
+      <span class="mercek" aria-hidden="true"></span>
       <a href="#hizmetler">Hizmetler</a>
       <a href="#ruhsat">Ruhsat rehberi</a>
       <a href="#yontem">Nasıl çalışırım</a>
       <a href="#hakkimda">Hakkımda</a>
+      <a href="#sss">Sorular</a>
       <a href="#iletisim">İletişim</a>
     </nav>
     <a class="dugme dugme-koyu ust-ara" href="tel:+905376637941">
@@ -46,6 +48,7 @@
 
 <!-- GİRİŞ -->
 <section class="giris">
+  <div class="leke leke-1" aria-hidden="true"></div><div class="leke leke-2" aria-hidden="true"></div>
   <div class="cerceve giris-ic">
     <div class="giris-metin">
       <p class="etiket"><span class="nokta"></span>Erzincan · İnşaat mühendisliği bürosu</p>
@@ -56,7 +59,7 @@
           <svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
           Telefonla ara
         </a>
-        <a class="dugme dugme-cizgi" href="https://wa.me/905376637941" rel="noopener">
+        <a class="dugme dugme-cizgi" href="https://wa.me/905376637941?text=Merhaba%2C%20projem%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." rel="noopener">
           <svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg>
           WhatsApp’tan yaz
         </a>
@@ -64,6 +67,8 @@
     </div>
 
     <figure class="pafta" aria-hidden="true">
+      <span class="yuzen yuzen-1 cam"><i></i>Deprem yükü</span>
+      <span class="yuzen yuzen-2 cam"><i></i>Sünek düğüm</span>
       <svg viewBox="0 0 560 500" class="pafta-cizim">
         <!-- aks çizgileri -->
         <g class="aks">
@@ -108,7 +113,7 @@
   </div>
 
   <div class="cerceve">
-    <dl class="kunye">
+    <dl class="kunye cam">
       <div><dt>Deprem kuşağı</dt><dd>1. derece</dd></div>
       <div><dt>Yönetmelik</dt><dd>TBDY 2018</dd></div>
       <div><dt>Standart</dt><dd>TS 500</dd></div>
@@ -151,11 +156,44 @@
   </div>
 </section>
 
+<!-- NEDEN -->
+<section class="bolum soluk" id="neden">
+  <div class="cerceve">
+    <div class="bolum-bas">
+      <p class="etiket">02 / Neden</p>
+      <h2>Projenizi kime emanet ettiğiniz fark yaratır</h2>
+      <p class="bolum-aciklama">Statik proje, binanın görünmeyen kısmıdır: bir kez dökülür, ömür boyu taşır. Bu yüzden işi kimin, nasıl yaptığı sonradan düzeltilemeyecek bir karardır.</p>
+    </div>
+    <div class="nedenler">
+      <article class="neden">
+        <svg class="buyuk-simge" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42h36M10 42V20M18 42V20M30 42V20M38 42V20M6 20h36L24 6z"/><path d="M24 12v4" class="vurgu"/></svg>
+        <h3>Belediye tecrübesi</h3>
+        <p>İmar uygulamaları, yapı ruhsatı incelemeleri, yapı kullanma izin süreçleri ve saha teknik denetimleri üzerine kamu tecrübesi. Dosyanız, bu süreçleri idare tarafında yürütmüş bir mühendisin elinden çıkar.</p>
+      </article>
+      <article class="neden">
+        <svg class="buyuk-simge" viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="13"/><path d="M31 31l11 11"/><path d="M15 21l4 4 8-9" class="vurgu"/></svg>
+        <h3>Yazılım çıktısı değil, mühendis denetimi</h3>
+        <p>Yalnızca bilgisayar yazılımlarından çıkan standart raporlarla yetinilmez; her bir taşıyıcı elemanın hesabı mühendislik mantığıyla denetlenir.</p>
+      </article>
+      <article class="neden">
+        <svg class="buyuk-simge" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38h36M10 38V14h28v24M10 22h28M10 30h28M19 14v24M29 14v24"/><path d="M14 10l4-4M24 10l4-4M34 10l4-4" class="ince"/></svg>
+        <h3>Şantiyede uygulanabilir detay</h3>
+        <p>Projeler yalın, anlaşılır ve şantiyede hatasız uygulanabilecek detaylarla hazırlanır; donatı, beton sınıfı ve kalıp imalatı sahada projeye göre takip edilir.</p>
+      </article>
+      <article class="neden">
+        <svg class="buyuk-simge" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h24v36l-6-4-6 4-6-4-6 4z"/><path d="M18 16h12M18 23h12"/><path d="M18 30h6" class="vurgu"/></svg>
+        <h3>Sürprizsiz teklif</h3>
+        <p>Hazırlanacak hizmetlerin kapsamı, teslim süresi ve hizmet bedeli, sürpriz maliyetlere yer bırakmadan işe başlamadan açıkça paylaşılır.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- STATİK PROJE İLKELERİ -->
 <section class="bolum koyu" id="statik">
   <div class="cerceve statik">
     <div class="statik-metin">
-      <p class="etiket">02 / Betonarme statik proje</p>
+      <p class="etiket">03 / Betonarme statik proje</p>
       <h2>Sağlam, ekonomik ve estetik yapılar için bilime dayalı mühendislik çözümleri</h2>
       <p class="bolum-aciklama">1. derece deprem kuşağında yer alan Erzincan’da inşa edilecek her yapı; zemin verilerine uyumlu, 2018 Türkiye Bina Deprem Yönetmeliği (TBDY 2018) esaslarına göre titizlikle hesaplanmış ve şantiyede hatasız uygulanabilir detaylarla projelendirilmelidir.</p>
       <div class="ilkeler">
@@ -171,10 +209,30 @@
         </div>
       </div>
     </div>
-    <figure class="statik-gorsel">
-      <img src="gorsel/kolonlar.webp" alt="Şantiyede filiz donatıları açıkta bekleyen betonarme kolonlar" width="1400" height="1161" loading="lazy">
-      <span class="kose kose-1"></span><span class="kose kose-2"></span><span class="kose kose-3"></span><span class="kose kose-4"></span>
-    </figure>
+    <div class="deprem cam-koyu" id="deprem">
+      <div class="deprem-ust">
+        <p class="kutu-etiket">Deprem anında ne olur?</p>
+        <div class="secici" role="group" aria-label="Taşıyıcı sistem türü">
+          <span class="secici-mercek" aria-hidden="true"></span>
+          <button type="button" aria-pressed="true" data-kip="guclu">Güçlü kolon</button>
+          <button type="button" aria-pressed="false" data-kip="zayif">Zayıf kolon</button>
+        </div>
+      </div>
+      <svg class="deprem-cizim" viewBox="0 0 420 300" role="img" aria-labelledby="deprem-baslik">
+        <title id="deprem-baslik">Üç katlı betonarme çerçevenin deprem altındaki yer değiştirmesi</title>
+        <g class="d-zemin"><line x1="40" y1="262" x2="380" y2="262"/><path d="M60 262l-9 11M95 262l-9 11M130 262l-9 11M165 262l-9 11M235 262l-9 11M270 262l-9 11M305 262l-9 11M340 262l-9 11"/></g>
+        <g class="d-golge" id="d-golge"></g>
+        <g class="d-cerceve" id="d-cerceve"></g>
+        <g id="d-mafsal"></g>
+        <g class="d-ok" id="d-ok"><path d="M12 60h34m-9-6l9 6-9 6"/></g>
+      </svg>
+      <p class="deprem-aciklama" id="deprem-aciklama" aria-live="polite"></p>
+      <ul class="deprem-anahtar">
+        <li><i class="m-altin"></i>Kiriş ucunda kontrollü hasar</li>
+        <li><i class="m-kirmizi"></i>Kolonda hasar</li>
+        <li class="soluk-not">Şematik gösterimdir, ölçekli değildir.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -182,7 +240,7 @@
 <section class="bolum" id="ruhsat">
   <div class="cerceve">
     <div class="bolum-bas">
-      <p class="etiket">03 / İmar ve ruhsat</p>
+      <p class="etiket">04 / İmar ve ruhsat</p>
       <h2>Ruhsat rehberi: üç aşama, hangi belgeler?</h2>
       <p class="bolum-aciklama">Yeni bir yapı inşa edecek vatandaşlar için yasal süreç; İmar Durumu Belgesi, Yapı Ruhsatı (İnşaat İzni) ve Yapı Kullanma İzni (İskan) olmak üzere üç temel aşamadan oluşur. Hazırladığınız belgeyi işaretleyin, liste bu cihazda saklanır.</p>
     </div>
@@ -295,6 +353,28 @@
         <button class="dugme dugme-cizgi kucuk" type="button" id="sifirla">İşaretleri temizle</button>
       </div>
     </div>
+
+    <div class="hesap" id="hesap">
+      <div class="hesap-metin">
+        <p class="etiket">İmar durumunu okumak</p>
+        <h3>TAKS ve KAKS arsanızda ne anlama gelir?</h3>
+        <p>İmar durumu belgesindeki iki oran, arsanıza ne kadar yapı yapılabileceğini belirler. Kaydırın, bina büyüsün.</p>
+        <div class="kaydiricilar">
+          <label><span>Parsel alanı <output id="o-parsel"></output></span><input type="range" id="g-parsel" min="150" max="3000" step="10" value="600"></label>
+          <label><span>TAKS (taban alanı katsayısı) <output id="o-taks"></output></span><input type="range" id="g-taks" min="0.10" max="0.60" step="0.01" value="0.30"></label>
+          <label><span>KAKS / Emsal <output id="o-kaks"></output></span><input type="range" id="g-kaks" min="0.20" max="3.00" step="0.05" value="1.20"></label>
+        </div>
+      </div>
+      <div class="hesap-gorsel">
+        <svg class="hesap-cizim" viewBox="0 0 420 320" role="img" aria-labelledby="hesap-baslik"><title id="hesap-baslik">Parsel üzerinde yapılaşma şeması</title><g id="h-cizim"></g></svg>
+        <dl class="hesap-sonuc" aria-live="polite">
+          <div><dt>Taban alanı (en çok)</dt><dd id="s-taban"></dd></div>
+          <div><dt>Toplam inşaat alanı (en çok)</dt><dd id="s-toplam"></dd></div>
+          <div><dt>Yaklaşık kat</dt><dd id="s-kat"></dd></div>
+        </dl>
+      </div>
+      <p class="hesap-not">Taban alanı = parsel × TAKS · Toplam inşaat alanı = parsel × KAKS · Kat ≈ KAKS ÷ TAKS. Örnek hesaptır; kat adedi, çekme mesafeleri ve emsal dışı alanlar imar durumu belgesiyle belirlenir.</p>
+    </div>
   </div>
 </section>
 
@@ -302,7 +382,7 @@
 <section class="bolum soluk" id="mevzuat">
   <div class="cerceve">
     <div class="bolum-bas">
-      <p class="etiket">04 / Fenni mesuliyet ve şantiye şefliği</p>
+      <p class="etiket">05 / Fenni mesuliyet ve şantiye şefliği</p>
       <h2>Yapı üretiminde temel mevzuat çerçevesi</h2>
       <p class="bolum-aciklama">Ülkemizde her türlü yapı faaliyeti, can ve mal güvenliğini korumak amacıyla yürürlükte olan kanun ve yönetmeliklere tabidir.</p>
     </div>
@@ -327,7 +407,7 @@
 <section class="bolum" id="yontem">
   <div class="cerceve">
     <div class="bolum-bas">
-      <p class="etiket">05 / Yöntem</p>
+      <p class="etiket">06 / Yöntem</p>
       <h2>Nasıl çalışırım?</h2>
       <p class="bolum-aciklama">Projenizin ilk değerlendirmesinden teslim aşamasına kadar izlediğim dört temel adım.</p>
     </div>
@@ -353,6 +433,16 @@
         <p>Tasarım aşamalarını, metraj-maliyet verilerini ve teknik bulguları anlaşılır raporlar halinde tarafınıza sunar, ruhsat ve uygulama sürecinde yanınızda olurum.</p>
       </li>
     </ol>
+    <div class="cagri">
+      <div>
+        <h3>İlk adım bir telefon</h3>
+        <p>Taleplerinizi ve parsel bilgilerinizi anlatın; kapsamı, süreyi ve bedeli işe başlamadan önce netleştirelim.</p>
+      </div>
+      <div class="dugmeler">
+        <a class="dugme dugme-altin" href="tel:+905376637941">0537 663 79 41</a>
+        <a class="dugme dugme-cizgi-acik" href="https://wa.me/905376637941?text=Merhaba%2C%20projem%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." rel="noopener">WhatsApp’tan yaz</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -364,7 +454,7 @@
       <span class="kose kose-1"></span><span class="kose kose-2"></span><span class="kose kose-3"></span><span class="kose kose-4"></span>
     </figure>
     <div class="hakkimda-metin">
-      <p class="etiket">06 / Hakkımda</p>
+      <p class="etiket">07 / Hakkımda</p>
       <h2>Hüseyin Işıklı</h2>
       <p class="unvan">İnşaat Mühendisi</p>
       <p>İnşaat Mühendisliği ve Kamu Yönetimi lisans eğitimlerimin ardından, belediye bünyesinde imar uygulamaları, yapı ruhsatı incelemeleri, yapı kullanma izin süreçleri ve saha teknik denetimleri üzerine edindiğim kamu tecrübesini; Erzincan Merkez’de kurduğum serbest mühendislik ofisinde yapı sahiplerinin ve yatırımcıların hizmetine sunuyorum.</p>
@@ -373,38 +463,59 @@
   </div>
 </section>
 
-<!-- İLETİŞİM -->
-<section class="bolum koyu" id="iletisim">
+<!-- SIK SORULANLAR -->
+<section class="bolum" id="sss">
   <div class="cerceve">
     <div class="bolum-bas">
-      <p class="etiket">07 / İletişim</p>
+      <p class="etiket">08 / Sık sorulanlar</p>
+      <h2>Aramadan önce merak edilenler</h2>
+      <p class="bolum-aciklama">Yapı sahiplerinin en çok sorduğu sorular ve kısa cevapları.</p>
+    </div>
+    <div class="sorular">
+      <details><summary>İlk görüşmede ne anlatmalıyım?</summary><p>Taleplerinizi ve parsel bilgilerinizi. Gerekli durumlarda arazi veya mevcut yapı üzerinde yerinde teknik tespit yaparım.</p></details>
+      <details><summary>Ücret nasıl belirleniyor?</summary><p>Hazırlanacak proje ve mühendislik hizmetlerinin kapsamını, teslim süresini ve hizmet bedelini, sürpriz maliyetlere yer bırakmadan işe başlamadan açıkça paylaşırım.</p></details>
+      <details><summary>Yeni bir yapı için yasal süreç nereden başlar?</summary><p>Üç aşama var: İmar Durumu Belgesi, Yapı Ruhsatı (İnşaat İzni) ve Yapı Kullanma İzni (İskan). Her aşamada istenen belgeler <a href="#ruhsat">ruhsat rehberinde</a> işaretlenebilir liste hâlinde duruyor.</p></details>
+      <details><summary>TAKS ve KAKS nedir?</summary><p>TAKS, yapının arsaya oturduğu taban alanının parsel alanına oranıdır. KAKS (emsal), bütün katların toplam inşaat alanının parsel alanına oranıdır. <a href="#hesap">Kaydırmalı örnekte</a> ikisinin birlikte nasıl çalıştığını görebilirsiniz.</p></details>
+      <details><summary>Statik proje hangi esaslara göre hazırlanıyor?</summary><p>Zemin etüdü raporlarına uygun, TBDY 2018 ve TS 500 standartlarında, üç boyutlu deprem analizleri ve uygulama çizimleriyle.</p></details>
+      <details><summary>Hangi bölgelere hizmet veriyorsunuz?</summary><p>Erzincan Merkez ve tüm ilçelerine.</p></details>
+      <details><summary>Süreç boyunca nasıl bilgi alırım?</summary><p>Tasarım aşamalarını, metraj-maliyet verilerini ve teknik bulguları anlaşılır raporlar hâlinde sunarım; ruhsat ve uygulama sürecinde yanınızda olurum.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- İLETİŞİM -->
+<section class="bolum koyu" id="iletisim">
+  <div class="leke leke-3" aria-hidden="true"></div>
+  <div class="cerceve">
+    <div class="bolum-bas">
+      <p class="etiket">09 / İletişim</p>
       <h2>Projenizi konuşalım</h2>
       <p class="bolum-aciklama">Proje ve danışmanlık süreçlerinde şeffaf, planlı ve aşamalı bir yöntem izliyor; Erzincan Merkez’deki ofisimde doğrudan yüz yüze ve telefonla iletişim sağlıyorum.</p>
     </div>
     <div class="iletisim">
-      <div class="kutu">
+      <div class="kutu cam-koyu">
         <p class="kutu-etiket">Telefon &amp; WhatsApp</p>
         <a class="buyuk-bag" href="tel:+905376637941">0 (537) 663 79 41</a>
         <div class="dugmeler">
           <a class="dugme dugme-altin" href="tel:+905376637941">Telefonla ara</a>
-          <a class="dugme dugme-cizgi-acik" href="https://wa.me/905376637941" rel="noopener">WhatsApp</a>
+          <a class="dugme dugme-cizgi-acik" href="https://wa.me/905376637941?text=Merhaba%2C%20projem%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." rel="noopener">WhatsApp</a>
         </div>
       </div>
-      <div class="kutu">
+      <div class="kutu cam-koyu">
         <p class="kutu-etiket">E-posta</p>
         <a class="buyuk-bag" href="mailto:isikli24@gmail.com">isikli24@gmail.com</a>
         <div class="dugmeler">
           <a class="dugme dugme-cizgi-acik" href="mailto:isikli24@gmail.com">E-posta gönder</a>
         </div>
       </div>
-      <div class="kutu">
+      <div class="kutu cam-koyu">
         <p class="kutu-etiket">Ofis adresi</p>
         <address>Atatürk Mahallesi, Nermi Tombul Caddesi No: 7, Kat: 1, Daire: 104<br>Beşiktaş Plaza, Merkez / Erzincan</address>
         <div class="dugmeler">
           <a class="dugme dugme-cizgi-acik" href="https://www.google.com/maps/search/?api=1&amp;query=Be%C5%9Fikta%C5%9F+Plaza+Erzincan+Merkez" rel="noopener" target="_blank">Yol tarifi al</a>
         </div>
       </div>
-      <div class="kutu">
+      <div class="kutu cam-koyu">
         <p class="kutu-etiket">Çalışma saatleri <span class="durum" id="durum" hidden></span></p>
         <dl class="saatler">
           <div><dt>Pazartesi – Cuma</dt><dd>08:30 – 18:00</dd></div>
@@ -426,7 +537,7 @@
         <p>Hüseyin Işıklı İnşaat Mühendisliği &amp; Yapı Danışmanlığı</p>
       </div>
       <nav class="alt-gezinti" aria-label="Alt bağlantılar">
-        <a href="#hizmetler">Hizmetler</a><a href="#ruhsat">Ruhsat rehberi</a><a href="#yontem">Nasıl çalışırım</a><a href="#hakkimda">Hakkımda</a><a href="#iletisim">İletişim</a>
+        <a href="#hizmetler">Hizmetler</a><a href="#ruhsat">Ruhsat rehberi</a><a href="#yontem">Nasıl çalışırım</a><a href="#hakkimda">Hakkımda</a><a href="#sss">Sorular</a><a href="#iletisim">İletişim</a>
       </nav>
     </div>
     <p class="dev-isim" aria-hidden="true">Hüseyin Işıklı</p>
@@ -434,15 +545,15 @@
   </div>
 </footer>
 
-<div class="alt-cubuk" aria-label="Hızlı iletişim">
+<div class="alt-cubuk cam-koyu" aria-label="Hızlı iletişim">
   <a href="tel:+905376637941">
     <svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Ara</a>
-  <a href="https://wa.me/905376637941" rel="noopener">
+  <a href="https://wa.me/905376637941?text=Merhaba%2C%20projem%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." rel="noopener">
     <svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg>WhatsApp</a>
   <a href="#ruhsat">
     <svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12l2 2 4-4"/></svg>Ruhsat</a>
 </div>
 
-<script src="uygulama.js?v=1" defer></script>
+<script src="uygulama.js?v=2" defer></script>
 </body>
 </html>
