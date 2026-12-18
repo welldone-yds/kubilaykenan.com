@@ -396,3 +396,144 @@
     window.addEventListener("scroll", bak, { passive: true }); bak();
   }
 })();
+
+// ===================== 6. TUR (18.12.2026): Erzincan Ovası, üç boyutlu canlı kesit =====================
+// Dünya koordinatı: x doğu (0..10), y güney (0..6), z yukarı. Fay y = F boyunca, doğu-batı. Şematik.
+(function () {
+  "use strict";
+  var svg = document.getElementById("ova-svg"); if (!svg) return;
+  var NS = "http://www.w3.org/2000/svg";
+  var AZ = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function el(ad, oz, ust) { var e = document.createElementNS(NS, ad); for (var k in oz) e.setAttribute(k, oz[k]); (ust || svg).appendChild(e); return e; }
+  var OX = 182, OY = 96, S = 42, T = .5, ZK = 30, F = 2.3, DER = 2.4, RAD = Math.PI / 180;
+  var u = [0, 0], v = [0, 0];
+  function P(x, y, z) { return [OX + x * u[0] + y * v[0], OY + x * u[1] + y * v[1] - z * ZK]; }
+  function nok(a) { return a.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "); }
+
+  var defs = el("defs", {});
+  var kirp = el("clipPath", { id: "ova-kirp" }, defs); el("rect", { x: 0, y: 0, width: 10, height: 6 }, kirp);
+  var gr = el("linearGradient", { id: "ova-dolgu", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+  el("stop", { offset: 0, "stop-color": "#E3B84C", "stop-opacity": .95 }, gr); el("stop", { offset: 1, "stop-color": "#8A6410", "stop-opacity": .75 }, gr);
+
+  // ---- kuzey blok (Esence yakası) ----
+  var bN = el("g", {}), fayN = el("g", { "class": "m" }, bN), doguN = el("g", { "class": "m" }, bN), ustN = el("g", { "class": "m" }, bN), tepeN = el("g", {}, bN);
+  el("rect", { x: 0, y: 0, width: 10, height: DER, fill: "#5A2A24" }, fayN);
+  el("rect", { x: 0, y: 0, width: F, height: DER, fill: "#161B23", stroke: "#3A4350", "stroke-width": 1 }, doguN);
+  el("path", { d: "M0 .7C.8 .5 1.6 .9 2.3 .7M0 1.5C.9 1.3 1.5 1.7 2.3 1.5", fill: "none", stroke: "#2C3541", "stroke-width": 1 }, doguN);
+  el("rect", { x: 0, y: 0, width: 10, height: F, fill: "#2C3642", stroke: "#4A5565", "stroke-width": 1 }, ustN);
+  el("path", { d: "M.3 1.7C2 1.3 3.2 1.9 5 1.5S8.2 1.2 9.7 1.7M.4 1.15C2.2 .8 3.6 1.3 5.2 1S8 .7 9.6 1.1", fill: "none", stroke: "#3D4856", "stroke-width": 1 }, ustN);
+  el("path", { d: "M3.4 .5V2.3", fill: "none", stroke: "#E4E7EB", "stroke-width": 2, "stroke-dasharray": "5 4" }, ustN);
+  el("path", { d: "M6.5 1.95h1.7m-.4-.22l.4.22", fill: "none", stroke: "#FF8A75", "stroke-width": 2.2, "stroke-linecap": "round" }, ustN);
+
+  // ---- güney blok (ova ve Munzur yakası) ----
+  var bS = el("g", {}), guneyS = el("g", { "class": "m" }, bS), doguS = el("g", { "class": "m" }, bS), ustS = el("g", { "class": "m" }, bS), tepeS = el("g", {}, bS);
+  el("rect", { x: 0, y: 0, width: 10, height: DER, fill: "#1A2029", stroke: "#3A4350", "stroke-width": 1 }, guneyS);
+  el("path", { d: "M0 .8C3 .55 6 1.1 10 .8M0 1.6C3.5 1.3 6.5 1.9 10 1.55", fill: "none", stroke: "#2C3541", "stroke-width": 1 }, guneyS);
+  el("rect", { x: F, y: 0, width: 6 - F, height: DER, fill: "#161B23", stroke: "#3A4350", "stroke-width": 1 }, doguS);
+  el("path", { d: "M2.3 2.05C3.4 1.9 5 2.1 6 1.95", fill: "none", stroke: "#2C3541", "stroke-width": 1 }, doguS);
+  var dolgu = el("path", { d: "M2.3 0H4.75C4.45 1.05 3.5 1.65 2.3 1.8Z", fill: "url(#ova-dolgu)", stroke: "#F2CF74", "stroke-width": 1 }, doguS);
+  el("path", { d: "M2.5 .35H4.4M2.5 .75H4.05M2.5 1.15H3.5", fill: "none", stroke: "#12161D", "stroke-width": 1, "stroke-dasharray": "2 4", opacity: .55 }, doguS);
+  el("path", { d: "M2.3 0V2.4", fill: "none", stroke: "#FF6B55", "stroke-width": 2.4 }, doguS);
+  el("rect", { x: 0, y: F, width: 10, height: 6 - F, fill: "#2C3642", stroke: "#4A5565", "stroke-width": 1 }, ustS);
+  el("path", { d: "M1.2 2.3H10V4.75C8 5.1 3.4 5 2.2 4.5C1 4 .8 3 1.2 2.3Z", fill: "#E3B84C", "fill-opacity": .3, stroke: "#E3B84C", "stroke-width": 1.2 }, ustS);
+  el("path", { d: "M1.9 3.1H9.6M1.7 3.7H9.8M2.4 4.3H9.7M4.4 2.5V4.8M7 2.5V4.85", fill: "none", stroke: "#E3B84C", "stroke-width": .6, opacity: .35 }, ustS);
+  el("path", { d: "M0 3.95C1.6 3.3 3.2 4.45 4.9 3.85S7.9 3.3 10 4.25", fill: "none", stroke: "#7FB2E5", "stroke-width": 2.4, "stroke-linecap": "round" }, ustS);
+  el("path", { d: "M3.4 2.3V3.5", fill: "none", stroke: "#E4E7EB", "stroke-width": 2, "stroke-dasharray": "5 4" }, ustS);
+  el("path", { d: "M0 2.3H10", fill: "none", stroke: "#FF6B55", "stroke-width": 3 }, ustS);
+  el("path", { d: "M8.2 2.68h-1.7m.4.22l-.4-.22", fill: "none", stroke: "#FF8A75", "stroke-width": 2.2, "stroke-linecap": "round" }, ustS);
+
+  // ---- dalgalar (bloklarla kaymaz) ----
+  var dalga = el("g", { "class": "m", "clip-path": "url(#ova-kirp)" }), halka = [0, 1, 2].map(function () { return el("circle", { r: 0, fill: "none", stroke: "#FF6B55", "stroke-width": 2.2, opacity: 0 }, dalga); });
+  var merkez = el("circle", { r: .13, fill: "#FF6B55", opacity: 0 }, dalga);
+
+  // ---- tepeler ve şehir (her karede yeniden izdüşürülür) ----
+  var TEPE = [[1.4, .85, 1.05, tepeN], [3.5, .6, 1.35, tepeN], [5.9, .9, 1.0, tepeN], [8.2, .7, 1.25, tepeN], [1.1, 5.5, .8, tepeS, .46], [3.4, 5.5, 1.0, tepeS, .46], [5.9, 5.5, .9, tepeS, .46], [8.3, 5.5, .75, tepeS, .46]]
+    .map(function (t) { return { x: t[0], y: t[1], h: t[2], r: t[4] || .72, a: el("polygon", { fill: "#55616F", stroke: "#12161D", "stroke-width": .6, "stroke-linejoin": "round" }, t[3]), b: el("polygon", { fill: "#3A4450", stroke: "#12161D", "stroke-width": .6, "stroke-linejoin": "round" }, t[3]), k: el("polygon", { fill: "#E9EDF2", opacity: .85 }, t[3]) }; });
+  var BINA = [[4.9, 2.75, .22, .2, .3], [5.25, 2.7, .2, .22, .5], [5.6, 2.8, .22, .2, .36], [4.75, 3.1, .2, .2, .26], [5.1, 3.1, .24, .22, .62], [5.5, 3.15, .2, .2, .4], [5.85, 3.1, .18, .2, .24]]
+    .map(function (b) { return { x: b[0], y: b[1], w: b[2], d: b[3], h: b[4], g: el("polygon", { fill: "#B58E2E" }, tepeS), e: el("polygon", { fill: "#8A6410" }, tepeS), t: el("polygon", { fill: "#F6E2A6" }, tepeS) }; });
+
+  // ---- etiketler ----
+  var etk = el("g", {});
+  var ETIKET = [
+    { t: "Esence Dağları", p: [2.6, .3, 1.75], b: 1 }, { t: "Munzur Dağları", p: [2.2, 6, -.45], b: -1 },
+    { t: "Kuzey Anadolu Fayı", p: [9.9, 2.3, .28], b: 0, s: "e-fay", a: "end" }, { t: "Erzincan", p: [5.3, 2.9, .95], b: -1, s: "e-sehir" },
+    { t: "Erzincan Ovası", p: [7.9, 3.95, 0], b: -1, s: "e-ova" }, { t: "Karasu (Fırat)", p: [2.6, 4.45, 0], b: -1, s: "e-su" },
+    { t: "alüvyon dolgu", p: [10, 3.3, -.62], b: -1, s: "e-kesit", a: "start", dx: 9 }, { t: "anakaya", p: [10, 4.6, -1.75], b: -1, s: "e-kesit", a: "start", dx: 9 }
+  ].map(function (e) { e.el = el("text", { "class": e.s || "", "text-anchor": e.a || "middle" }, etk); e.el.textContent = e.t; return e; });
+
+  function mat(g, a, b, c, d, e, f) { g.setAttribute("transform", "matrix(" + a.toFixed(3) + " " + b.toFixed(3) + " " + c.toFixed(3) + " " + d.toFixed(3) + " " + e.toFixed(2) + " " + f.toFixed(2) + ")"); }
+  function ciz(aci, kay, sars) {
+    var c = Math.cos(aci * RAD), s = Math.sin(aci * RAD);
+    u = [S * c, S * s * T]; v = [-S * s, S * c * T];
+    var nx = kay * u[0], ny = kay * u[1];                         // kuzey yaka doğuya, güney yaka batıya: sağ yanal
+    bN.setAttribute("transform", "translate(" + nx.toFixed(2) + " " + (ny + sars).toFixed(2) + ")");
+    bS.setAttribute("transform", "translate(" + (-nx).toFixed(2) + " " + (-ny - sars).toFixed(2) + ")");
+    [ustN, ustS, dalga].forEach(function (g) { mat(g, u[0], u[1], v[0], v[1], OX, OY); });
+    [doguN, doguS].forEach(function (g) { mat(g, v[0], v[1], 0, ZK, OX + 10 * u[0], OY + 10 * u[1]); });
+    mat(guneyS, u[0], u[1], 0, ZK, OX + 6 * v[0], OY + 6 * v[1]); mat(fayN, u[0], u[1], 0, ZK, OX + F * v[0], OY + F * v[1]);
+    TEPE.forEach(function (t) {
+      var r = t.r, A = P(t.x, t.y, t.h), SW = P(t.x - r, t.y + r, 0), SE = P(t.x + r, t.y + r, 0), NE = P(t.x + r, t.y - r, 0);
+      t.a.setAttribute("points", nok([SW, SE, A])); t.b.setAttribute("points", nok([SE, NE, A]));
+      var q = .3, f = function (p) { return [A[0] + (p[0] - A[0]) * q, A[1] + (p[1] - A[1]) * q]; };
+      t.k.setAttribute("points", nok([f(SW), f(SE), f(NE), A]));
+    });
+    BINA.forEach(function (b, i) {
+      var z = b.h, dz = sars ? Math.sin(sars * 3 + i) * .02 : 0, x0 = b.x + dz, x1 = b.x + b.w + dz, y0 = b.y, y1 = b.y + b.d;
+      b.g.setAttribute("points", nok([P(x0, y1, 0), P(x1, y1, 0), P(x1, y1, z), P(x0, y1, z)]));
+      b.e.setAttribute("points", nok([P(x1, y1, 0), P(x1, y0, 0), P(x1, y0, z), P(x1, y1, z)]));
+      b.t.setAttribute("points", nok([P(x0, y0, z), P(x1, y0, z), P(x1, y1, z), P(x0, y1, z)]));
+    });
+    ETIKET.forEach(function (e) {
+      var p = P(e.p[0], e.p[1], e.p[2]); e.el.setAttribute("x", (p[0] + (e.dx || 0) + e.b * nx).toFixed(1)); e.el.setAttribute("y", (p[1] + 3.5 + e.b * ny).toFixed(1));
+    });
+  }
+
+  // ---- olaylar ----
+  var OLAY = {
+    "1045": { oz: "Kayıtlardaki ilk büyük yıkım", m: "Bilinen en eski yıkıcı Erzincan depremi. Kaynaklar şehrin harap olduğunu yazar.", d: .5, e: [4.7, F] },
+    "1482": { oz: "Tarihsel dönem", m: "Yıkıcı depremler dizisinin kayıtlara geçen halkalarından biri.", d: .4, e: [5.9, F] },
+    "1584": { oz: "Yaklaşık 15.000 can kaybı", m: "Kaynaklar bu depremde yaklaşık 15.000 kişinin öldüğünü bildirir.", d: .6, e: [5.2, F] },
+    "1784": { oz: "En az 5.000 can kaybı", m: "18 Temmuz. Evlerin yüzde 90’ından fazlası yıkıldı. Tahmini büyüklük 7,6.", d: .65, e: [6.3, F] },
+    "1890": { oz: "Tarihsel dönem", m: "Kayıtlardaki yıkıcı depremlerden biri; 1939’dan yarım yüzyıl önce.", d: .35, e: [4.4, F] },
+    "1939": { oz: "7,8–7,9 · yaklaşık 33.000 can kaybı", m: "27 Aralık, gece 01.57. Yaklaşık 330 km’lik yüzey kırığı oluştu; Refahiye kesiminde 10,5 metreye varan yanal atım ölçüldü.", d: 1, e: [5.5, F] },
+    "1992": { oz: "6,8 · 653 can kaybı", m: "13 Mart, 19.08. 8.057 bina hasar gördü ya da yıkıldı.", d: .2, e: [6.5, 3.0] }
+  };
+  var YILLAR = Object.keys(OLAY), dugme = Array.prototype.slice.call(document.querySelectorAll(".ova-yillar button"));
+  var bilgi = document.querySelector(".ova-bilgi"), eYil = document.getElementById("ova-yil"), eOz = document.getElementById("ova-ozet"), eM = document.getElementById("ova-metin"), dolu = document.getElementById("ova-dolu");
+  var secili = "1939", t0 = -1e9, ekAci = 0, oto = true, gorunur = false, sonOto = 0;
+  function sec(y, elle) {
+    secili = y; var o = OLAY[y]; if (elle) oto = false;
+    dugme.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.yil === y ? "true" : "false"); });
+    eYil.textContent = y; eOz.textContent = o.oz; eM.textContent = o.m;
+    dolu.style.setProperty("--dolu", (YILLAR.indexOf(y) / (YILLAR.length - 1) * 100) + "%");
+    bilgi.classList.remove("degisti"); void bilgi.offsetWidth; bilgi.classList.add("degisti");
+    merkez.setAttribute("cx", o.e[0]); merkez.setAttribute("cy", o.e[1]); halka.forEach(function (h) { h.setAttribute("cx", o.e[0]); h.setAttribute("cy", o.e[1]); });
+    t0 = performance.now(); sonOto = t0;
+    if (AZ) { ciz(26, o.d * .32, 0); merkez.setAttribute("opacity", 1); }
+  }
+  dugme.forEach(function (b) { b.addEventListener("click", function () { sec(b.dataset.yil, true); }); });
+  function yum(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+  function kare(t) {
+    if (!gorunur) return;
+    var o = OLAY[secili], p = (t - t0) / 1000;
+    var kay = o.d * .32 * (p < 4.4 ? yum((p - .3) / .8) : 1 - yum((p - 4.4) / 1.2));
+    var sars = p > .1 && p < 3.2 ? Math.sin(p * 42) * 4.5 * Math.min(1, o.d + .35) * Math.exp(-p * 1.25) : 0;
+    ciz(26 + ekAci + 6 * Math.sin(t / 4300), kay, sars);
+    halka.forEach(function (h, i) { var r = (p - .35 - i * .42) * 2.7; if (r > 0 && r < 8.5) { h.setAttribute("r", r.toFixed(2)); h.setAttribute("opacity", (1 - r / 8.5).toFixed(2)); } else h.setAttribute("opacity", 0); });
+    merkez.setAttribute("opacity", p > .2 && p < 5 ? (.6 + .4 * Math.sin(p * 9)).toFixed(2) : 0);
+    dolgu.setAttribute("fill-opacity", p < 3.5 ? (.75 + .25 * Math.abs(Math.sin(p * 7)) * Math.exp(-p * .5)).toFixed(2) : .75);
+    if (oto && t - sonOto > 6400) sec(YILLAR[(YILLAR.indexOf(secili) + 1) % YILLAR.length], false);
+    requestAnimationFrame(kare);
+  }
+  // sürükleyerek çevirme
+  var sur = null;
+  svg.addEventListener("pointerdown", function (e) { sur = { x: e.clientX, a: ekAci }; try { svg.setPointerCapture(e.pointerId); } catch (h) {} });
+  svg.addEventListener("pointermove", function (e) { if (!sur) return; ekAci = Math.max(-12, Math.min(10, sur.a + (e.clientX - sur.x) * .09)); if (AZ) ciz(26 + ekAci, OLAY[secili].d * .32, 0); });
+  ["pointerup", "pointercancel"].forEach(function (n) { svg.addEventListener(n, function () { sur = null; }); });
+
+  sec("1939", false); ciz(26, 0, 0);
+  if (AZ) return;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (k) { var g = k[0].isIntersecting; if (g && !gorunur) { gorunur = true; t0 = performance.now(); sonOto = t0; requestAnimationFrame(kare); } else if (!g) gorunur = false; }, { threshold: .2 }).observe(svg);
+  } else { gorunur = true; requestAnimationFrame(kare); }
+})();

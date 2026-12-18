@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" href="gorsel/simge-180.png">
 <link rel="apple-touch-icon" href="gorsel/simge-180.png">
 <link rel="preload" href="font/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stil.css?v=5">
+<link rel="stylesheet" href="stil.css?v=6">
 </head>
 <body>
 <div class="ilerleme" aria-hidden="true"></div>
@@ -245,17 +245,36 @@
         <li class="soluk-not">Şematik gösterimdir, ölçekli değildir.</li>
       </ul>
     </div>
-    <div class="gecmis">
-      <div class="gecmis-bas">
-        <p class="kutu-etiket">Erzincan ve deprem · kayıtlı veriler</p>
-        <p class="gecmis-aciklama">Bu şehirde deprem hesabı bir formalite değildir. Aşağıdaki iki tarih, taşıyıcı sistemin neden her projenin ilk konusu olduğunu anlatır.</p>
+    <div class="ova" id="ova">
+      <div class="ova-bas">
+        <div>
+          <p class="kutu-etiket">Erzincan Ovası · fay, zemin, tarih</p>
+          <h3>Bu şehirde her bina, fayın açtığı ovanın üstünde durur</h3>
+        </div>
+        <p>Erzincan Ovası, Kuzey Anadolu Fayı’nın açtığı yaklaşık 600 km²’lik bir çek-ayır havzadır. Kuzeyinde Esence, güneyinde Munzur dağları yükselir; arası kalın alüvyonla doludur. Bir yılı seçin: fayın iki yakasının nasıl kaydığını ve dalganın ovaya nasıl yayıldığını izleyin.</p>
       </div>
-      <dl class="olaylar">
-        <div><dt>27.12.1939</dt><dd><b>7,8–7,9</b><span>büyüklüğünde deprem · yaklaşık 33.000 can kaybı</span></dd></div>
-        <div><dt>13.03.1992</dt><dd><b>6,8</b><span>büyüklüğünde deprem · 653 can kaybı, 8.057 hasarlı ya da yıkık bina</span></dd></div>
-        <div><dt>01.01.2019</dt><dd><b>Koordinata göre hesap</b><span>“1. derece deprem bölgesi” kavramı kalktı; tasarım, parselin tam konumundaki yer ivmesine göre yapılıyor</span></dd></div>
-      </dl>
-      <p class="kaynak">Kaynak: 1939 ve 1992 depremlerine ilişkin yayımlanmış kayıtlar (1939 için 7,8 moment, 7,9 yüzey dalgası büyüklüğü) · AFAD Türkiye Deprem Tehlike Haritası, <a href="https://tdth.afad.gov.tr/" rel="noopener" target="_blank">tdth.afad.gov.tr</a></p>
+      <div class="ova-sahne cam-koyu">
+        <svg id="ova-svg" viewBox="0 0 640 400" role="img" aria-labelledby="ova-t"><title id="ova-t">Erzincan Ovası’nın üç boyutlu şematik kesiti: kuzeyde Esence, güneyde Munzur dağları, ovanın kuzey kenarında Kuzey Anadolu Fayı, ovanın altında alüvyon dolgu</title></svg>
+        <div class="ova-bilgi" aria-live="polite"><b id="ova-yil">1939</b><span id="ova-ozet">7,8–7,9 · yaklaşık 33.000 can kaybı</span><p id="ova-metin">27 Aralık, gece 01.57. Yaklaşık 330 km’lik yüzey kırığı oluştu; Refahiye kesiminde 10,5 metreye varan yanal atım ölçüldü.</p></div>
+        <p class="ova-ipucu" aria-hidden="true">Sürükleyerek çevirin</p>
+      </div>
+      <div class="ova-yillar" role="group" aria-label="Deprem yılı">
+        <span class="ova-cizgi" aria-hidden="true"><i id="ova-dolu"></i></span>
+        <button type="button" data-yil="1045" aria-pressed="false">1045</button>
+        <button type="button" data-yil="1482" aria-pressed="false">1482</button>
+        <button type="button" data-yil="1584" aria-pressed="false">1584</button>
+        <button type="button" data-yil="1784" aria-pressed="false">1784</button>
+        <button type="button" data-yil="1890" aria-pressed="false">1890</button>
+        <button type="button" data-yil="1939" aria-pressed="false">1939</button>
+        <button type="button" data-yil="1992" aria-pressed="false">1992</button>
+      </div>
+      <div class="ova-neden">
+        <article><span>01</span><h4>Fay şehrin kapısında</h4><p>Kuzey Anadolu Fayı ovanın kuzey kenarı boyunca uzanır. Fay sağ yanal atımlıdır: deprem anında iki yaka birbirine göre yatayda kayar. 1939’da bu kayma yer yer on metreyi geçti.</p></article>
+        <article><span>02</span><h4>Zemin sarsıntıyı büyütür</h4><p>Şehir, kalınlığı kaynaklara göre 200 metre ile 1 kilometre arasında verilen alüvyon dolgunun üzerindedir. Kalın ve gevşek zemin deprem dalgasını büyütebilir. Bu yüzden zemin etüdü, statik projenin ilk verisidir.</p></article>
+        <article><span>03</span><h4>Deprem burada tekrarlar</h4><p>1045’ten bugüne kayıtlar yıkıcı depremlerle doludur; bir çalışma tarihsel dönemde 17, aletsel dönemde 2 yıkıcı deprem sayar. Soru depremin olup olmayacağı değil, binanın ona nasıl hazırlanacağıdır.</p></article>
+        <article><span>04</span><h4>Hesap artık koordinata göre</h4><p>01.01.2019’dan beri “1. derece deprem bölgesi” kavramı yok. Tasarım, parselin tam konumundaki yer ivmesine göre yapılır: aynı mahallede iki parselin hesabı farklı çıkabilir.</p></article>
+      </div>
+      <p class="kaynak">Çizim şematiktir; ölçekli değildir, dış merkez konumları temsilidir. Kaynak: Erzincan Ovası ve tarihsel depremler üzerine yayımlanmış akademik çalışmalar; 1784, 1939 ve 1992 depremlerine ilişkin yayımlanmış kayıtlar (1939 için 7,8 moment, 7,9 yüzey dalgası büyüklüğü; 1992 için 8.057 hasarlı ya da yıkık bina); AFAD Türkiye Deprem Tehlike Haritası, <a href="https://tdth.afad.gov.tr/" rel="noopener" target="_blank">tdth.afad.gov.tr</a></p>
     </div>
   </div>
 </section>
@@ -646,7 +665,7 @@
     <svg class="simge" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12l2 2 4-4"/></svg>Ruhsat</a>
 </div>
 
-<script src="uygulama.js?v=6" defer></script>
+<script src="uygulama.js?v=7" defer></script>
 <a class="yuzen-wa cam-koyu" href="https://wa.me/905376637941?text=Merhaba%2C%20projem%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1.2-1.6-2-1-1 .8c-1-.5-1.6-1.2-2-2l.8-1-1-2z"/></svg>WhatsApp’tan yaz</a>
 <dialog class="buyut" id="buyut" aria-label="Fotoğraf"><img alt=""><button type="button" class="buyut-kapat" aria-label="Kapat">×</button></dialog>
 </body>

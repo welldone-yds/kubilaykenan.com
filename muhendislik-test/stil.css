@@ -707,3 +707,53 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.15); }
   .madde > p:not(.rg) { grid-column: auto; grid-row: auto; }
 }
 .rg { padding-left: 46px; }
+
+/* =====================================================================
+   6. TUR (18.12.2026): Erzincan Ovası, üç boyutlu canlı kesit + deprem tarihi
+   ===================================================================== */
+.ova { grid-column: 1 / -1; margin-top: clamp(32px, 5vw, 64px); padding-top: clamp(28px, 4vw, 48px); border-top: 1px solid rgba(255,255,255,.12); }
+.ova-bas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px clamp(28px, 5vw, 72px); align-items: end; margin-bottom: 26px; }
+.ova-bas h3 { color: #fff; font: 500 clamp(26px, 3.2vw, 40px)/1.14 var(--baslik); letter-spacing: -.02em; margin-top: 12px; }
+.ova-bas > p { color: #B9C0CA; font-size: 16.5px; line-height: 1.6; }
+.ova-sahne { border-radius: 22px; padding: 0; overflow: hidden; background: radial-gradient(120% 90% at 60% 20%, rgba(74,104,148,.22), transparent 60%), linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); }
+#ova-svg { display: block; width: 100%; height: auto; max-height: 640px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+#ova-svg:active { cursor: grabbing; }
+#ova-svg .m * { vector-effect: non-scaling-stroke; }
+#ova-svg text { font: 600 11px var(--govde); fill: #E4E7EB; paint-order: stroke; stroke: #12161D; stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; }
+#ova-svg text.e-fay { fill: #FF9C8A; }
+#ova-svg text.e-sehir { fill: #F2CF74; font-size: 12.5px; }
+#ova-svg text.e-su { fill: #9CC4EE; font-weight: 500; font-style: italic; }
+#ova-svg text.e-ova { fill: #E9D08A; letter-spacing: .12em; text-transform: uppercase; font-size: 10px; }
+#ova-svg text.e-kesit { fill: #C7CDD6; font: 500 10px var(--mono); }
+.ova-bilgi { position: absolute; left: 18px; top: 18px; width: min(300px, 46%); padding: 16px 18px; border-radius: 16px; display: grid; gap: 4px;
+  background: linear-gradient(135deg, rgba(24,29,38,.78), rgba(18,22,29,.58)); border: 1px solid rgba(255,255,255,.14); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
+.ova-bilgi b { font: 600 clamp(34px, 4.4vw, 52px)/1 var(--baslik); color: #F2CF74; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ova-bilgi span { font: 600 13.5px var(--govde); color: #fff; }
+.ova-bilgi p { font-size: 13.5px; line-height: 1.5; color: #C7CDD6; margin-top: 4px; }
+.ova-bilgi.degisti { animation: zipla .4s cubic-bezier(.3,1.6,.5,1); }
+.ova-ipucu { position: absolute; left: 18px; bottom: 12px; font: 500 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #8B94A1; }
+.ova-yillar { position: relative; display: flex; justify-content: space-between; gap: 6px; margin: 22px 0 0; padding-top: 18px; }
+.ova-cizgi { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: rgba(255,255,255,.14); border-radius: 2px; overflow: hidden; }
+.ova-cizgi i { display: block; height: 100%; width: var(--dolu, 0%); background: linear-gradient(90deg, #C9A03C, #F2CF74); transition: width .6s cubic-bezier(.3,1.2,.5,1); }
+.ova-yillar button { all: unset; box-sizing: border-box; cursor: pointer; flex: 1; min-height: 46px; display: grid; place-items: center; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); color: #C7CDD6; font: 600 15px var(--baslik); font-variant-numeric: tabular-nums; transition: background .25s, color .25s, border-color .25s, transform .3s cubic-bezier(.3,1.6,.5,1); }
+.ova-yillar button:hover { border-color: rgba(227,184,76,.6); color: #fff; }
+.ova-yillar button[aria-pressed="true"] { background: linear-gradient(180deg, #F2CF74, #DDB045); color: var(--murekkep); border-color: transparent; transform: translateY(-3px); box-shadow: 0 10px 20px -10px rgba(221,176,69,.9); }
+.ova-yillar button:focus-visible { outline: 2px solid var(--altin-parlak); outline-offset: 2px; }
+.ova-neden { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+.ova-neden article { padding: 22px; border-radius: 16px; border: 1px solid rgba(255,255,255,.12); background: linear-gradient(135deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); }
+.ova-neden span { font: 500 11.5px var(--mono); letter-spacing: .1em; color: var(--altin-parlak); }
+.ova-neden h4 { color: #fff; font: 600 19px/1.25 var(--baslik); margin: 10px 0 8px; }
+.ova-neden p { color: #B9C0CA; font-size: 14.5px; line-height: 1.55; }
+@media (max-width: 980px) {
+  .ova-bas { grid-template-columns: minmax(0, 1fr); }
+  .ova-neden { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .ova-bilgi { position: static; width: auto; margin: 0 12px 12px; }
+  .ova-ipucu { position: static; text-align: center; padding-bottom: 12px; }
+  .ova-yillar { flex-wrap: wrap; }
+  .ova-yillar button { flex: 1 0 22%; }
+  .ova-neden { grid-template-columns: minmax(0, 1fr); }
+  #ova-svg text { font-size: 13px; }
+  #ova-svg text.e-kesit, #ova-svg text.e-ova { font-size: 12px; }
+}
