@@ -211,7 +211,10 @@
     H.forEach((h, i) => { const r = bul(i); (gruplar.get(r) || gruplar.set(r, []).get(r)).push(h); });
     const simdi = Date.now() / 1000;
     K = [...gruplar.values()].map(l => {
-      l.sort((a, b) => a.t - b.t);
+      // Yalnız tarih veren akışlar (saat tam 00.00 UTC: Haber61, Nature) "ilk yazan" görünmesin: saati kümenin ortancasına çekilir.
+      const kesin = l.filter(h => h.t % 86400 !== 0).map(h => h.t).sort((a, b) => a - b);
+      if (kesin.length && kesin.length < l.length) l = l.map(h => h.t % 86400 === 0 ? { ...h, t: kesin[kesin.length >> 1], saatsiz: true } : h);
+      l.sort((a, b) => a.t - b.t || (a.saatsiz ? 1 : 0) - (b.saatsiz ? 1 : 0));
       const kaynakSet = [...new Map(l.map(h => [h.k.id, h.k])).values()];
       // temsilci başlık: kümenin köklerini en çok paylaşan, görselli olan öne
       const frek = new Map(); for (const h of l) for (const w of h.s) frek.set(w, (frek.get(w) || 0) + 1);
@@ -296,6 +299,92 @@
 
   const kaynakAdlari = (l, n) => l.slice(0, n).map(k => k.ad).join(", ") + (l.length > n ? " ve " + (l.length - n) + " kaynak daha" : "");
 
+  /* ---------- 4. tur 21.12.2026: kapsam çubuğu, yayılma eğrisi, bugünün nabzı ----------
+     Kapsam: olayı hangi basın kesimi yazdı (Data Viz Project: yığılmış çubuk). Kategori renkleri sekmelerle aynı. */
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const kapsamSay = k => {
+    const m = new Map(), adlar = new Map(V.kategoriler.map(c => [c.id, c.ad]));
+    for (const s of k.kaynak) m.set(s.kat, (m.get(s.kat) || 0) + 1);
+    return [...m].map(([kat, n]) => ({ kat, n, ad: adlar.get(kat) || kat })).sort((a, b) => b.n - a.n);
+  };
+  const kapsamCubuk = (k, sinif) => {
+    const d = kapsamSay(k), ozet = d.map(x => x.ad + " " + x.n).join(" · ");
+    return el("span", { class: "kapsam" + (sinif ? " " + sinif : ""), role: "img", "aria-label": "Kimler yazdı: " + ozet, title: ozet },
+      d.map((x, i) => el("i", { style: katRenk(x.kat) + "; flex-grow: " + x.n + "; --i: " + i })));
+  };
+  const kapsamCumle = k => {
+    const d = kapsamSay(k);
+    if (k.n >= 4 && d[0].n / k.n >= 0.6) return "Çoğunlukla " + d[0].ad + " yazdı (" + d[0].n + "/" + k.n + ")";
+    return d.length >= 2 ? "Basının " + d.length + " ayrı kesiminde yer aldı" : "Yalnız " + d[0].ad + " yazdı";
+  };
+  const zamanEtiket = t => { const d = new Date(t * 1000), g = gunAdi(d); return (g === "Bugün" ? "" : g + " ") + saat(d); };
+  /* Yayılma eğrisi: her nokta bir manşet; yatay zaman, dikey kaçıncı manşet olduğu. Eğri ne kadar dikse olay o kadar hızlı yayılmış. */
+  const yayilma = k => {
+    const l = k.l, t0 = l[0].t, t1 = l[l.length - 1].t;
+    if (l.length < 4 || t1 - t0 < 300) return null;
+    const W = 560, H = 156, sol = 10, sag = 10, ust = 12, alt = 10, gw = W - sol - sag, gh = H - ust - alt;
+    // Uzun sessizlik (toplam sürenin %40'ından fazlası) ekseni ezmesin: o aralık sabit dar bir "kırık" olarak çizilir.
+    const bosluk = l.slice(1).map((h, i) => h.t - l[i].t), kirik = bosluk.map(b => b > (t1 - t0) * 0.4);
+    const kn = kirik.filter(Boolean).length, kw = gw * 0.07, etkin = Math.max(1, bosluk.reduce((t, b, i) => t + (kirik[i] ? 0 : b), 0));
+    const xs = [sol]; bosluk.forEach((b, i) => xs.push(xs[i] + (kirik[i] ? kw : b / etkin * (gw - kw * kn))));
+    const y = i => ust + gh - (i + 1) / l.length * gh;
+    let yol = "M" + sol + " " + (ust + gh), isaret = "", sessiz = null;
+    l.forEach((h, i) => { yol += " H" + xs[i].toFixed(1) + " V" + y(i).toFixed(1); });
+    kirik.forEach((v, i) => {
+      if (!v) return;
+      const mx = (xs[i] + xs[i + 1]) / 2, my = y(i);
+      isaret += '<path class="yy-bosluk" d="M' + (mx - 6).toFixed(1) + " " + my.toFixed(1) + 'h12"/><path class="yy-kirik" d="M' + (mx - 6).toFixed(1) + " " + (my + 6).toFixed(1) + "l4 -12M" + (mx + 2).toFixed(1) + " " + (my + 6).toFixed(1) + 'l4 -12"/>';
+      if (!sessiz || bosluk[i] > sessiz.s) sessiz = { s: bosluk[i], a: l[i].t, b: l[i + 1].t };
+    });
+    const yari = l[Math.ceil(l.length / 2) - 1].t - t0;
+    const kutu = el("div", { class: "yayilma" },
+      el("div", { class: "yy-ust" }, el("span", {}, "Yayılma eğrisi"), el("em", {}, "her nokta bir manşet")));
+    const cizim = el("div", { class: "yy-cizim" });
+    cizim.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(l.length + " manşetin zamana göre yayılışı") + '">' +
+      [0.25, 0.5, 0.75].map(o => '<line class="yy-izgara" x1="' + sol + '" x2="' + (W - sag) + '" y1="' + (ust + gh * o).toFixed(1) + '" y2="' + (ust + gh * o).toFixed(1) + '"/>').join("") +
+      '<path class="yy-alan" d="' + yol + " V" + (ust + gh) + ' Z"/><path class="yy-cizgi" pathLength="1" d="' + yol + '"/>' + isaret +
+      l.map((h, i) => '<circle class="yy-n' + (i === 0 ? " ilk" : "") + '" data-i="' + i + '" cx="' + xs[i].toFixed(1) + '" cy="' + y(i).toFixed(1) +
+        '" r="5" style="--kat: var(--k-' + esc(h.k.kat) + "); --i: " + i + '"><title>' + esc(h.k.ad + " · " + (h.saatsiz ? "saati belirsiz" : zamanEtiket(h.t))) + "</title></circle>").join("") + "</svg>";
+    cizim.addEventListener("click", e => {
+      const n = e.target.closest("circle"); if (!n) return;
+      const li = $$(".c-zaman li")[+n.dataset.i]; if (!li) return;
+      li.scrollIntoView({ block: "center", behavior: "smooth" });
+      li.classList.remove("parla-li"); void li.offsetWidth; li.classList.add("parla-li");
+    });
+    kutu.append(cizim,
+      el("div", { class: "yy-eksen", "aria-hidden": "true" }, el("span", {}, zamanEtiket(t0)), el("span", {}, l.length + " manşet · " + sureYaz(t1 - t0)), el("span", {}, zamanEtiket(t1))),
+      sessiz ? el("p", { class: "yy-not" }, zamanEtiket(sessiz.a) + " ile " + zamanEtiket(sessiz.b) + " arasında ", el("b", {}, sureYaz(sessiz.s)), " yeni manşet yok; eksen o aralıkta kısaltıldı.")
+        : el("p", { class: "yy-not" }, "Manşetlerin yarısı ilk ", el("b", {}, sureYaz(yari)), " içinde çıktı."));
+    return kutu;
+  };
+  /* Bugünün nabzı (landdding: tek kutuda etiketli sayı hücreleri; sent.dm: köşe artıları) */
+  const nabizKutu = () => {
+    const hepsi = tumManset().filter(h => h.t), simdi = Date.now() / 1000;
+    const gece = new Date(); gece.setHours(0, 0, 0, 0);
+    const bugun = hepsi.filter(h => h.t >= gece.getTime() / 1000).length;
+    const sonSaat = hepsi.filter(h => simdi - h.t < 3600 && h.t <= simdi + 300).length;
+    const saatler = new Map();
+    for (const h of hepsi) { if (simdi - h.t > 86400 || h.t > simdi) continue; const b = Math.floor(h.t / 3600) * 3600; saatler.set(b, (saatler.get(b) || 0) + 1); }
+    const tepe = [...saatler].sort((a, b) => b[1] - a[1])[0];
+    let hiz = null;
+    for (const k of K) {
+      if (k.n < 5 || simdi - k.son > 86400) continue;
+      const g = new Set();
+      for (const h of k.l) { g.add(h.k.id); if (g.size === 5) { const s = h.t - k.ilk.t; if (s >= 60 && (!hiz || s < hiz.s)) hiz = { s, k }; break; } }
+    }
+    const hucre = (deger, etiket, altYazi, is, say) => el(is ? "button" : "div", { class: "nb-hucre", type: is ? "button" : null, onclick: is || null },
+      el("span", { class: "nb-etiket" }, etiket),
+      el("b", { class: "nb-say", "data-say": say ? "" : null }, deger),
+      el("span", { class: "nb-alt" }, altYazi, is ? el("span", { class: "nb-ok", "aria-hidden": "true" }, " →") : null));
+    return el("div", { class: "nabiz-kutu", "aria-label": "Bugünün nabzı" },
+      hucre(String(bugun), "Bugün", "manşet toplandı", null, true),
+      hucre(String(sonSaat), "Son 1 saat", "yeni manşet", () => gorunumSec("akis"), true),
+      hucre(String(K.filter(k => k.n >= 3).length), "Ortak olay", "en az 3 kaynak yazdı", null, true),
+      hiz ? hucre(sureYaz(hiz.s), "En hızlı yayılan", "sürede 5 kaynağa ulaştı", () => kumeAc(hiz.k)) : null,
+      tepe ? hucre(iki(new Date(tepe[0] * 1000).getHours()) + ".00", "En hareketli saat", tepe[1] + " manşet", () => akistaSaateGit(tepe[0])) : null,
+      ["sol-ust", "sag-ust", "sol-alt", "sag-alt"].map(c => el("i", { class: "nb-arti " + c, "aria-hidden": "true" })));
+  };
+
   /* ---------- gündem bentosu ---------- */
   const kumeKarti = (k, buyuk) => el("button", { type: "button", class: "olay" + (buyuk ? " buyuk" : "") + (k.g ? "" : " resimsiz"),
       style: katRenk(k.temsil.k.kat), onclick: () => kumeAc(k), "data-gez": "" },
@@ -304,7 +393,8 @@
     el("span", { class: "olay-alt" },
       el("h3", {}, k.temsil.b),
       el("span", { class: "olay-meta" }, logoYigini(k.kaynak, buyuk ? 6 : 4),
-        el("span", {}, "İlk ", el("b", {}, k.ilk.k.ad), " · " + once(k.ilk.t)))));
+        el("span", {}, "İlk ", el("b", {}, k.ilk.k.ad), " · " + once(k.ilk.t))),
+      kapsamCubuk(k)));
 
   /* AA'nın "EN SON" sütunu gibi: en yeni 9 manşet, noktalı zaman çizgisi; aynı olay bir kez */
   const enSon = () => {
@@ -324,7 +414,7 @@
 
   const sayacBaslat = kok => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    for (const b of kok.querySelectorAll(".olay-sayi b")) {
+    for (const b of kok.querySelectorAll(".olay-sayi b, .nb-say[data-say]")) {
       const hedef = +b.textContent, bas = performance.now(), sure = 650;
       const adim = t => { const x = Math.min(1, (t - bas) / sure), e = 1 - Math.pow(1 - x, 4); b.textContent = String(Math.round(hedef * e)); if (x < 1) requestAnimationFrame(adim); };
       b.textContent = "0"; requestAnimationFrame(adim);
@@ -337,7 +427,8 @@
     return el("section", { class: "gundem", "aria-labelledby": "gundem-b" },
       el("div", { class: "bolum-kucuk" }, el("h2", { id: "gundem-b" }, el("span", { class: "nabiz-nokta", "aria-hidden": "true" }), "Gündem"),
         el("span", {}, K.filter(k => k.n >= 3).length + " olay birden çok kaynakta")),
-      el("div", { class: "bento" }, ilk.map((k, i) => kumeKarti(k, i === 0))),
+      el("div", { class: "bento" }, ilk.map((k, i) => { const o = kumeKarti(k, i === 0); o.style.setProperty("--i", i); return o; })),
+      nabizKutu(),
       el("div", { class: "gundem-alt" },
         el("div", { class: "kutu olay-listesi" },
           el("div", { class: "kutu-ust" }, el("h2", {}, ikon("gazeteler", "ik h2-ik"), "Gündemde daha fazla"), el("span", { class: "kutu-not" }, "kaynak sayısına göre")),
@@ -345,6 +436,7 @@
             el("button", { type: "button", onclick: () => kumeAc(k), "data-gez": "" },
               el("span", { class: "sira" }, String(i + 6)),
               el("span", { class: "ol-metin" }, el("b", {}, k.temsil.b), el("span", {}, logoYigini(k.kaynak, 4), k.n + " kaynak · " + once(k.son)),
+                kapsamCubuk(k, "ince"),
                 el("span", { class: "diger-adlar" }, kaynakAdlari(k.kaynak, 4)))))))),
         enSon(),
         el("div", { class: "yan" },
@@ -456,11 +548,16 @@
         el("div", { class: "c-ozet" },
           el("div", {}, el("span", {}, "İlk yazan"), el("b", {}, k.ilk.k.ad), el("em", {}, saat(new Date(ilkSaat * 1000)))),
           el("div", {}, el("span", {}, "Son"), el("b", {}, k.l[k.l.length - 1].k.ad), el("em", {}, saat(new Date(sonSaat * 1000)))),
-          el("div", {}, el("span", {}, "Yayılma"), el("b", {}, sureYaz(sonSaat - ilkSaat)), el("em", {}, k.l.length + " manşet")))),
+          el("div", {}, el("span", {}, "Yayılma"), el("b", {}, sureYaz(sonSaat - ilkSaat)), el("em", {}, k.l.length + " manşet"))),
+        el("div", { class: "c-kapsam" },
+          el("div", { class: "yy-ust" }, el("span", {}, "Kimler yazdı"), el("em", {}, kapsamCumle(k))),
+          kapsamCubuk(k, "kalin"),
+          el("ul", {}, kapsamSay(k).map(x => el("li", { style: katRenk(x.kat) }, el("span", { class: "kat-nokta" }), x.ad, el("b", {}, String(x.n))))))),
+      yayilma(k),
       el("h3", { class: "c-ara-baslik" }, "Kim, ne zaman, nasıl yazdı"),
       el("ol", { class: "c-zaman" }, k.l.map((h, i) => el("li", { style: katRenk(h.k.kat) },
         el("span", { class: "c-nokta" + (i === 0 ? " ilk" : "") }),
-        el("div", { class: "c-satir-ust" }, logo(h.k, "logo mini"), el("b", {}, h.k.ad), el("time", {}, gunAdi(new Date(h.t * 1000)) === "Bugün" ? saat(new Date(h.t * 1000)) : once(h.t)),
+        el("div", { class: "c-satir-ust" }, logo(h.k, "logo mini"), el("b", {}, h.k.ad), el("time", {}, h.saatsiz ? "saati belirsiz" : gunAdi(new Date(h.t * 1000)) === "Bugün" ? saat(new Date(h.t * 1000)) : once(h.t)),
           i === 0 ? el("span", { class: "rozet ilk-rozet" }, "İlk") : null, paylasDugme(h)),
         baglanti(h, "c-baslik", h.b)))));
   };
