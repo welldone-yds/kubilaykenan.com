@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-itunes-app" content="app-id=6824592774">
 <title>Well-Done · Lern-App für YDS, e-YDS und YÖKDİL</title>
-<meta name="description" content="Lernbegleiter für YDS, e-YDS und YÖKDİL (Englischprüfungen der Türkei): 1.388 Wörter, 931 Fragen, 76 Lesetexte und Probeprüfungen. Auf Türkisch.">
+<meta name="description" content="Lernbegleiter für YDS, e-YDS und YÖKDİL (Englischprüfungen der Türkei): 1.388 Wörter, 1001 Fragen, 76 Lesetexte und Probeprüfungen. Auf Türkisch.">
 <link rel="icon" href="/welldone/simge.png">
 <link rel="canonical" href="https://kubilaykenan.com/de/welldone/">
 <meta name="theme-color" content="#FFF9F7" media="(prefers-color-scheme: light)">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="de_DE">
 <meta property="og:url" content="https://kubilaykenan.com/de/welldone/">
 <meta property="og:title" content="Well-Done · Lern-App für YDS, e-YDS und YÖKDİL">
-<meta property="og:description" content="1.388 Wörter, 931 Fragen, 76 Lesetexte und Probeprüfungen in einer App. Für iPhone, iPad und Mac; Erklärungen auf Türkisch.">
+<meta property="og:description" content="1.388 Wörter, 1001 Fragen, 76 Lesetexte und Probeprüfungen in einer App. Für iPhone, iPad und Mac; Erklärungen auf Türkisch.">
 <meta property="og:image" content="https://kubilaykenan.com/welldone/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -279,6 +279,16 @@ h2 em { font-family: var(--el); font-style: normal; color: var(--vurgu); font-si
 .yeniler .b.odak { background: var(--murdum); border-color: transparent; color: var(--murdum-metin); }
 .yeniler .b.odak p { color: var(--murdum-ikincil); }
 .yeniler .b.odak .etiket { background: rgba(255,255,255,.1); color: #F4C9D4; }
+/* 22.12.2026: Bibi çözüm asistanı (1.4), bölümün enine kartı */
+.yeniler .b.bibi { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; padding-bottom: 0; overflow: hidden; background: var(--yumusak); border-color: transparent; }
+.yeniler .b.bibi .etiket { background: var(--kart); display: inline-block; }
+.yeniler .b.bibi h3 { margin-top: 18px; }
+.bibi-adim { list-style: none; margin: 20px 0 28px; padding: 0; display: grid; gap: 8px; }
+.bibi-adim li { display: flex; gap: 12px; align-items: baseline; background: var(--kart); border-radius: 14px; padding: 12px 14px; font-size: 14.5px; }
+.bibi-adim b { flex: none; width: 52px; color: var(--vurgu-koyu); }
+.bibi-mock { align-self: end; justify-self: center; width: min(250px, 100%); height: 340px; overflow: hidden; border-radius: 28px 28px 0 0; box-shadow: 0 -6px 30px rgba(60,20,40,.14); }
+.bibi-mock img { width: 100%; height: auto; display: block; }
+@media (max-width: 820px) { .yeniler .b.bibi { grid-template-columns: 1fr; gap: 20px; } .bibi-adim { display: none; } .bibi-mock { height: 250px; } }
 .yeniler .b.tarla { background: var(--yumusak); border-color: transparent; }
 .yeniler .b.tarla .etiket { background: var(--kart); }
 .yeni-rozet { position: absolute; right: 22px; top: 22px; font: 700 11px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase;
@@ -434,14 +444,14 @@ footer a:hover { color: var(--vurgu); }
  "name": "Well-Done", "operatingSystem": "iOS, iPadOS, macOS",
  "applicationCategory": "EducationalApplication", "inLanguage": "de",
  "url": "https://kubilaykenan.com/de/welldone/",
- "description": "YDS, e-YDS ve YÖKDİL'e hazırlananlar için çalışma uygulaması: 1.388 kelime, 931 soru, 76 okuma parçası ve deneme.",
+ "description": "YDS, e-YDS ve YÖKDİL'e hazırlananlar için çalışma uygulaması: 1.388 kelime, 1001 soru, 76 okuma parçası ve deneme.",
  "author": {"@type": "Person", "name": "Kubilay Kenan Işıklı"},
  "downloadUrl": "https://apps.apple.com/app/id6824592774?pt=129641580&mt=8&ct=site-welldone",
  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}}
 </script>
 <link rel="alternate" hreflang="tr" href="https://kubilaykenan.com/welldone/"><link rel="alternate" hreflang="en" href="https://kubilaykenan.com/en/welldone/"><link rel="alternate" hreflang="de" href="https://kubilaykenan.com/de/welldone/"><link rel="alternate" hreflang="x-default" href="https://kubilaykenan.com/welldone/">
 <link rel="stylesheet" href="/menu.css?v=eac0b340">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ist die App kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die App ist kostenlos, und alle Inhalte – Fragenpool, Wörterbuch, Lesetexte – sind frei zugänglich. Keine Werbung."}}, {"@type": "Question", "name": "Auf welchen Geräten läuft die App?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone, iPad und Mac. Im App Store kannst du sie kostenlos herunterladen."}}, {"@type": "Question", "name": "Woher kommen die Fragen?", "acceptedAnswer": {"@type": "Answer", "text": "Fragen, Lesetexte, Übersetzungen und Beispielsätze wurden eigens für Well-Done geschrieben. Vorbild waren das Frageformat und der Schwierigkeitsgrad von ÖSYM; aus keinem Buch und keiner Veröffentlichung wurden Fragen, Texte oder Übersetzungen übernommen."}}, {"@type": "Question", "name": "Ist die Punkteberechnung offiziell?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die geschätzte Punktzahl in der App wird aus der Zahl deiner richtigen Antworten nach den Bewertungsregeln von ÖSYM berechnet; sie ersetzt kein offizielles Ergebnis."}}, {"@type": "Question", "name": "Wo werden meine Daten gespeichert?", "acceptedAnswer": {"@type": "Answer", "text": "Auf deinem Gerät. Du brauchst kein Konto, und dein Lernverlauf wird nicht an einen Server gesendet. Details liest du in den Datenschutzhinweisen nach."}}, {"@type": "Question", "name": "Besteht eine Verbindung zu ÖSYM?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Well-Done ist weder mit ÖSYM noch mit YÖK (dem türkischen Hochschulrat) oder einer anderen staatlichen Stelle verbunden und spricht nicht in deren Namen. Die Namen YDS, e-YDS und YÖKDİL dienen nur dazu, die Prüfungen zu bezeichnen."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ist die App kostenlos?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die App ist kostenlos, und alle Inhalte – Fragenpool, Wörterbuch, Lesetexte – sind frei zugänglich. Keine Werbung."}}, {"@type": "Question", "name": "Auf welchen Geräten läuft die App?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone, iPad und Mac. Im App Store kannst du sie kostenlos herunterladen."}}, {"@type": "Question", "name": "Woher kommen die Fragen?", "acceptedAnswer": {"@type": "Answer", "text": "Fragen, Lesetexte, Übersetzungen und Beispielsätze wurden eigens für Well-Done geschrieben. Vorbild waren das Frageformat und der Schwierigkeitsgrad von ÖSYM; aus keinem Buch und keiner Veröffentlichung wurden Fragen, Texte oder Übersetzungen übernommen."}}, {"@type": "Question", "name": "Ist Bibi eine KI?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Bibis Hinweise und Lösungsschritte wurden für jede Frage im Voraus geschrieben; deine Fragen und Antworten werden nirgendwohin gesendet, und alles funktioniert offline."}}, {"@type": "Question", "name": "Ist die Punkteberechnung offiziell?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die geschätzte Punktzahl in der App wird aus der Zahl deiner richtigen Antworten nach den Bewertungsregeln von ÖSYM berechnet; sie ersetzt kein offizielles Ergebnis."}}, {"@type": "Question", "name": "Wo werden meine Daten gespeichert?", "acceptedAnswer": {"@type": "Answer", "text": "Auf deinem Gerät. Du brauchst kein Konto, und dein Lernverlauf wird nicht an einen Server gesendet. Details liest du in den Datenschutzhinweisen nach."}}, {"@type": "Question", "name": "Besteht eine Verbindung zu ÖSYM?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Well-Done ist weder mit ÖSYM noch mit YÖK (dem türkischen Hochschulrat) oder einer anderen staatlichen Stelle verbunden und spricht nicht in deren Namen. Die Namen YDS, e-YDS und YÖKDİL dienen nur dazu, die Prüfungen zu bezeichnen."}}]}</script>
 </head>
 <body>
 <a class="atla" href="#icerik">Zum Inhalt springen</a>
@@ -454,7 +464,7 @@ footer a:hover { color: var(--vurgu); }
 <div class="kap">
 <a class="rozet" href="https://apps.apple.com/app/id6824592774?pt=129641580&mt=8&ct=site-welldone"><b>Neu</b>Im App Store, kostenlos laden</a>
 <h1>Jeden Tag ein paar Minuten, <em>im Prüfungsformat</em></h1>
-<p class="alt">Wortschatz, Grammatik, Lesen und Probeprüfungen in einer App. Ein Tagesplan, abgestimmt auf deine Zielprüfung, die verbleibenden Tage und dein Niveau;
+<p class="alt">1001 eigene Fragen: Wortschatz, Grammatik, Lesen und Probeprüfungen in einer App. Ein Tagesplan, abgestimmt auf deine Zielprüfung, die verbleibenden Tage und dein Niveau;
 du öffnest die App und legst los, ohne zu überlegen, was heute dran ist. Die App ist auf Türkisch, die Oberfläche gibt es auch auf Englisch.</p>
 <div class="dugmeler"><a class="dug" href="https://apps.apple.com/app/id6824592774?pt=129641580&mt=8&ct=site-welldone"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.2-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.6-4.2zM13.9 4.9c.7-.8 1.1-1.9 1-3-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.6 2.9-1.4z"/></svg>Laden im App Store</a>
 <a class="dug ikinci" href="#nasil">Wie funktioniert's?</a></div>
@@ -544,8 +554,8 @@ Weil alles an einem Ort ist, musst du nicht jeden Tag neu entscheiden, was du le
 </article>
 
 <article class="b deneme belir">
-<span class="sayi-buyuk" aria-hidden="true">931</span>
-<span class="etiket">931 Fragen</span>
+<span class="sayi-buyuk" aria-hidden="true">1001</span>
+<span class="etiket">1001 Fragen</span>
 <h3>Probeprüfungen und Fragenpool</h3>
 <p>Volle Probeprüfungen, Mini-Prüfungen und Üben nach Prüfungsteilen. Zu jeder Frage gibt es eine Erklärung, so siehst du, zu welchem Thema deine Fehler gehören.</p>
 <div class="iki-deneme" aria-hidden="true">
@@ -589,6 +599,17 @@ Weil alles an einem Ort ist, musst du nicht jeden Tag neu entscheiden, was du le
 </div>
 <div class="yeniler">
 <div class="k-sira">
+<article class="b bibi belir">
+<div>
+<span class="etiket">Frag Bibi</span>
+<h3>Hängst du fest? Löse die Frage mit Bibi</h3>
+<p>Bibi verrät die Lösung nicht sofort: erst ein Hinweis, dann der Beleg im Satz, dann warum jede Antwort ausscheidet (auf Türkisch). Das gibt es zu allen 1001 Fragen, auch offline. Auch deine Fehler der letzten 7 Tage stehen auf einem Bildschirm.</p>
+<ol class="bibi-adim" aria-hidden="true"><li><b>Hinweis</b><span>Hier steht so … that. Was sagt die Folge nach that aus?</span></li><li><b>Beleg</b><span>farmers have been forced to abandon crops</span></li><li><b>Prüfen</b><span>fünf Antworten, fünf kurze Gründe</span></li></ol>
+</div>
+<div class="bibi-mock"><picture><source srcset="/img/wd/9_bibi.webp" type="image/webp"><img src="/img/wd/9_bibi.jpg" width="506" height="1100" alt="Bibi-Lösungsbildschirm" loading="lazy"></picture></div>
+<span class="yeni-rozet">Ab 1.4</span>
+</article>
+
 <article class="b odak belir">
 <span class="yeni-rozet">Neu</span>
 <span class="etiket">Fokus-Timer</span>
@@ -637,7 +658,7 @@ Weil alles an einem Ort ist, musst du nicht jeden Tag neu entscheiden, was du le
 <p>Aus keinem Buch wurden Fragen, Texte oder Übersetzungen übernommen. Vorbild waren das Frageformat und der Schwierigkeitsgrad von ÖSYM.</p>
 </div>
 <div class="sayilar belir">
-<div><b>931</b><span>eigene Fragen</span></div>
+<div><b>1001</b><span>eigene Fragen</span></div>
 <div><b>1.388</b><span>Wörter</span></div>
 <div><b>76</b><span>Lesetexte</span></div>
 <div><b>31</b><span>Prüfungen im ÖSYM-Kalender</span></div>
@@ -672,6 +693,7 @@ Weil alles an einem Ort ist, musst du nicht jeden Tag neu entscheiden, was du le
 <div class="serit" role="region" aria-label="App-Screenshots" tabindex="0">
 <figure><picture><source srcset="/img/wd/3_testler.webp" type="image/webp"><img src="/img/wd/3_testler.jpg" width="506" height="1100" alt="Test-Ansicht" loading="lazy"></picture><figcaption>Tests</figcaption></figure>
 <figure><picture><source srcset="/img/wd/4_soru.webp" type="image/webp"><img src="/img/wd/4_soru.jpg" width="506" height="1100" alt="Fragen-Ansicht" loading="lazy"></picture><figcaption>Fragen und Erklärungen</figcaption></figure>
+<figure><picture><source srcset="/img/wd/9_bibi.webp" type="image/webp"><img src="/img/wd/9_bibi.jpg" width="506" height="1100" alt="Bibi-Lösungsbildschirm" loading="lazy"></picture><figcaption>Frag Bibi</figcaption></figure>
 <figure><picture><source srcset="/img/wd/5_okuma.webp" type="image/webp"><img src="/img/wd/5_okuma.jpg" width="506" height="1100" alt="Lese-Ansicht" loading="lazy"></picture><figcaption>Lesen</figcaption></figure>
 <figure><picture><source srcset="/img/wd/6_puan.webp" type="image/webp"><img src="/img/wd/6_puan.jpg" width="506" height="1100" alt="Punkte-Ansicht" loading="lazy"></picture><figcaption>Punkte und Ziel</figcaption></figure>
 <figure><picture><source srcset="/img/wd/7_duello.webp" type="image/webp"><img src="/img/wd/7_duello.jpg" width="506" height="1100" alt="Duell-Ansicht" loading="lazy"></picture><figcaption>Duell</figcaption></figure>
@@ -687,6 +709,7 @@ Weil alles an einem Ort ist, musst du nicht jeden Tag neu entscheiden, was du le
 <details><summary>Ist die App kostenlos?</summary><p>Ja. Die App ist kostenlos, und alle Inhalte – Fragenpool, Wörterbuch, Lesetexte – sind frei zugänglich. Keine Werbung.</p></details>
 <details><summary>Auf welchen Geräten läuft die App?</summary><p>iPhone, iPad und Mac. <a href="https://apps.apple.com/app/id6824592774?pt=129641580&mt=8&ct=site-welldone">Im App Store</a> kannst du sie kostenlos herunterladen.</p></details>
 <details><summary>Woher kommen die Fragen?</summary><p>Fragen, Lesetexte, Übersetzungen und Beispielsätze wurden eigens für Well-Done geschrieben. Vorbild waren das Frageformat und der Schwierigkeitsgrad von ÖSYM; aus keinem Buch und keiner Veröffentlichung wurden Fragen, Texte oder Übersetzungen übernommen.</p></details>
+<details><summary>Ist Bibi eine KI?</summary><p>Nein. Bibis Hinweise und Lösungsschritte wurden für jede Frage im Voraus geschrieben; deine Fragen und Antworten werden nirgendwohin gesendet, und alles funktioniert offline.</p></details>
 <details><summary>Ist die Punkteberechnung offiziell?</summary><p>Nein. Die geschätzte Punktzahl in der App wird aus der Zahl deiner richtigen Antworten nach den Bewertungsregeln von ÖSYM berechnet; sie ersetzt kein offizielles Ergebnis.</p></details>
 <details><summary>Wo werden meine Daten gespeichert?</summary><p>Auf deinem Gerät. Du brauchst kein Konto, und dein Lernverlauf wird nicht an einen Server gesendet. Details liest du in den <a href="/welldone/gizlilik.html">Datenschutzhinweisen</a> nach.</p></details>
 <details><summary>Besteht eine Verbindung zu ÖSYM?</summary><p>Nein. Well-Done ist weder mit ÖSYM noch mit YÖK (dem türkischen Hochschulrat) oder einer anderen staatlichen Stelle verbunden und spricht nicht in deren Namen. Die Namen YDS, e-YDS und YÖKDİL dienen nur dazu, die Prüfungen zu bezeichnen.</p></details>
