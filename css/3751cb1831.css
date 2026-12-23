@@ -71,6 +71,13 @@
   .mega-arac { gap: 6px; }
   .mega-arac .ara-dug kbd { display: none; }
 }
+/* 23.12.2026: çubuk en çok 1120 px, içerik 1203 px istiyordu; geniş ekranda da dil düğmeleri yapışık çubuğun dışında kalıyordu */
+@media (min-width: 1181px) {
+  .mega-dug { padding: 0 6.5px; }
+  .mega-arac .ara-dug kbd { display: none; }
+}
+/* Well-Done üst çubuğunda ayrıca mağaza düğmesi var: iPad yatayda sığsın diye Hakkımda ve İletişim (alt bilgide de var) gizlenir */
+@media (min-width: 900px) and (max-width: 1180px) { .mega-ust > .mega-ic .mega-duz { display: none; } }
 @media (min-width: 900px) and (max-width: 1023px) { .mega-ust .marka span { display: none; } }
 
 /* Telefon ve dikey iPad: ☰ ile tam ekran, katlanır liste */
@@ -253,7 +260,7 @@
 
 /* /altbilgi.css */
 /* Ortak alt bilgi (10.11.2026) — ek/alt_bilgi.py ekler. Mürdüm zemin, altın vurgu. Sayfanın .sayfa kutusundan taşar (tam genişlik). */
-.altbilgi { background: #2A0612; color: #E9D9DF; margin: 64px calc(50% - 50vw) 0; padding: 56px 0 28px; font-family: Inter, system-ui, sans-serif; text-align: left; }
+.altbilgi { background: #2A0612; color: #E9D9DF; margin: 64px calc(50% - 50vw + var(--cubuk, 0px) / 2) 0; padding: 56px 0 28px; font-family: Inter, system-ui, sans-serif; text-align: left; }
 .ab-ic { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 .ab-sutunlar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
 .ab-sutun h2 { font: 800 13px/1 Jost, Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #fff; margin: 0 0 14px; }
@@ -274,6 +281,9 @@
 .ab-sos a:hover, .ab-sos a:focus-visible { background: #D8B229; border-color: #D8B229; color: #2A0612; }
 .ab-sos svg { width: 18px; height: 18px; }
 .ab-son { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .08); font-size: 13px; color: #B89AA5; }
+/* 23.12.2026: 50vw kaydırma çubuğunun genişliğini de sayıyor; görünür çubuklu masaüstünde sayfa 7 px yana kayıyordu.
+   --cubuk'u menu.js yazar (çubuk genişliği); betik yoksa clip kullanıcının yana kaydırmasını önler, yapışık menü etkilenmez. */
+html { overflow-x: clip; }
 /* 01.12.2026 tasarım turu (Footer.design): en altta sayfa genişliğinde dev imza; zemine doğru eriyen, alttan kırpılmış */
 .altbilgi { overflow: hidden; }
 .ab-dev { max-width: 1160px; margin: 30px auto -0.2em; padding: 0 18px; font: 800 min(11.4vw, 134px)/.82 Jost, Inter, sans-serif; letter-spacing: -.045em;

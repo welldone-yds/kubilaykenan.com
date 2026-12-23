@@ -70,6 +70,13 @@
   .mega-arac { gap: 6px; }
   .mega-arac .ara-dug kbd { display: none; }
 }
+/* 23.12.2026: çubuk en çok 1120 px, içerik 1203 px istiyordu; geniş ekranda da dil düğmeleri yapışık çubuğun dışında kalıyordu */
+@media (min-width: 1181px) {
+  .mega-dug { padding: 0 6.5px; }
+  .mega-arac .ara-dug kbd { display: none; }
+}
+/* Well-Done üst çubuğunda ayrıca mağaza düğmesi var: iPad yatayda sığsın diye Hakkımda ve İletişim (alt bilgide de var) gizlenir */
+@media (min-width: 900px) and (max-width: 1180px) { .mega-ust > .mega-ic .mega-duz { display: none; } }
 @media (min-width: 900px) and (max-width: 1023px) { .mega-ust .marka span { display: none; } }
 
 /* Telefon ve dikey iPad: ☰ ile tam ekran, katlanır liste */

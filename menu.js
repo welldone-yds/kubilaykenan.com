@@ -287,3 +287,10 @@
     alt.addEventListener("pointerleave", () => { fare = false; baslat(); });
   }
 })();
+
+// 23.12.2026: görünür kaydırma çubuğunun genişliği → alt bilginin tam genişlik hesabı (alt_bilgi.css --cubuk)
+(() => {
+  const k = document.documentElement;
+  const yaz = () => k.style.setProperty("--cubuk", Math.max(0, innerWidth - k.clientWidth) + "px");
+  yaz(); addEventListener("resize", yaz, { passive: true }); addEventListener("load", yaz);
+})();

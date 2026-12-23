@@ -1240,15 +1240,61 @@ a.bn:hover, a.bn:focus-visible { transform: translateY(-4px); box-shadow: var(--
 
 /* girişteki simge şeridi (15.12.2026): masaüstünde tek sıra simge, telefonda ana ekran gibi 5 × 2 */
 .vk-uyg { margin: 24px 0 0; }
-.vk-uyg ul { display: grid; grid-template-columns: repeat(10, 46px); gap: 10px clamp(6px, .75vw, 10px); list-style: none; margin: 0; padding: 0; }
+.vk-uyg ul { display: grid; grid-template-columns: repeat(var(--adet, 10), minmax(0, 46px)); gap: 10px clamp(6px, .75vw, 10px); list-style: none; margin: 0; padding: 0; }
 .vk-uyg li { margin: 0; min-width: 0; }
 .vk-uyg a { position: relative; display: grid; justify-items: center; gap: 6px; color: var(--text); text-decoration: none; border-radius: 14px; }
-.vk-uyg img, .vk-hepsi i { width: 46px; height: 46px; border-radius: 11px; box-shadow: 0 1px 2px rgba(61, 9, 27, .14), 0 5px 12px rgba(61, 9, 27, .10); transition: transform .18s cubic-bezier(.3, 1.35, .45, 1); }
+.vk-uyg img, .vk-hepsi i { width: 100%; max-width: 46px; height: auto; aspect-ratio: 1; border-radius: 11px; box-shadow: 0 1px 2px rgba(61, 9, 27, .14), 0 5px 12px rgba(61, 9, 27, .10); transition: transform .18s cubic-bezier(.3, 1.35, .45, 1); }
 .vk-hepsi i { display: grid; place-items: center; background: var(--green-soft, #F7EFD2); color: var(--heading); box-shadow: none; }
 .vk-hepsi svg { width: 19px; height: 19px; }
 .vk-uyg a:hover img, .vk-uyg a:hover i { transform: translateY(-3px); }
 .vk-uyg span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .vk-uyg a:focus-visible { outline: 3px solid var(--heading); outline-offset: 3px; }
+
+/* girişteki Well-Done kartı (23.12.2026) */
+.vk-wd { display: flex; align-items: center; gap: 14px; margin: 24px 0 0; padding: 14px 16px 14px 14px; max-width: 546px; border-radius: 24px;
+         background: var(--navy) radial-gradient(90% 150% at 100% 0%, rgba(216, 178, 41, .36), transparent 62%); box-shadow: 0 14px 34px rgba(61, 9, 27, .2); }
+.vk-wd-a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; color: #fff; text-decoration: none; border-radius: 14px; }
+.vk-wd-a img { flex: none; width: 64px; height: 64px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0, 0, 0, .3); }
+.vk-wd-a > span { display: grid; gap: 3px; min-width: 0; }
+.vk-wd-a b { font: 800 21px/1.15 var(--font-display); color: #fff; }
+.vk-wd-a small { font-size: 14.5px; line-height: 1.3; color: #F3E4E8; }
+.vk-wd-a em i { font-style: normal; white-space: nowrap; }
+.vk-wd-a em { font-style: normal; font-size: 13px; line-height: 1.35; color: #E8D3D8; font-variant-numeric: tabular-nums; }
+.vk-wd-a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.vk-wd .uy-in { background: var(--green); color: var(--on-bright); padding: 12px 18px; }
+.vk-wd .uy-in:hover { background: #fff; }
+.vk-wd a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* "Bibi'yle bir soru çöz" (23.12.2026): Well-Done vitrininin içinde, gül paleti */
+.bibi { max-width: 980px; margin: 44px auto 8px; padding: 26px; border-radius: 28px; background: #fff; border: 1px solid #EED3D9; box-shadow: 0 18px 44px rgba(168, 70, 96, .1); scroll-margin-top: 90px; }
+.bibi-bas { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.bibi-m { flex: none; width: 68px; } .bibi-m .maskot { width: 68px; height: auto; overflow: visible; }
+.bibi h3 { font: 700 30px/1.1 "Cormorant Garamond", Georgia, serif; color: var(--wd-metin); margin: 0 0 4px; }
+.bibi-bas p { margin: 0; color: #5F5A5C; font-size: 15.5px; line-height: 1.45; }
+.bibi-iki { display: grid; grid-template-columns: 1.15fr .85fr; gap: 26px; align-items: start; }
+.bibi-kok { margin: 0 0 14px; font-size: 18px; line-height: 1.55; color: var(--wd-metin); }
+.bibi-kok mark { background: transparent; color: inherit; border-radius: 4px; padding: 1px 0; transition: background .3s; }
+.bibi[data-adim="2"] mark, .bibi[data-adim="3"] mark, .bibi:not([data-adim]) mark { background: #FBE7A6; }
+.bibi-sik { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.bibi-sik li { margin: 0; }
+.bibi-sik button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 8px 14px; border-radius: 14px; border: 1.5px solid #EED3D9; background: #fff;
+                   color: var(--wd-metin); font: 500 16px/1.3 var(--font-sans); text-align: left; cursor: pointer; transition: border-color .15s, background .15s; }
+.bibi-sik button:hover { border-color: var(--wd-vurgu); }
+.bibi-sik button b { color: var(--wd-vurgu); font-weight: 800; }
+.bibi-sik button:focus-visible, .bibi-ileri:focus-visible { outline: 3px solid var(--wd-vurgu); outline-offset: 2px; }
+.bibi-sik li.ele button { background: #FBF7F7; border-color: #F1E6E8; color: #6F666A; } .bibi-sik li.ele button span { text-decoration: line-through; }
+.bibi-sik li.dogru button { background: #EEF6EC; border-color: #2E6B34; } .bibi-sik li.dogru button b { color: #2E6B34; }
+.bibi-sik li p { margin: 5px 4px 6px 14px; font-size: 14.5px; line-height: 1.45; color: #5F5A5C; }
+.bibi-yan { position: sticky; top: 96px; }
+.bibi-adim { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 10px; }
+.bibi-adim li { margin: 0; padding: 12px 16px; border-radius: 16px; background: var(--wd-zemin); }
+.bibi-adim b { display: block; font: 700 13px/1.3 var(--font-sans); color: var(--wd-vurgu); margin-bottom: 3px; }
+.bibi-adim p { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--wd-metin); }
+.bibi-adim .bibi-kural { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #E7C9D0; font-weight: 600; }
+.bibi-durum { margin: 0 0 10px; font-weight: 600; color: var(--wd-metin); } .bibi-durum:empty { display: none; }
+.bibi .bibi-ileri { display: inline-flex; align-items: center; min-height: 48px; padding: 13px 22px; border: 0; border-radius: 14px; font: 700 16px/1.2 var(--font-sans); background: var(--wd-vurgu); color: #fff; cursor: pointer; }
+.bibi [hidden] { display: none !important; }
+@media (max-width: 860px) { .bibi { padding: 20px 16px; border-radius: 24px; margin-top: 32px; } .bibi-iki { grid-template-columns: 1fr; gap: 16px; } .bibi-yan { position: static; } .bibi h3 { font-size: 26px; } }
 
 /* mobil uygulamalarım: iki pano, mağaza listesi gibi satırlar; her satırda doğrudan indirme */
 .uyg-iki { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
@@ -1335,9 +1381,12 @@ a.bn:hover, a.bn:focus-visible { transform: translateY(-4px); box-shadow: var(--
   /* girişte iki düğme yan yana, altında simge ızgarası: ilk ekranda dokuz uygulama */
   .vk .dugmeler { flex-wrap: nowrap; gap: 10px; }
   .vk .dugmeler > a { flex: 1 1 auto; justify-content: center; padding-left: 14px; padding-right: 14px; white-space: nowrap; }
+  .vk-wd { gap: 10px; padding: 14px 14px 14px 12px; } .vk-wd-a { gap: 12px; } .vk-wd-a img { width: 56px; height: 56px; }
+  .vk-wd-a b { font-size: 19.5px; white-space: nowrap; } .vk-wd .uy-in { padding: 12px 15px; }
   .vk-uyg { margin-top: 20px; }
   .vk-uyg ul { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 4px; }
-  .vk-uyg img, .vk-hepsi i { width: 50px; height: 50px; border-radius: 12px; }
+  .vk-uyg img, .vk-hepsi i { width: 50px; max-width: none; height: 50px; border-radius: 12px; }
+  .vk-uyg[data-tek] .vk-hepsi { display: none; }   /* son satırda tek başına kalacaksa gösterme; "Uygulamalar" düğmesi aynı yere gider */
   .vk-uyg span { position: static; width: auto; height: auto; max-width: 100%; clip-path: none; text-overflow: ellipsis; font-size: clamp(9.5px, 2.95vw, 11.5px); line-height: 1.2; font-weight: 600; color: var(--muted); }
 
   /* uygulama listesi: dar ekranda sıkı satırlar */
@@ -1569,6 +1618,13 @@ a.bn:hover, a.bn:focus-visible { transform: translateY(-4px); box-shadow: var(--
   .mega-arac { gap: 6px; }
   .mega-arac .ara-dug kbd { display: none; }
 }
+/* 23.12.2026: çubuk en çok 1120 px, içerik 1203 px istiyordu; geniş ekranda da dil düğmeleri yapışık çubuğun dışında kalıyordu */
+@media (min-width: 1181px) {
+  .mega-dug { padding: 0 6.5px; }
+  .mega-arac .ara-dug kbd { display: none; }
+}
+/* Well-Done üst çubuğunda ayrıca mağaza düğmesi var: iPad yatayda sığsın diye Hakkımda ve İletişim (alt bilgide de var) gizlenir */
+@media (min-width: 900px) and (max-width: 1180px) { .mega-ust > .mega-ic .mega-duz { display: none; } }
 @media (min-width: 900px) and (max-width: 1023px) { .mega-ust .marka span { display: none; } }
 
 /* Telefon ve dikey iPad: ☰ ile tam ekran, katlanır liste */
@@ -1751,7 +1807,7 @@ a.bn:hover, a.bn:focus-visible { transform: translateY(-4px); box-shadow: var(--
 
 /* /altbilgi.css */
 /* Ortak alt bilgi (10.11.2026) — ek/alt_bilgi.py ekler. Mürdüm zemin, altın vurgu. Sayfanın .sayfa kutusundan taşar (tam genişlik). */
-.altbilgi { background: #2A0612; color: #E9D9DF; margin: 64px calc(50% - 50vw) 0; padding: 56px 0 28px; font-family: Inter, system-ui, sans-serif; text-align: left; }
+.altbilgi { background: #2A0612; color: #E9D9DF; margin: 64px calc(50% - 50vw + var(--cubuk, 0px) / 2) 0; padding: 56px 0 28px; font-family: Inter, system-ui, sans-serif; text-align: left; }
 .ab-ic { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 .ab-sutunlar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
 .ab-sutun h2 { font: 800 13px/1 Jost, Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #fff; margin: 0 0 14px; }
@@ -1772,6 +1828,9 @@ a.bn:hover, a.bn:focus-visible { transform: translateY(-4px); box-shadow: var(--
 .ab-sos a:hover, .ab-sos a:focus-visible { background: #D8B229; border-color: #D8B229; color: #2A0612; }
 .ab-sos svg { width: 18px; height: 18px; }
 .ab-son { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .08); font-size: 13px; color: #B89AA5; }
+/* 23.12.2026: 50vw kaydırma çubuğunun genişliğini de sayıyor; görünür çubuklu masaüstünde sayfa 7 px yana kayıyordu.
+   --cubuk'u menu.js yazar (çubuk genişliği); betik yoksa clip kullanıcının yana kaydırmasını önler, yapışık menü etkilenmez. */
+html { overflow-x: clip; }
 /* 01.12.2026 tasarım turu (Footer.design): en altta sayfa genişliğinde dev imza; zemine doğru eriyen, alttan kırpılmış */
 .altbilgi { overflow: hidden; }
 .ab-dev { max-width: 1160px; margin: 30px auto -0.2em; padding: 0 18px; font: 800 min(11.4vw, 134px)/.82 Jost, Inter, sans-serif; letter-spacing: -.045em;
