@@ -25,8 +25,6 @@
 .kc-kahraman h1 em{font-style:normal;background:linear-gradient(90deg,#A8475F,#D8B229);-webkit-background-clip:text;
   background-clip:text;color:transparent}
 .kc-kahraman p{font-size:18px;line-height:1.6;color:var(--text);max-width:520px;margin:0}
-.kc-etiketler{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.kc-etiketler span{font:600 13.5px/1 var(--font-sans);padding:9px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--heading)}
 
 .kc-sahne{position:relative;aspect-ratio:1/1;max-width:500px;justify-self:center;width:100%}
 .kc-halka{position:absolute;inset:6%;border-radius:50%;border:1.5px dashed var(--green-line)}
@@ -52,56 +50,74 @@
 @keyframes kc-yuz{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){.kc-cip{animation:none}}
 
-.kc-serit{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--kc-r);background:#fff;margin:0 0 64px}
-.kc-serit div{padding:22px 24px;border-left:1px solid var(--line)}
-.kc-serit div:first-child{border-left:0}
-.kc-serit b{display:block;font:800 40px/1 var(--font-display);color:var(--heading)}
-.kc-serit span{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:var(--muted)}
-.kc-serit .kc-not{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:12px 24px;font-size:12.5px;color:var(--muted)}
+.kc .kc-sayi{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:26px;font-size:14.5px;line-height:1.4;color:var(--muted)}
+.kc-sayi span{display:flex;align-items:center;gap:10px;max-width:215px}
+.kc-sayi b{font:800 40px/1 var(--font-display);color:var(--heading)}
+.kc .kc-kahraman .kc-not{margin-top:14px;font-size:13px;color:var(--muted)}
 
-.kc-bolum{margin:0 0 72px}
-.kc-bolum>h2{font:800 clamp(28px,3.6vw,38px)/1.1 var(--font-display);color:var(--heading);margin:0 0 10px;letter-spacing:-.01em}
-.kc-bolum>p.kc-alt{color:var(--muted);font-size:17px;line-height:1.6;max-width:640px;margin:0 0 26px}
-.kc-adimlar{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:adim}
-.kc-adim{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--kc-r);padding:22px 20px 20px}
-.kc-adim::before{counter-increment:adim;content:"0" counter(adim);font:800 13px/1 var(--font-sans);letter-spacing:.08em;color:var(--green-dark)}
+.kc-bolum{margin:0 0 80px}
+.kc-bolum h2{font:800 clamp(28px,3.6vw,38px)/1.1 var(--font-display);color:var(--heading);margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
+.kc-bolum p.kc-alt{color:var(--muted);font-size:17px;line-height:1.6;max-width:640px;margin:0 0 26px}
+.kc-adimlar{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:adim;list-style:none;margin:0;padding:0}
+.kc-adim{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--kc-r);padding:22px 20px 18px;margin:0}
+.kc-adim::before{counter-increment:adim;content:counter(adim);font:800 15px/1 var(--font-display);color:var(--green-dark)}
 .kc-adim h3{font:800 21px/1.2 var(--font-display);color:var(--heading);margin:12px 0 8px}
 .kc-adim p{margin:0;font-size:15px;line-height:1.55;color:var(--text)}
-.kc-adim:not(:last-child)::after{content:"";position:absolute;top:30px;right:-11px;width:8px;height:8px;border-top:2px solid var(--green);border-right:2px solid var(--green);transform:rotate(45deg)}
+.kc-adim .kc-iz{margin-top:auto;font-size:13.5px;color:var(--muted)}
+.kc-adim p:not(.kc-iz){margin-bottom:16px}
+.kc-iz b{display:block;font:800 22px/1.2 var(--font-display);color:#A84660}
+.kc-adim:not(:last-child)::after{content:"";position:absolute;z-index:1;top:30px;right:-11px;width:8px;height:8px;border-top:2px solid var(--green);border-right:2px solid var(--green);transform:rotate(45deg)}
 
-.kc-ornek{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
-.kc-kagit{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 70px -30px rgba(61,9,27,.35);
-  padding:22px 22px 18px;transform:rotate(-1.2deg)}
-.kc-kagit-ust{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid var(--heading);padding-bottom:12px;margin-bottom:12px}
-.kc-kagit-ust b{display:block;font:800 18px/1.2 var(--font-display);color:var(--heading)}
-.kc-kagit-ust span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
-.kc-kagit-ust em{font:700 11px/1 var(--font-sans);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--heading);border-radius:99px;padding:6px 9px;white-space:nowrap}
-.kc-tablo{width:100%;border-collapse:collapse;font-size:13px}
-.kc-tablo th{text-align:left;font:700 11px/1.2 var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 6px;border-bottom:1px solid var(--line)}
-.kc-tablo td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text);line-height:1.4}
-.kc-tablo td:first-child{font-weight:700;color:var(--green-dark);white-space:nowrap}
-.kc-tablo .kc-kutu{display:inline-block;width:11px;height:11px;border:1.5px solid var(--heading);border-radius:3px;margin-right:6px;vertical-align:-1px}
-.kc-tablo .kc-kutu.dolu{background:var(--green);border-color:var(--green)}
-.kc-kagit-alt{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.kc-kagit-alt span{font:600 11.5px/1 var(--font-sans);padding:6px 9px;border-radius:99px;background:var(--green-wash);border:1px solid var(--green-line);color:var(--green-dark)}
-.kc-ornek-yazi h3{font:800 24px/1.2 var(--font-display);color:var(--heading);margin:0 0 10px}
-.kc-ornek-yazi p{margin:0 0 12px;font-size:16px;line-height:1.6;color:var(--text)}
-.kc-ornek-yazi small{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+.kc-karne{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+.kc-karne-kart{background:#fff;border:1px solid var(--line);border-radius:var(--kc-r);padding:22px 24px;box-shadow:0 30px 70px -40px rgba(61,9,27,.35)}
+.kc-karne-ust{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding-bottom:12px;border-bottom:2px solid var(--heading);font-size:13px;color:var(--muted)}
+.kc-karne-ust b{font:800 18px/1.2 var(--font-display);color:var(--heading);margin-right:auto}
+.kc-karne-ust span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--heading)}
+.kc-karne-ust .h::before{background:var(--green)}
+.kc-karne-kart ul{list-style:none;margin:10px 0;padding:0}
+.kc-karne-kart li{display:grid;grid-template-columns:152px 1fr 92px;gap:14px;align-items:center;padding:7px 0;margin:0;font-size:14px;color:var(--text)}
+.kc-cubuk{display:flex;height:12px;border-radius:4px;overflow:hidden;background:#F3ECEE}
+.kc-cubuk i{background:var(--heading)}
+.kc-cubuk i.hedef{background:var(--green)}
+.kc-say{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kc-say b{color:var(--heading)}
+.kc-karne-kart .kc-karne-alt{display:flex;justify-content:space-between;gap:12px;margin:0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.kc-karne-alt b{font:800 18px/1 var(--font-display);color:var(--heading);margin-left:4px}
 
-.kc-bento{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(150px,auto);gap:14px}
-.kc-kutu-b{background:#fff;border:1px solid var(--line);border-radius:var(--kc-r);padding:22px;display:flex;flex-direction:column;gap:8px}
-.kc-kutu-b i{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--green-soft);color:var(--heading);font-style:normal}
-.kc-kutu-b i svg{width:21px;height:21px}
-.kc-kutu-b h3{font:800 19px/1.2 var(--font-display);color:var(--heading);margin:6px 0 0}
-.kc-kutu-b p{margin:0;font-size:15px;line-height:1.55;color:var(--text)}
-.kc-kutu-b.genis{grid-column:span 2}
-.kc-kutu-b.koyu{background:var(--heading);border-color:var(--heading);
-  background-image:radial-gradient(120% 90% at 100% 0%,rgba(216,178,41,.32),transparent 60%)}
-.kc-kutu-b.koyu h3{color:#fff}.kc-kutu-b.koyu p{color:#E8D3D8}
-.kc-kutu-b.koyu i{background:rgba(216,178,41,.18);color:#D8B229}
-.kc-hafta-mini{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:auto}
-.kc-hafta-mini span{font:700 11px/1 var(--font-sans);text-align:center;padding:9px 0;border-radius:10px;background:var(--green-wash);color:var(--green-dark)}
-.kc-hafta-mini span.y{background:var(--heading);color:#F7EFD2}
+.kc-sekmeler{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.kc-sekmeler[hidden],.kc-panel[hidden]{display:none}
+.kc-sekmeler button{font:700 15px/1.2 var(--font-sans);min-height:46px;padding:11px 18px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--heading);cursor:pointer}
+.kc-sekmeler button:hover{border-color:var(--green)}
+.kc-sekmeler button[aria-selected=true]{background:var(--heading);border-color:var(--heading);color:#F7EFD2}
+.kc-sekmeler button:focus-visible,.kc-panel:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.kc-panel{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;border-radius:18px}
+.kc-panel+.kc-panel{margin-top:28px}
+.kc-kagit{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 70px -40px rgba(61,9,27,.35);padding:22px 24px 14px}
+.kc-kagit-ust{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid var(--heading);padding-bottom:12px;margin-bottom:4px}
+.kc-kagit-ust b{display:block;font:800 19px/1.2 var(--font-display);color:var(--heading)}
+.kc-kagit-ust span{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
+.kc-kagit-ust em{font:700 12.5px/1 var(--font-sans);font-style:normal;color:#F7EFD2;background:var(--heading);border-radius:99px;padding:7px 11px;white-space:nowrap}
+.kc-tablo{width:100%;border-collapse:collapse;font-size:14.5px}
+.kc-tablo th,.kc-tablo td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.4;color:var(--text);background:none}
+.kc-tablo thead th{font:600 12.5px/1.2 var(--font-sans);color:var(--muted)}
+.kc-tablo tbody th{font-weight:700;color:var(--green-dark);white-space:nowrap;width:52px}
+.kc-tablo th:last-child,.kc-tablo td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+.kc-tablo tfoot th,.kc-tablo tfoot td,.kc-tablo tfoot td:last-child{border-bottom:0;font-weight:700;color:var(--heading)}
+.kc-karar{margin:0;display:grid;gap:22px}
+.kc-karar dt{font:600 13.5px/1.3 var(--font-sans);color:var(--muted);margin:0 0 4px}
+.kc-karar dd{margin:0;font-size:16px;line-height:1.55;color:var(--text)}
+.kc-karar .ana dd{font:800 21px/1.3 var(--font-display);color:var(--heading)}
+
+.kc-kurallar{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;padding:44px;border-radius:32px;background:#3D091B}
+.kc-kurallar h2{color:#fff}
+.kc-kurallar p{margin:0;font-size:16px;line-height:1.6;color:#E8D3D8}
+.kc-kurallar ol{list-style:none;counter-reset:kural;margin:0;padding:0}
+.kc-kurallar li{counter-increment:kural;display:flex;gap:18px;margin:0;padding:16px 0;border-top:1px solid rgba(247,239,210,.18)}
+.kc-kurallar li:first-child{border-top:0;padding-top:0}
+.kc-kurallar li:last-child{padding-bottom:0}
+.kc-kurallar li::before{content:counter(kural);flex:none;width:22px;font:800 24px/1.1 var(--font-display);color:#D8B229}
+.kc-kurallar li b{display:block;font:800 19px/1.3 var(--font-display);color:#fff;margin-bottom:3px}
+.kc-kurallar li p{font-size:15px}
 
 .kc-kendin{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .kc-kendin a{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:20px;border:1px solid var(--line);background:#fff;text-decoration:none;color:var(--text)}
@@ -109,32 +125,40 @@
 .kc-kendin b{font:800 17px/1.2 var(--font-display);color:var(--heading)}
 .kc-kendin span{font-size:14px;line-height:1.45;color:var(--muted)}
 .kc-kendin em{font-style:normal;font-weight:700;color:var(--green-dark);margin-top:auto;font-size:14px}
+.kc-pdf{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin:22px 0 0;font-size:15px}
+.kc-pdf b{color:var(--heading)}
+.kc-pdf a{color:var(--green-dark);font-weight:600;padding:8px 0;text-underline-offset:3px}
 
 @media (max-width:980px){
   .kc-kahraman{grid-template-columns:1fr;gap:20px}
   .kc-sahne{max-width:440px}
   .kc-adimlar{grid-template-columns:repeat(2,1fr)}
   .kc-adim:nth-child(2)::after{display:none}
-  .kc-ornek{grid-template-columns:1fr}
-  .kc-bento{grid-template-columns:repeat(2,1fr)}
+  .kc-karne,.kc-panel,.kc-kurallar{grid-template-columns:1fr;gap:28px}
   .kc-kendin{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:640px){
+  .kc-bolum{margin-bottom:60px}
   .kc-kahraman{padding-top:12px}
   .kc-kahraman p{font-size:16.5px}
   .kc-sahne{max-width:360px}
   .kc-cip{min-width:0;padding:9px 11px;border-radius:14px}
-  .kc-cip b{font-size:21px}.kc-cip.c4 b{font-size:14px}
+  .kc-cip b{font-size:19px}.kc-cip.c4 b{font-size:14px}
   .kc-cip i{display:none}
   .kc-cip.c1{left:0}.kc-cip.c3{left:0}.kc-cip.c2{right:0}
-  .kc-serit{grid-template-columns:repeat(2,1fr)}
-  .kc-serit div:nth-child(3){border-left:0}
-  .kc-serit div:nth-child(n+3){border-top:1px solid var(--line)}
-  .kc-adimlar,.kc-bento,.kc-kendin{grid-template-columns:1fr}
-  .kc-kutu-b.genis{grid-column:auto}
+  .kc-adimlar,.kc-kendin{grid-template-columns:1fr}
   .kc-adim::after{display:none}
-  .kc-kagit{transform:none;padding:16px 14px}
-  .kc-tablo{font-size:12px}
+  .kc-karne-kart{padding:18px 16px}
+  .kc-karne-ust b{flex-basis:100%}
+  .kc-sayi span{max-width:none}
+  .kc-karne-kart li{grid-template-columns:1fr auto;gap:5px 12px;padding:9px 0}
+  .kc-karne-kart .kc-ad{grid-row:1}.kc-karne-kart .kc-say{grid-row:1}
+  .kc-cubuk{grid-column:1/-1}
+  .kc-sekmeler{display:grid;grid-template-columns:1fr 1fr}
+  .kc-sekmeler button{padding:11px 10px;font-size:14.5px}
+  .kc-kagit{padding:18px 14px 8px}
+  .kc-kurallar{padding:30px 22px;border-radius:26px}
+  .kc-pdf{flex-direction:column;align-items:flex-start;gap:2px}
 }
 </style>
 <link rel="stylesheet" href="/css/3751cb1831.css">
@@ -152,97 +176,150 @@
 <div>
 <span class="kc-ust">Koçluk çalışmaları</span>
 <h1>Her öğrenciye <em>kendi</em> programı.</h1>
-<p>Ankara Dil Akademisi'ndeki YDS, e-YDS ve YÖKDİL öğrencilerimle birebir çalışırken hazır şablon kullanmıyorum. Önce nerede olduğunu ölçüyorum,
-hedef puanı doğru sayısına çeviriyorum, kalan güne göre kişiye özel bir program yazıyor ve her hafta birlikte kontrol ediyoruz.</p>
-<div class="kc-etiketler"><span>Seviye tespiti</span><span>Kişiye özel PDF program</span><span>Haftalık takip</span><span>Deneme analizi</span></div>
+<p>Ankara Dil Akademisi'ndeki YDS, e-YDS ve YÖKDİL öğrencilerimle birebir çalışırken hazır şablon kullanmıyorum. Önce nerede olduğunu ölçüyorum, hedef puanı doğru sayısına çeviriyorum, kalan güne göre kişiye özel bir program yazıyor ve her hafta birlikte kontrol ediyoruz.</p>
+<p class="kc-sayi"><span><b>50+</b> öğrenciyle birebir çalışma</span>
+<span><b>50+</b> kişiye özel program</span></p>
+<p class="kc-not">Sayılar yuvarlanmış ve anonimdir; öğrenci adı paylaşılmaz.</p>
 </div>
 <div class="kc-sahne" aria-hidden="true">
 <div class="kc-halka"></div>
 <div class="kc-kure"><div class="kc-mono">KK<small>Kubilay Kenan Hoca</small></div></div>
-<div class="kc-cip c1"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><div><b>25+</b><span>öğrenciyle birebir</span></div></div>
-<div class="kc-cip c2"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></i><div><b>20+</b><span>kişiye özel program</span></div></div>
+<div class="kc-cip c1"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg></i><div><b>Seviye</b><span>nereden başlıyoruz</span></div></div>
+<div class="kc-cip c2"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></i><div><b>Program</b><span>gün gün, süresiyle</span></div></div>
 <div class="kc-cip c3"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><div><b>Her hafta</b><span>kontrol noktası</span></div></div>
 <div class="kc-cip c4"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><div><b>Deneme analizi</b><span>bölüm bölüm karne</span></div></div>
 </div>
 </section>
 
-<section class="kc-serit" aria-label="Sayılarla">
-<div><b>25+</b><span>öğrenciyle birebir çalışma</span></div>
-<div><b>20+</b><span>kişiye özel program PDF'i teslim edildi</span></div>
-<div><b>Her hafta</b><span>kontrol noktası ve plan güncellemesi</span></div>
-<div><b>3</b><span>sınav türü: YDS, e-YDS, YÖKDİL</span></div>
-<p class="kc-not">Yuvarlanmış, toplam ve anonim sayılardır; öğrenci adı paylaşılmaz.</p>
-</section>
-
 <section class="kc-bolum">
 <h2>Nasıl çalışıyorum?</h2>
-<p class="kc-alt">Dört adım, her öğrencide aynı sırayla. Değişen: sınav tarihi, seviye ve haftada ayrılabilen saat.</p>
-<div class="kc-adimlar">
-<div class="kc-adim"><h3>Ölç</h3><p>Seviye tespiti ya da son deneme: hangi bölümde kaç doğru, nerede vakit kaybediliyor.</p></div>
-<div class="kc-adim"><h3>Hedefi sayıya çevir</h3><p>Hedef puan kaç doğru demek, o doğrular hangi bölümlerden gelir: gerçekçi bir dağılım.</p></div>
-<div class="kc-adim"><h3>Programı yaz</h3><p>Kalan gün haftalara bölünür; her gün ne çalışılacağı kaynak ve sayfa numarasıyla yazılır.</p></div>
-<div class="kc-adim"><h3>Her hafta kontrol</h3><p>Biten, kalan, zorlanılan; gerekirse plan güncellenir. Denemelerden sonra bölüm bölüm analiz.</p></div>
+<p class="kc-alt">Dört adım, her öğrencide aynı sırayla. Altlarındaki satırlar tek bir örnek öğrenciyi izliyor.</p>
+<ol class="kc-adimlar">
+<li class="kc-adim"><h3>Ölç</h3><p>Seviye tespiti ya da son deneme: hangi bölümde kaç doğru, nerede vakit kaybediliyor.</p>
+<p class="kc-iz"><b>44 doğru</b> 55 puan</p></li>
+<li class="kc-adim"><h3>Hedefi sayıya çevir</h3><p>Hedef puan kaç doğru demek, o doğrular hangi bölümlerden gelir: gerçekçi bir dağılım.</p>
+<p class="kc-iz"><b>12 doğru daha</b> hedef 70</p></li>
+<li class="kc-adim"><h3>Programı yaz</h3><p>Kalan gün haftalara bölünür; her gün ne çalışılacağı kaynağı ve süresiyle yazılır.</p>
+<p class="kc-iz"><b>6 hafta</b> 42 gün</p></li>
+<li class="kc-adim"><h3>Her hafta kontrol</h3><p>Biten, kalan, zorlanılan; gerekirse plan güncellenir. Denemelerden sonra karne yenilenir.</p>
+<p class="kc-iz"><b>6 kontrol</b> haftada bir</p></li>
+</ol>
+</section>
+
+<section class="kc-bolum kc-karne">
+<div>
+<h2>12 doğru nereden gelecek?</h2>
+<p class="kc-alt">Aynı örnek öğrencinin deneme karnesi. 55 puandan 70 puana çıkmak her bölüme eşit yüklenmek demek değil: 12 doğrunun 9 tanesi dil bilgisi, cloze test, cümle tamamlama ve okuma bölümlerinden bekleniyor. Program da ağırlığı oraya veriyor.</p>
+<p class="kc-alt">Zaten iyi olan ya da kısa sürede az kazandıracak bölümler korunur, zorlanmaz.</p>
+</div>
+<div class="kc-karne-kart">
+<div class="kc-karne-ust"><b>Örnek karne</b><span class="a">İlk deneme</span><span class="h">Hedefe eklenen</span></div>
+<ul><li><span class="kc-ad">Kelime</span><span class="kc-cubuk" aria-hidden="true"><i style="width:50%"></i><i class="hedef" style="width:16.6667%"></i></span><span class="kc-say"><b>3</b> → <b>4</b> / 6</span></li><li><span class="kc-ad">Dil bilgisi</span><span class="kc-cubuk" aria-hidden="true"><i style="width:60%"></i><i class="hedef" style="width:20%"></i></span><span class="kc-say"><b>6</b> → <b>8</b> / 10</span></li><li><span class="kc-ad">Cloze test</span><span class="kc-cubuk" aria-hidden="true"><i style="width:50%"></i><i class="hedef" style="width:20%"></i></span><span class="kc-say"><b>5</b> → <b>7</b> / 10</span></li><li><span class="kc-ad">Cümle tamamlama</span><span class="kc-cubuk" aria-hidden="true"><i style="width:50%"></i><i class="hedef" style="width:20%"></i></span><span class="kc-say"><b>5</b> → <b>7</b> / 10</span></li><li><span class="kc-ad">Çeviri</span><span class="kc-cubuk" aria-hidden="true"><i style="width:83.3333%"></i><i class="hedef" style="width:16.6667%"></i></span><span class="kc-say"><b>5</b> → <b>6</b> / 6</span></li><li><span class="kc-ad">Okuma</span><span class="kc-cubuk" aria-hidden="true"><i style="width:55%"></i><i class="hedef" style="width:15%"></i></span><span class="kc-say"><b>11</b> → <b>14</b> / 20</span></li><li><span class="kc-ad">Diyalog</span><span class="kc-cubuk" aria-hidden="true"><i style="width:80%"></i><i class="hedef" style="width:0%"></i></span><span class="kc-say"><b>4</b> / 5</span></li><li><span class="kc-ad">Anlamca yakın cümle</span><span class="kc-cubuk" aria-hidden="true"><i style="width:50%"></i><i class="hedef" style="width:0%"></i></span><span class="kc-say"><b>2</b> / 4</span></li><li><span class="kc-ad">Paragraf tamamlama</span><span class="kc-cubuk" aria-hidden="true"><i style="width:50%"></i><i class="hedef" style="width:0%"></i></span><span class="kc-say"><b>2</b> / 4</span></li><li><span class="kc-ad">Anlamı bozan cümle</span><span class="kc-cubuk" aria-hidden="true"><i style="width:20%"></i><i class="hedef" style="width:20%"></i></span><span class="kc-say"><b>1</b> → <b>2</b> / 5</span></li></ul>
+<p class="kc-karne-alt"><span>İlk deneme <b>44 / 80</b></span><span>Hedef <b>56 / 80</b></span></p>
 </div>
 </section>
 
-<section class="kc-bolum kc-ornek">
-<div class="kc-kagit" aria-label="Örnek program sayfası">
-<div class="kc-kagit-ust"><div><b>Kişisel çalışma programı</b><span>Örnek öğrenci · hedef YDS 70 · sınava 6 hafta</span></div><em>1. hafta</em></div>
+<section class="kc-bolum">
+<h2>Dört durum, dört ayrı program</h2>
+<p class="kc-alt">Sık karşılaştığım dört durum ve her birinde programın bir haftası. Gerçek programlardan sadeleştirilmiş, isimsiz örneklerdir.</p>
+<div class="kc-sekmeler" hidden><button type="button" id="kc-s-birikti" data-p="kc-p-birikti">Dersler birikti</button><button type="button" id="kc-s-vakit" data-p="kc-p-vakit">Vakit az</button><button type="button" id="kc-s-sifirdan" data-p="kc-p-sifirdan">Sıfırdan başlıyor</button><button type="button" id="kc-s-duzluk" data-p="kc-p-duzluk">Sınava az kaldı</button></div>
+<div class="kc-panel" id="kc-p-birikti" data-ad="kc-s-birikti">
+<div class="kc-kagit">
+<div class="kc-kagit-ust"><div><b>Dersler birikti</b><span>Hedef YDS 70 · sınava 14 hafta</span></div><em>3. hafta</em></div>
 <table class="kc-tablo">
-<thead><tr><th>Gün</th><th>Ders / konu</th><th>Ödev</th></tr></thead>
-<tbody>
-<tr><td>Pzt</td><td><span class="kc-kutu dolu"></span>Bağlaçlar: zıtlık ve sebep</td><td>25 soruluk test, yanlışların tekrarı</td></tr>
-<tr><td>Sal</td><td><span class="kc-kutu dolu"></span>Kelime: 40 yeni + tekrar</td><td>Günde 15 dakika kart</td></tr>
-<tr><td>Çar</td><td><span class="kc-kutu"></span>Cloze test: 2 paragraf</td><td>Süre tutarak çöz</td></tr>
-<tr><td>Per</td><td><span class="kc-kutu"></span>Okuma: 2 parça</td><td>Bilinmeyen kelimeleri deftere yaz</td></tr>
-<tr><td>Cuma</td><td><span class="kc-kutu"></span>Mini deneme</td><td>Bölüm karnesini işaretle</td></tr>
-<tr><td>Hafta sonu</td><td><span class="kc-kutu"></span>Haftanın tekrarı</td><td>Kontrol noktası: neler bitti?</td></tr>
-</tbody></table>
-<div class="kc-kagit-alt"><span>Kalan gün: 42</span><span>Haftalık hedef: 10 saat</span><span>Kontrol: Pazar</span></div>
+<thead><tr><th scope="col">Gün</th><th scope="col">Ne yapılacak</th><th scope="col">Süre</th></tr></thead>
+<tbody><tr><th scope="row">Pzt</th><td>9. ders kaydı, ilk yarı</td><td>1 sa 30 dk</td></tr><tr><th scope="row">Sal</th><td>9. ders, ikinci yarı ve ders testi</td><td>1 sa 50 dk</td></tr><tr><th scope="row">Çar</th><td>10. ders kaydı, ilk yarı</td><td>1 sa 30 dk</td></tr><tr><th scope="row">Per</th><td>10. ders, ikinci yarı ve ders testi</td><td>1 sa 50 dk</td></tr><tr><th scope="row">Cum</th><td>Kelime tekrarı</td><td>30 dk</td></tr><tr><th scope="row">Cmt</th><td>İki testin yanlışları</td><td>1 sa</td></tr><tr><th scope="row">Paz</th><td>Kontrol: listeden iki ders düşer</td><td>20 dk</td></tr></tbody>
+<tfoot><tr><th scope="row" colspan="2">Haftanın toplamı</th><td>8 sa 30 dk</td></tr></tfoot>
+</table>
 </div>
-<div class="kc-ornek-yazi">
-<h3>Program bir liste değil, bir takvim.</h3>
-<p>Her öğrenciye giden program; sınav tarihine kadar hafta hafta, gün gün yazılır. Kaynak ve sayfa numarası bellidir,
-yapılan kutucuk kutucuk işaretlenir. "Bu akşam ne yapacağım?" sorusunun cevabı her zaman sayfada durur.</p>
-<small>Soldaki sayfa, gerçek programlardan isimsiz ve sadeleştirilmiş bir örnektir.</small>
+<dl class="kc-karar">
+<div><dt>Durum</dt><dd>Kayıtların yarısı izlenmemiş, sınıf da ilerlemeye devam ediyor.</dd></div>
+<div class="ana"><dt>Programdaki karar</dt><dd>Tek hat: önce eski kayıtlar sırayla biter, güncel derslere sonra geçilir.</dd></div>
+<div><dt>Neden</dt><dd>İki yerden birden ilerlemeye çalışınca ikisi de yarım kalıyor.</dd></div>
+</dl>
+</div><div class="kc-panel" id="kc-p-vakit" data-ad="kc-s-vakit">
+<div class="kc-kagit">
+<div class="kc-kagit-ust"><div><b>Vakit az</b><span>Hedef YÖKDİL 60 · sınava 16 hafta</span></div><em>5. hafta</em></div>
+<table class="kc-tablo">
+<thead><tr><th scope="col">Gün</th><th scope="col">Ne yapılacak</th><th scope="col">Süre</th></tr></thead>
+<tbody><tr><th scope="row">Pzt</th><td>Kelime kartları</td><td>20 dk</td></tr><tr><th scope="row">Sal</th><td>Kelime kartları</td><td>20 dk</td></tr><tr><th scope="row">Çar</th><td>Kelime kartları</td><td>20 dk</td></tr><tr><th scope="row">Per</th><td>Haftanın kelimelerinden mini test</td><td>20 dk</td></tr><tr><th scope="row">Cum</th><td>Boş gün</td><td>–</td></tr><tr><th scope="row">Cmt</th><td>Bir ders kaydı ve testi</td><td>3 sa</td></tr><tr><th scope="row">Paz</th><td>İki okuma parçası, haftanın kontrolü</td><td>2 sa</td></tr></tbody>
+<tfoot><tr><th scope="row" colspan="2">Haftanın toplamı</th><td>6 sa 20 dk</td></tr></tfoot>
+</table>
+</div>
+<dl class="kc-karar">
+<div><dt>Durum</dt><dd>Hafta içi tam gün iş var, akşamları uzun çalışmaya güç kalmıyor.</dd></div>
+<div class="ana"><dt>Programdaki karar</dt><dd>Hafta içi yalnız yirmi dakika kelime; ders ve okuma hafta sonuna yazılır.</dd></div>
+<div><dt>Neden</dt><dd>Tutulabilen küçük plan, yarım kalan büyük plandan iyidir.</dd></div>
+</dl>
+</div><div class="kc-panel" id="kc-p-sifirdan" data-ad="kc-s-sifirdan">
+<div class="kc-kagit">
+<div class="kc-kagit-ust"><div><b>Sıfırdan başlıyor</b><span>Hedef YDS 50 · sınava 28 hafta</span></div><em>1. hafta</em></div>
+<table class="kc-tablo">
+<thead><tr><th scope="col">Gün</th><th scope="col">Ne yapılacak</th><th scope="col">Süre</th></tr></thead>
+<tbody><tr><th scope="row">Pzt</th><td>Temel gramer: cümlenin öğeleri</td><td>1 sa</td></tr><tr><th scope="row">Sal</th><td>15 yeni kelime</td><td>30 dk</td></tr><tr><th scope="row">Çar</th><td>Temel gramer: zamanlara giriş</td><td>1 sa</td></tr><tr><th scope="row">Per</th><td>15 yeni kelime ve tekrar</td><td>40 dk</td></tr><tr><th scope="row">Cum</th><td>20 soruluk gramer testi</td><td>40 dk</td></tr><tr><th scope="row">Cmt</th><td>Kısa bir okuma metni</td><td>30 dk</td></tr><tr><th scope="row">Paz</th><td>Haftanın tekrarı ve kontrol</td><td>30 dk</td></tr></tbody>
+<tfoot><tr><th scope="row" colspan="2">Haftanın toplamı</th><td>4 sa 50 dk</td></tr></tfoot>
+</table>
+</div>
+<dl class="kc-karar">
+<div><dt>Durum</dt><dd>İngilizceye uzun süre ara verilmiş, sınav soruları henüz çok zor geliyor.</dd></div>
+<div class="ana"><dt>Programdaki karar</dt><dd>Günde tek iş. İlk haftalarda deneme yok, temel gramer ve kelime var.</dd></div>
+<div><dt>Neden</dt><dd>Erken çözülen deneme seviyeyi değil, moral bozukluğunu ölçer.</dd></div>
+</dl>
+</div><div class="kc-panel" id="kc-p-duzluk" data-ad="kc-s-duzluk">
+<div class="kc-kagit">
+<div class="kc-kagit-ust"><div><b>Sınava az kaldı</b><span>Hedef e-YDS 90 · sınava 4 hafta</span></div><em>2. hafta</em></div>
+<table class="kc-tablo">
+<thead><tr><th scope="col">Gün</th><th scope="col">Ne yapılacak</th><th scope="col">Süre</th></tr></thead>
+<tbody><tr><th scope="row">Pzt</th><td>Tam deneme, süreli</td><td>3 sa</td></tr><tr><th scope="row">Sal</th><td>Denemenin yanlışları, soru soru</td><td>1 sa 30 dk</td></tr><tr><th scope="row">Çar</th><td>Dört okuma parçası, süreli</td><td>1 sa 20 dk</td></tr><tr><th scope="row">Per</th><td>Kelime ve bağlaç tekrarı</td><td>45 dk</td></tr><tr><th scope="row">Cum</th><td>Tam deneme, süreli</td><td>3 sa</td></tr><tr><th scope="row">Cmt</th><td>Denemenin yanlışları, soru soru</td><td>1 sa 30 dk</td></tr><tr><th scope="row">Paz</th><td>İki karne yan yana, kontrol</td><td>30 dk</td></tr></tbody>
+<tfoot><tr><th scope="row" colspan="2">Haftanın toplamı</th><td>11 sa 35 dk</td></tr></tfoot>
+</table>
+</div>
+<dl class="kc-karar">
+<div><dt>Durum</dt><dd>Konular bitmiş, puan yüksek; kalan yanlışlar süreden ve dikkatten geliyor.</dd></div>
+<div class="ana"><dt>Programdaki karar</dt><dd>Yeni konu yok. Haftada iki süreli deneme, ertesi gün yalnız yanlışlar.</dd></div>
+<div><dt>Neden</dt><dd>Bu seviyede puanı yeni bilgi değil, aynı yanlışı tekrarlamamak getirir.</dd></div>
+</dl>
 </div>
 </section>
 
-<section class="kc-bolum">
-<h2>Programda neler var?</h2>
-<p class="kc-alt">Her programda aynı yapı taşları; içerik öğrenciye göre değişir.</p>
-<div class="kc-bento">
-<div class="kc-kutu-b genis"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><h3>Haftalık ritim</h3><p>Canlı ders, kayıt, ödev ve tekrar günleri tek bakışta.</p>
-<div class="kc-hafta-mini"><span>Pzt</span><span class="y">Sal</span><span>Çar</span><span class="y">Per</span><span>Cum</span><span>Cmt</span><span class="y">Paz</span></div></div>
-<div class="kc-kutu-b koyu"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><h3>Deneme analizi</h3><p>Kelime, gramer, cloze, okuma: puan nereden kaçıyor, önce neye çalışılmalı.</p></div>
-<div class="kc-kutu-b"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg></i><h3>Kaynak ve sayfa</h3><p>Hangi kitap, hangi test, hangi sayfa: arama yok, yalnız çalışma.</p></div>
-<div class="kc-kutu-b"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg></i><h3>Telafi planı</h3><p>Geride kalınca önce kayıtlar, sonra yeni dersler; borç sırayla kapanır.</p></div>
-<div class="kc-kutu-b"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i><h3>Kontrol noktaları</h3><p>Her hafta sonu: biten, kalan, zorlanılan. Plan gerekirse yeniden kurulur.</p></div>
-</div>
+<section class="kc-bolum kc-kurallar">
+<div><h2>Programlara yazdığım beş kural</h2>
+<p>Takvim değişir, bunlar değişmez. Planı ayakta tutan şey çoğu zaman bu beş satır oluyor.</p></div>
+<ol><li><div><b>Önce eski ders, sonra yenisi.</b><p>Birikmiş kayıtlar sırayla biter; aynı anda iki yerden ilerlenmez.</p></div></li><li><div><b>Ders bölünebilir.</b><p>Uzun bir kayıt iki akşama yayılır. Yarım kalan yer programda yazılıdır.</p></div></li><li><div><b>Yorgun günün de planı var.</b><p>O gün yirmi dakika kelime yeter. Zincir kopmasın.</p></div></li><li><div><b>Yanlışın nedeni yazılır.</b><p>Bilgi mi eksikti, süre mi yetmedi, soru mu yanlış okundu? Ertesi haftanın işi buradan çıkar.</p></div></li><li><div><b>Kaçan hafta telafi edilir, plan çöpe gitmez.</b><p>Kalan işler kalan günlere yeniden dağıtılır, baştan başlanmaz.</p></div></li></ol>
 </section>
 
 <section class="kc-bolum">
-<h2>Materyaller</h2>
-<p class="kc-alt">Programlarda kullandığım türden çalışma kâğıtları; ücretsiz, yazdırılabilir PDF.</p>
+<h2>Aynı yöntemi kendin uygula</h2>
+<p class="kc-alt">Bu adımların araçları sitede ücretsiz ve herkese açık.</p>
 <div class="kc-kendin">
-<a href="/pdf/haftalik-calisma-programi.pdf"><b>Haftalık çalışma programı</b><span>Bu sayfadaki düzenin boş hâli.</span><em>PDF indir →</em></a>
-<a href="/pdf/yds-edat-kaliplari.pdf"><b>Edat kalıpları tablosu</b><span>105 kalıp, Türkçesi ve mini test.</span><em>PDF indir →</em></a>
-<a href="/pdf/cloze-test-ipucu-karti.pdf"><b>Cloze test ipucu kartı</b><span>6 ipucu, 2 paragraf, 10 soru.</span><em>PDF indir →</em></a>
-<a href="/pdf/paragraf-tamamlama-stratejisi.pdf"><b>Paragraf tamamlama</b><span>Son dokuz soru için yöntem.</span><em>PDF indir →</em></a>
-</div>
-</section>
-
-<section class="kc-bolum">
-<h2>Kendin de kurabilirsin</h2>
-<p class="kc-alt">Aynı yöntemin ücretsiz araçları sitede herkese açık.</p>
-<div class="kc-kendin">
-<a href="/calisma-plani/"><b>Çalışma planı rehberi</b><span>Ölç, hedefi sayıya çevir, kalan günü böl.</span><em>Oku →</em></a>
-<a href="/plan/"><b>Plan üreteci</b><span>Sınav tarihi ve hedef puandan haftalık plan.</span><em>Planını kur →</em></a>
 <a href="/seviye-testi/"><b>Seviye testi</b><span>Nereden başlayacağını gör.</span><em>Teste başla →</em></a>
-<a href="/welldone/"><b>Well-Done</b><span>Günlük plan, deneme ve takip telefonunda.</span><em>Tanı →</em></a>
+<a href="/deneme-analizi/"><b>Deneme analizi</b><span>Kendi karneni bölüm bölüm çıkar.</span><em>Karneni çıkar →</em></a>
+<a href="/plan/"><b>Plan üreteci</b><span>Sınav tarihi ve hedef puandan haftalık plan.</span><em>Planını kur →</em></a>
+<a href="/calisma-plani/"><b>Çalışma planı rehberi</b><span>Yöntemin tamamı, adım adım.</span><em>Oku →</em></a>
 </div>
+<p class="kc-pdf"><b>Yazdırılabilir kâğıtlar</b>
+<a href="/pdf/haftalik-calisma-programi.pdf">Boş haftalık program</a>
+<a href="/pdf/yds-edat-kaliplari.pdf">Edat kalıpları tablosu</a>
+<a href="/pdf/cloze-test-ipucu-karti.pdf">Cloze test ipucu kartı</a>
+<a href="/pdf/paragraf-tamamlama-stratejisi.pdf">Paragraf tamamlama</a></p>
 </section>
 </main>
+<script>
+(function(){
+  var kutu=document.querySelector(".kc-sekmeler");if(!kutu)return;
+  var s=[].slice.call(kutu.querySelectorAll("button"));
+  kutu.hidden=false;kutu.setAttribute("role","tablist");
+  function sec(i,odak){s.forEach(function(b,j){var a=i===j,p=document.getElementById(b.dataset.p);
+    b.setAttribute("aria-selected",a);b.tabIndex=a?0:-1;p.hidden=!a;});if(odak)s[i].focus();}
+  s.forEach(function(b,i){var p=document.getElementById(b.dataset.p);
+    b.setAttribute("role","tab");b.setAttribute("aria-controls",b.dataset.p);
+    p.setAttribute("role","tabpanel");p.setAttribute("aria-labelledby",b.id);p.tabIndex=0;
+    b.addEventListener("click",function(){sec(i);});
+    b.addEventListener("keydown",function(e){var n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:s.length-1}[e.key];
+      if(n===undefined)return;e.preventDefault();sec((n+s.length)%s.length,true);});});
+  sec(0);
+})();
+</script>
 <footer class="altbilgi" data-altbilgi>
 <div class="ab-ic"><div class="ab-sutunlar"><div class="ab-sutun"><h2>Çalış</h2><ul><li><a href="/sozluk/">YDS sözlüğü</a></li><li><a href="/sozluk/calis/">Kelime çalış</a></li><li><a href="/deneme/">Mini deneme</a></li><li><a href="/seviye-testi/">Seviye testi</a></li><li><a href="/yokdil-testi/">YÖKDİL alan testi</a></li><li><a href="/duello/">Kelime düellosu</a></li><li><a href="/oyunlar/">YDS oyunları</a></li><li><a href="/calis/">Çalışma sayacı</a></li><li><a href="/deneme-analizi/">Deneme analizi</a></li><li><a href="/yanlislarim/">Yanlışlarım</a></li></ul></div><div class="ab-sutun"><h2>Hesaplama</h2><ul><li><a href="/puan-hesaplama/">YDS puan hesaplama</a></li><li><a href="/yks-puan-hesaplama/">YKS puan hesaplama</a></li><li><a href="/ags-puan-hesaplama/">AGS puan hesaplama</a></li><li><a href="/kpss-puan-hesaplama/">KPSS puan hesaplama</a></li><li><a href="/ales-puan-hesaplama/">ALES net hesaplama</a></li><li><a href="/etep-puan-hesaplama/">e-TEP ve YDS karşılığı</a></li><li><a href="/lgs-puan-hesaplama/">LGS net hesaplama</a></li><li><a href="/araclar/">Bütün araçlar</a></li></ul></div><div class="ab-sutun"><h2>Sınav ve tercih</h2><ul><li><a href="/tercih/">Tercih sihirbazı</a></li><li><a href="/yks-siralama-hesaplama/">YKS sıralama</a></li><li><a href="/araclar/#sayaclar">Sınav sayaçları</a></li><li><a href="/sayac/">Paylaşım kartı</a></li><li><a href="/#sinav">Sınav takvimi</a></li><li><a href="/takvim.ics">Takvimine ekle</a></li><li><a href="/plan/">Çalışma planı üreteci</a></li></ul></div><div class="ab-sutun"><h2>Kubilay Kenan</h2><ul><li><a href="/hakkimda/">Hakkımda</a></li><li><a href="/yazilar/">Yazılar</a></li><li><a href="/pdf/">Ücretsiz PDF'ler</a></li><li><a href="/welldone/">Well-Done</a></li><li><a href="/haritakafa/">HaritaKafa</a></li><li><a href="/tarihkafa/">TarihKafa</a></li><li><a href="/egitimkafa/">EğitimKafa</a></li><li><a href="/linkup/">LINK UP</a></li><li><a href="/inancim/">İnancım</a></li><li><a href="/fitdefter/">FitDefter</a></li><li><a href="/butce/">Bütçe Defteri</a></li><li><a href="/suflor/">Suflör</a></li><li><a href="/caymolasi/">Çay Molası</a></li><li><a href="/uygulamalar/">Bütün uygulamalar</a></li><li><a href="/#iletisim">İletişim</a></li></ul></div></div>
 <div class="ab-marka"><div class="ab-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#3D091B"/><rect x="120" y="112" width="70" height="288" fill="#D8B229"/><polyline points="300,112 190,256 300,400" fill="none" stroke="#D8B229" stroke-width="70" stroke-linejoin="miter" stroke-miterlimit="10"/><polyline points="400,112 290,256 400,400" fill="none" stroke="#E9B8C4" stroke-width="70" stroke-linejoin="miter" stroke-miterlimit="10"/></svg><div><b>Kubilay Kenan Hoca</b><span>İngilizce öğretmeni · YDS, YÖKDİL, e-YDS</span></div></div>
