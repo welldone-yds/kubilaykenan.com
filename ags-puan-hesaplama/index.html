@@ -51,6 +51,7 @@
 #kk-ags label.onay{display:flex;align-items:center;gap:10px;flex-basis:100%;min-height:40px;line-height:1.4;cursor:pointer}
 #kk-ags .obp{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px}
 #kk-ags td.net{font-weight:700;color:var(--n);white-space:nowrap}
+#kk-ags .yds[hidden]{display:none!important}
 #kk-ags .yds{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
 #kk-ags .yds input{width:90px}
 #kk-ags .sonuc{background:var(--n);color:#fff;border-radius:18px;padding:24px;text-align:center}
@@ -68,7 +69,7 @@
 <div class="kart">
 <div class="tur" role="group" aria-label="Puan türü"><button type="button" data-t="p1" aria-pressed="true">AGS puanı (P1)</button><button type="button" data-t="p3" aria-pressed="false">İngilizce öğretmenliği (P3: AGS + YDS)</button></div>
 <table><thead><tr><th>Test</th><th class="gizle-dar">Soru</th><th>Doğru</th><th>Yanlış</th><th>Net</th><th class="gizle-dar">Std. puan</th></tr></thead><tbody id="ags-satir"></tbody></table>
-<div class="yds" hidden><label for="ags-yds"><b>YDS / e-YDS puanın</b> (AGS'den önce, aynı yıl)</label><input id="ags-yds" type="number" min="0" max="100" step="0.25" inputmode="decimal"></div>
+<div class="yds" hidden><label for="ags-yds"><b>YDS / e-YDS puanın</b> (AGS'den önce, aynı yıl)</label><input id="ags-yds" type="number" min="0" max="100" step="0.25" inputmode="decimal"><a href="#yds-hakki">Kaç YDS hakkın var?</a></div>
 </div>
 <div class="sonuc" aria-live="polite"><small id="ags-et">Tahmini AGS puanı (P1)</small><div class="p" id="ags-p">–</div><small id="ags-alt">Toplam net: 0</small><div class="uyari" id="ags-uy" hidden></div></div>
 <p class="not">Nasıl hesaplanır: her testte net = doğru − yanlış ÷ 4; standart puan = 50 + 10 × (net − ortalama) ÷ standart sapma (2026 AGS ortalamaları). Ağırlıklar P1'de sözel %20, sayısal %20, tarih %15, coğrafya %10, eğitimin temelleri ve Türk Millî Eğitim Sistemi (TMES) %25, mevzuat %10; P3'te bunların yarısı + YDS %50. 100'lük puana dönüşümdeki ortalama, sapma ve en yüksek puanı ÖSYM yayımlamıyor; burada gerçek sonuçlarla ayarlanmış değerler kullanılıyor, bu yüzden sonuç <b>tahmindir</b>. Puan için AGS'nin tamamında en az 1 net gerekir.</p>
@@ -103,7 +104,56 @@ document.getElementById("kk-ags").addEventListener("input",hesap);hesap();
 })();
 </script>
 </div>
-</section><section class="yazi-govde" style="max-width:none;padding-top:0"><h2>Sıradaki adım</h2><div class="sz-cta"><a href="/puan-hesaplama/">YDS puan hesaplama →<small>P3'ün yarısı YDS: kaç doğru kaç puan</small></a><a href="/seviye-testi/">Seviye testi →<small>10 soruda tahmini YDS aralığın</small></a><a href="/sayac/">Sınavıma kaç gün kaldı? →<small>AGS ve YDS için paylaşım kartı</small></a></div></section>
+<section id="yds-hakki">
+<h2>AGS'den önce kaç YDS hakkın var?</h2>
+<p>İngilizce öğretmeni adayları için: AGS ile aynı yıl içinde, AGS'den önce yapılan İngilizce YDS ve e-YDS oturumları. 2026 MEB-AGS kılavuzunda P3 puanının yarısı buradan geliyordu; birden fazlasına girenin en yüksek puanı sayılıyordu.</p>
+<div class="yh-blok" data-ags="2027-05-08">
+<div class="yh-ozet" aria-live="polite"><b data-say>4</b><div><span data-say-ad>İngilizce oturum</span><small>AGS: 8 Mayıs 2027, Cumartesi</small></div></div>
+<p class="yh-ek" data-ek hidden></p>
+<ol><li data-t="2027-01-16" data-bb="2027-01-04" data-bt="2027-01-07" data-gb="" data-gbt="">
+<b>e-YDS 2027/1 İngilizce</b><span class="yh-t">16 Ocak 2027, Cumartesi</span><small>Başvuru 04–07.01.2027 · sonuç sınav günü</small><em data-durum hidden></em></li><li data-t="2027-02-06" data-bb="2027-01-20" data-bt="2027-01-28" data-gb="" data-gbt="">
+<b>e-YDS 2027/2 İngilizce</b><span class="yh-t">6 Şubat 2027, Cumartesi</span><small>Başvuru 20–28.01.2027 · sonuç sınav günü</small><em data-durum hidden></em></li><li data-t="2027-03-28" data-bb="2027-02-03" data-bt="2027-02-11" data-gb="2027-02-18" data-gbt="2027-02-18">
+<b>2027-YDS/1</b><span class="yh-t">28 Mart 2027, Pazar</span><small>Başvuru 03–11.02.2027 · geç başvuru 18.02.2027 · sonuç 21.04.2027</small><em data-durum hidden></em></li><li data-t="2027-04-24" data-bb="2027-04-07" data-bt="2027-04-14" data-gb="" data-gbt="">
+<b>e-YDS 2027/4 İngilizce</b><span class="yh-t">24 Nisan 2027, Cumartesi</span><small>Başvuru 07–14.04.2027 · sonuç sınav günü</small><em data-durum hidden></em></li></ol></div>
+<p class="yh-not">Tarihler ÖSYM sınav takvimine göredir, değişebilir. e-YDS'de kontenjan dolarsa başvuru daha erken kapanır. Hangi puanın sayılacağını o yılın başvuru kılavuzundan da kontrol et. <a href="/takvim.ics">Tarihleri takvimine ekle</a></p>
+</section>
+<style>
+#yds-hakki{max-width:880px;margin:36px auto 0;scroll-margin-top:90px}
+#yds-hakki h2{font-family:var(--font-display);color:#3D091B;line-height:1.25;margin:0 0 8px}
+#yds-hakki p{margin:0 0 14px}
+#yds-hakki .yh-ozet{display:flex;align-items:center;gap:16px;background:#3D091B;color:#fff;border-radius:18px;padding:18px 22px;margin-bottom:12px}
+#yds-hakki .yh-ozet>b{font:800 52px/1 var(--font-display);color:#D8B229;font-variant-numeric:tabular-nums}
+#yds-hakki .yh-ozet span{display:block;font:700 18px var(--font-display)}
+#yds-hakki .yh-ozet small{display:block;color:#E9D9DF;font-size:13px}
+#yds-hakki ol{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+#yds-hakki li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:grid;gap:3px;margin:0}
+#yds-hakki li b{color:#3D091B;font-family:var(--font-display);font-size:17px}
+#yds-hakki li small{color:var(--muted);font-size:13px}
+#yds-hakki em{justify-self:start;font-style:normal;font-weight:700;font-size:13px;line-height:1.35;border-radius:10px;padding:4px 10px;margin-top:4px;border:1px solid var(--line);color:#3D091B}
+#yds-hakki li[data-hal="acik"]{border-color:#D8B229;border-width:2px}
+#yds-hakki li[data-hal="acik"] em{background:#D8B229;border-color:#D8B229}
+#yds-hakki li[data-hal="kapandi"] em{color:#A84660;border-color:#A84660}
+#yds-hakki li[data-hal="gecti"]{opacity:.5}
+#yds-hakki .yh-not{color:var(--muted);font-size:13px}
+</style>
+<script>(function(){var k=document.getElementById("yds-hakki"),n=new Date();n.setHours(0,0,0,0);
+function g(s){if(!s)return null;var p=s.split("-");return new Date(+p[0],p[1]-1,+p[2])}
+function y(s){var p=s.split("-");return p[2]+"."+p[1]+"."+p[0]}
+var B=[].slice.call(k.querySelectorAll(".yh-blok")),S=B.filter(function(b){return g(b.dataset.ags)>=n})[0]||B[B.length-1];
+B.forEach(function(b){b.hidden=b!==S});
+var hak=0,kapali=0;
+[].forEach.call(S.querySelectorAll("li"),function(li){var d=li.dataset,hal="kapandi",m="başvuru kapandı";
+if(g(d.t)<n){hal="gecti";m="geçti"}
+else if(+g(d.t)===+n){m="sınav bugün"}
+else if(d.bb&&n<g(d.bb)){hal="yakinda";m="başvuru "+y(d.bb)+" günü açılıyor"}
+else if(d.bt&&n<=g(d.bt)){hal="acik";m="başvuru açık, son gün "+y(d.bt)}
+else if(d.gb&&n<g(d.gb)){hal="yakinda";m="geç başvuru "+y(d.gb)+" günü açılıyor"}
+else if(d.gbt&&n<=g(d.gbt)){hal="acik";m="geç başvuru açık, son gün "+y(d.gbt)}
+if(hal==="acik"||hal==="yakinda")hak++;else if(hal==="kapandi")kapali++;
+li.dataset.hal=hal;var em=li.querySelector("[data-durum]");em.textContent=m;em.hidden=false});
+S.querySelector("[data-say]").textContent=hak;S.querySelector("[data-say-ad]").textContent="kalan hak";
+var ek=S.querySelector("[data-ek]"),t=g(S.dataset.ags)<n?"Bu AGS yapıldı. Yeni sınav takvimi açıklanınca liste yenilenir.":kapali?"Başvurusu kapanan "+kapali+" oturum daha var; başvurduysan o da hakkın.":"";
+ek.textContent=t;ek.hidden=!t})();</script></section><section class="yazi-govde" style="max-width:none;padding-top:0"><h2>Sıradaki adım</h2><div class="sz-cta"><a href="/puan-hesaplama/">YDS puan hesaplama →<small>P3'ün yarısı YDS: kaç doğru kaç puan</small></a><a href="/seviye-testi/">Seviye testi →<small>10 soruda tahmini YDS aralığın</small></a><a href="/sayac/">Sınavıma kaç gün kaldı? →<small>AGS ve YDS için paylaşım kartı</small></a></div></section>
 <details class="gm-kutu"><summary>Bu aracı kendi sitene ekle</summary><p>Aşağıdaki kodu sayfana yapıştır; araç kaynak bağlantısıyla birlikte görünür. Ücretsizdir. <a href="/sitene-ekle/">Gömülebilir bütün araçlar →</a></p><textarea readonly aria-label="Gömme kodu" onclick="this.select()">&lt;iframe src="https://kubilaykenan.com/ags-puan-hesaplama/?embed=1" title="Kubilay Kenan Hoca" loading="lazy" style="width:100%;max-width:920px;height:1550px;border:0"&gt;&lt;/iframe&gt;
 &lt;p&gt;Kaynak: &lt;a href="https://kubilaykenan.com/ags-puan-hesaplama/"&gt;kubilaykenan.com&lt;/a&gt;&lt;/p&gt;</textarea></details><p class="gm-kaynak"><a href="https://kubilaykenan.com/ags-puan-hesaplama/" target="_blank" rel="noopener">kubilaykenan.com · Kubilay Kenan Hoca</a></p>
 </main>
