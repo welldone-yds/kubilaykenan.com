@@ -1,0 +1,75 @@
+/* TAHTA — giriş ekranındaki örnek sorunun adım adım çözümü (25.12.2026)
+   temel.css'in üstüne gelir. Kalem yollarını tahta.js ölçerek çizer; JS yoksa soru, şıklar ve açıklamalar düz okunur.
+   Kalem dili: mor = zaman · yeşil = kilit yapı · kırmızı = cevap. Eğik çizginin rengi, şıkkı eleyen ipucunun rengidir. */
+
+.tahta{container-type:inline-size;position:relative;padding:clamp(18px,4.4vw,30px);background-color:var(--yuzey);
+  background-image:linear-gradient(var(--kare) 1px,transparent 1px),linear-gradient(90deg,var(--kare) 1px,transparent 1px);background-size:24px 24px;
+  border:1px solid var(--cizgi);border-radius:var(--r-kart);box-shadow:var(--golge-kalkik)}
+.k-mor{--k:var(--kalem-mor)} .k-yesil{--k:var(--kalem-yesil)} .k-kirmizi{--k:var(--kalem-kirmizi)}
+
+.tahta-ust{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;margin-bottom:16px}
+.tahta-kalemler{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;margin:0;padding:0;font:700 12.5px/1 var(--govde);color:var(--soluk)}
+.tahta-kalemler li{display:inline-flex;align-items:center;gap:6px}
+.tahta-kalemler li::before{content:"";width:16px;height:3px;border-radius:2px;background:var(--k)}
+
+/* soru kökü */
+.tahta-kok{margin:0 0 18px;font:500 clamp(19.5px,4.6cqi,26px)/1.62 var(--baslik);letter-spacing:-.005em;color:var(--murekkep);text-wrap:pretty}
+.tahta .bosluk{white-space:nowrap;letter-spacing:.04em;color:var(--soluk)}
+.tahta .bol{display:inline-block;width:0;height:1.05em;vertical-align:-.16em;margin:0 .06em}
+.tahta svg.kalem{width:auto;height:auto;max-width:none} /* ölçüleri tahta.js px verir; max-width:100% sıfır genişlikli bölme çizgisini yok eder */
+.tahta-kok .iz[data-iz="daire"]{margin-right:.06em}
+.tahta svg.kalem path{stroke-width:2.6;stroke:var(--k,var(--kalem-mor))}
+.tahta .bol svg.kalem{left:calc(-.115em - 1px)}
+.tahta.anlik svg.kalem path,.tahta.anlik *{transition:none!important}
+
+/* şıklar + kenar notları */
+.tahta-govde{display:grid;gap:14px 20px}
+.tahta-siklar{list-style:none;margin:0;padding:0 0 0 10px;display:grid;gap:2px;font:500 clamp(15.5px,3.6cqi,17.5px)/1.4 var(--govde);color:var(--murekkep)}
+.tahta-siklar li{padding:6px 0;transition:color var(--orta) var(--yumusak)}
+.tahta-siklar .harf{display:inline-block;min-width:1.65em;font-weight:800}
+.tahta-siklar li.gitti{color:#8A93A1}
+.tahta-siklar li.kalan{font-weight:700}
+
+.tahta-notlar{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px 18px;font:700 22px/1.08 var(--elyazi);min-height:54px}
+.tahta-notlar li{color:var(--k);transform:rotate(-1.5deg);transform-origin:left center;transition:opacity var(--orta) var(--yumusak),transform var(--orta) var(--yumusak)}
+.js .tahta-notlar li:not(.acik){opacity:0;transform:rotate(-1.5deg) translateY(6px)}
+@container (min-width:540px){
+  .tahta-govde{grid-template-columns:minmax(0,1fr) 172px;align-items:start}
+  .tahta-notlar{flex-direction:column;flex-wrap:nowrap;gap:13px;padding-top:6px;font-size:24px;min-height:0}
+}
+
+/* gerekçe satırı: adımın düz yazıyla açıklaması (ekran okuyucu için aria-live) */
+.tahta-gerekce{margin-top:16px;padding-top:14px;border-top:1px dashed var(--cizgi-2);font:400 15.5px/1.5 var(--govde);color:var(--metin)}
+.tahta-gerekce p+p{margin-top:8px}
+.tahta-gerekce b{font-weight:700;color:var(--murekkep)}
+.js .tahta-gerekce{display:grid}
+.js .tahta-gerekce p{grid-area:1/1;margin:0;transition:opacity var(--orta) var(--yumusak)}
+.js .tahta-gerekce p:not(.acik){opacity:0;visibility:hidden}
+
+.js .tahta:not([data-adim="4"]) .tahta-gerekce .ceviri{display:none}   /* yer ayırmasın; son adımda kart bir-iki satır uzar */
+.tahta-gerekce .ceviri{display:block;margin-top:6px;color:var(--soluk);font-size:14.5px;line-height:1.5}
+
+/* adım düğmeleri */
+.tahta-alt{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-top:18px}
+.tahta-adimlar{display:flex;flex-wrap:wrap;gap:8px}
+.tahta-adimlar button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 7px;border-radius:var(--r-hap);background:var(--kagit-2);border:1px solid var(--cizgi);
+  font:700 14.5px/1 var(--govde);color:var(--murekkep);transition:background var(--hizli) var(--yumusak),color var(--hizli) var(--yumusak),border-color var(--hizli) var(--yumusak)}
+.tahta-adimlar button b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--yuzey);border:1px solid var(--cizgi-2);font-weight:800;font-size:13.5px;font-variant-numeric:tabular-nums}
+.tahta-adimlar button:hover{border-color:var(--murekkep)}
+.tahta-adimlar button.gecti{background:var(--adacayi);border-color:var(--adacayi-2)}
+.tahta-adimlar button.gecti b{background:var(--yesil);border-color:var(--yesil)}
+.tahta-adimlar button[aria-current="step"]{background:var(--lacivert);border-color:var(--lacivert);color:#fff}
+.tahta-adimlar button[aria-current="step"] b{background:#fff;border-color:#fff;color:var(--murekkep)}
+.tahta-bastan{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;font:700 14.5px/1 var(--govde);color:var(--murekkep)}
+.tahta-bastan svg{width:17px;height:17px;transition:transform var(--yavas) var(--yumusak)}
+.tahta-bastan:hover svg{transform:rotate(-180deg)}
+.tahta-bastan span{border-bottom:2px solid var(--yesil);padding-bottom:1px}
+@container (max-width:470px){
+  .tahta-adimlar button{width:46px;padding:0;gap:0;justify-content:center}
+  .tahta-adimlar button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tahta-gerekce{font-size:15px}
+  .tahta-alt{flex-wrap:nowrap}
+  .tahta-bastan span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tahta-bastan{width:44px;justify-content:center;border-radius:50%;border:1px solid var(--cizgi)}
+}
+html:not(.js) .tahta-alt{display:none}
