@@ -117,7 +117,7 @@ a { color: inherit; }
 .hakkimda { padding: 8px 0 60px; }
 .hk-izgara { display: grid; grid-template-columns: 1.05fr .95fr; gap: 28px; align-items: start; }
 .hk-yazi p { margin: 0 0 14px; font-size: 17px; }
-.hk-yazi h3, .hk-yan h3 { font: 800 15px/1.2 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--green-dark); margin: 26px 0 12px; }
+.hk-yazi h2, .hk-yan h2, .hk-yazi h3, .hk-yan h3 { font: 800 15px/1.2 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--green-dark); margin: 26px 0 12px; }
 .hk-yazi ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .hk-yazi li { position: relative; padding-left: 22px; }
 .hk-yazi li::before { content: ""; position: absolute; left: 0; top: .62em; width: 12px; height: 5px; border-radius: 99px; background: var(--green); }
@@ -133,7 +133,7 @@ a { color: inherit; }
 .zaman .tarih { display: block; color: var(--muted); font-size: 14px; }
 .hk-yan .ada-card { padding: 22px 22px 24px; }
 .hk-yan .ada-card + .ada-card { margin-top: 16px; }
-.hk-yan .ada-card h3:first-child { margin-top: 0; }
+.hk-yan .ada-card h2:first-child, .hk-yan .ada-card h3:first-child { margin-top: 0; }
 .kisa { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .kisa b { display: block; color: var(--heading); line-height: 1.3; }
 .kisa span { color: var(--muted); font-size: 14px; }

@@ -61,7 +61,7 @@ em { font-style: normal; color: var(--vurgu-metin, var(--vurgu)); }
 .dug-magaza:not(.pasif):hover { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgba(0,0,0,.45); }
 .dug-magaza.pasif { cursor: default; }
 .dug-magaza.kucuk { min-height: 0; padding: 7px 14px 7px 11px; border-radius: 11px; gap: 8px; }
-.dug-magaza.kucuk span { font-size: 13.5px; } .dug-magaza.kucuk small { font-size: 10px; }
+.dug-magaza.kucuk span { font-size: 13.5px; } .dug-magaza.kucuk small { font-size: 11px; }
 .dug-magaza.acik { background: var(--vurgu-yazi); color: var(--vurgu); }
 .koyu .dug-magaza { background: var(--vurgu); color: var(--vurgu-yazi); }
 .koyu .dug-magaza.acik { background: var(--vurgu-yazi); color: var(--vurgu); }
