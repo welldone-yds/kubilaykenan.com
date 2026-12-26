@@ -1,45 +1,47 @@
-/* Suflör prompter'ı: akış, seçilen kelime/dk değerinden satır satır hesaplanır. Yalnız transform canlanır. */
+/* Suflör "Vizör": prompter akışı seçilen kelime/dk değerinden satır satır hesaplanır (yalnız transform canlanır); ayna düğmesi; süre hesabı. */
 (function () {
   "use strict";
 
   /* süre hesabı */
   var f = document.querySelector("[data-sure]");
   if (f) {
+    var parca = function (sayi, birim) { return "<span><b>" + sayi + "</b> <small>" + birim + "</small></span>"; };
     var hesapla = function () {
       var k = Math.max(0, Math.min(20000, parseInt(f.k.value, 10) || 0)), h = +f.h.value, sn = Math.round(k / h * 60);
       f.ho.value = h;
-      f.s.value = (sn >= 60 ? Math.floor(sn / 60) + " " + f.dataset.dk + " " : "") + (sn % 60) + " " + f.dataset.sn;
+      f.s.innerHTML = (sn >= 60 ? parca(Math.floor(sn / 60), f.dataset.dk) + " " : "") + parca(sn % 60, f.dataset.sn);
+      f.h.style.setProperty("--dolu", (h - f.h.min) / (f.h.max - f.h.min) * 100 + "%");
     };
     f.addEventListener("input", hesapla);
     f.addEventListener("submit", function (o) { o.preventDefault(); });
     hesapla();
   }
 
-  var p = document.querySelector("[data-prompter]");
-  if (!p) return;
-  var ekran = p.querySelector(".ekran"), akis = p.querySelector(".akis"), ayna = p.querySelector("[data-ayna]");
-  ayna.addEventListener("click", function () {
+  /* ayna modu */
+  var ayna = document.querySelector("[data-ayna]"), aynaMetin = document.querySelector("[data-ayna-metin]");
+  if (ayna) ayna.addEventListener("click", function () {
     var a = ayna.getAttribute("aria-pressed") !== "true";
     ayna.setAttribute("aria-pressed", a);
-    p.classList.toggle("aynali", a);
+    aynaMetin.classList.toggle("sf-ters", a);
   });
-  var azHareket = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (azHareket.matches) return;
 
-  var oyn = p.querySelector("[data-oyn]"), gecen = p.querySelector("[data-gecen]"), toplam = p.querySelector("[data-toplam]"),
-      geri = p.querySelector("[data-geri]"), hizYazi = p.querySelector("[data-hizyazi] b"), hizDug = p.querySelectorAll("[data-hizla]");
-  var kelimeler = [].slice.call(akis.querySelectorAll(".k")), satirlar = [], N = kelimeler.length;
-  var hiz = +p.dataset.hiz, w = 0 /* okunan kelime (kesirli) */, istek = true /* kullanıcı akmasını istiyor */,
-      gorunur = true, kare = 0, onceki = 0, sayac = 0, aktif = -1;
+  /* prompter */
+  var p = document.querySelector("[data-prompter]");
+  if (!p || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var bul = function (s) { return p.querySelector(s); };
+  var serit = bul("[data-serit]"), akis = bul("[data-akis]"), oyn = bul("[data-oyn]"), gecen = bul("[data-gecen]"),
+      geri = bul("[data-geri]"), hizYazi = bul("[data-hizyazi] b"), ibre = bul("[data-ibre]");
+  var kelimeler = [].slice.call(akis.querySelectorAll(".sf-k")), satirlar = [], N = kelimeler.length;
+  var enAz = +p.dataset.enaz, enCok = +p.dataset.encok, hiz = +p.dataset.hiz;
+  var w = 0 /* okunan kelime (kesirli) */, sure = 0 /* akan süre, sn: hız değişse de geri atlamaz */, istek = true, gorunur = true,
+      kare = 0, onceki = 0, sayac = 0, aktif = -1;
 
   function olc() {
     satirlar = [];
-    var son = null, hedef = ekran.clientHeight * parseFloat(getComputedStyle(p).getPropertyValue("--cizgi")) / 100;
-    akis.style.transform = "none";
-    var tepe = akis.parentNode.getBoundingClientRect().top;
+    var son = null, hedef = serit.clientHeight * .5;
     kelimeler.forEach(function (k, i) {
-      var r = k.getBoundingClientRect(), y = r.top + r.height / 2 - tepe;
-      if (!son || Math.abs(y - son.m) > r.height / 2) { son = { m: y, y: hedef - y, bas: i, n: 0, k: [] }; satirlar.push(son); }
+      var y = k.offsetTop + k.offsetHeight / 2;
+      if (!son || Math.abs(y - son.m) > k.offsetHeight / 2) { son = { m: y, y: hedef - y, bas: i, n: 0, k: [] }; satirlar.push(son); }
       son.n++; son.k.push(k);
     });
     aktif = -1;
@@ -54,63 +56,58 @@
     }
     return onY;
   }
-  function yaz(sn) { sn = Math.round(sn); return Math.floor(sn / 60) + ":" + ("0" + sn % 60).slice(-2); }
+  function iki(n) { return ("0" + n).slice(-2); }
   function ciz() {
     if (!satirlar.length) return;
     akis.style.transform = "translate3d(0," + konum().toFixed(2) + "px,0)";
     var i = satirlar.length - 1;
     while (i > 0 && satirlar[i].bas > w) i--;
     if (i !== aktif) {
-      kelimeler.forEach(function (k) { k.classList.remove("okunan"); });
-      satirlar[i].k.forEach(function (k) { k.classList.add("okunan"); });
+      kelimeler.forEach(function (k) { k.classList.remove("sf-okunan"); });
+      satirlar[i].k.forEach(function (k) { k.classList.add("sf-okunan"); });
       aktif = i;
     }
-    gecen.textContent = yaz(w / hiz * 60);
-    toplam.textContent = yaz(N / hiz * 60);
+    var sn = Math.floor(sure), yazi = iki(Math.floor(sn / 60)) + ":" + iki(sn % 60);
+    if (gecen.textContent !== yazi) gecen.textContent = yazi;
   }
   function adim(t) {
-    if (onceki) w = Math.min(N, w + Math.min(t - onceki, 100) / 60000 * hiz);
+    if (onceki) { var d = Math.min(t - onceki, 100) / 1000; sure += d; w = Math.min(N, w + d / 60 * hiz); }
     onceki = t;
     ciz();
     if (w >= N) { istek = false; durum(); return; }
     kare = requestAnimationFrame(adim);
   }
-  /* akış yalnız kullanıcı istiyor, sahne görünür ve sekme açıkken döner */
+  /* akış yalnız kullanıcı istiyor, şerit görünür ve sekme açıkken döner */
   function durum() {
-    var aksin = istek && gorunur && !document.hidden && !sayac;
     cancelAnimationFrame(kare); onceki = 0;
-    if (aksin) kare = requestAnimationFrame(adim);
-    p.classList.toggle("caliyor", istek);
+    if (istek && gorunur && !document.hidden && !sayac) kare = requestAnimationFrame(adim);
+    p.classList.toggle("sf-caliyor", istek);
     oyn.setAttribute("aria-label", istek ? p.dataset.durdur : p.dataset.oynat);
   }
   function sayimBitir() { clearInterval(sayac); sayac = 0; geri.textContent = ""; }
   function degistir() {
     if (istek) { istek = false; sayimBitir(); }
-    else { if (w >= N) w = 0; istek = true; ciz(); }
+    else { if (w >= N) { w = 0; sure = 0; } istek = true; ciz(); }
     durum();
   }
   oyn.addEventListener("click", degistir);
-  ekran.addEventListener("click", function () { if (!String(window.getSelection())) degistir(); });
-  [].forEach.call(hizDug, function (d) {
+  serit.addEventListener("click", degistir);
+  [].forEach.call(p.querySelectorAll("[data-hizla]"), function (d) {
     d.addEventListener("click", function () {
-      hiz = Math.max(60, Math.min(260, hiz + +d.dataset.hizla));
+      hiz = Math.max(enAz, Math.min(enCok, hiz + +d.dataset.hizla));
       hizYazi.textContent = hiz;
-      ciz();
+      ibre.style.left = (hiz - enAz) / (enCok - enAz) * 100 + "%";
     });
   });
   document.addEventListener("visibilitychange", durum);
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (g) { gorunur = g[g.length - 1].intersectionRatio > .25; durum(); }, { threshold: [0, .25, .5] }).observe(ekran);
+    new IntersectionObserver(function (g) { gorunur = g[g.length - 1].isIntersecting; durum(); }, { threshold: .25 }).observe(serit);
   }
-  var en = 0, boy = 0;
-  new ResizeObserver(function () {
-    if (ekran.clientWidth === en && ekran.clientHeight === boy) return;
-    en = ekran.clientWidth; boy = ekran.clientHeight; olc();
-  }).observe(ekran);
 
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
-    p.classList.add("hazir");
+    p.classList.add("sf-hazir");
     olc();
+    new ResizeObserver(olc).observe(serit);
     /* uygulamadaki gibi kısa bir geri sayım */
     var n = 3;
     geri.textContent = n;

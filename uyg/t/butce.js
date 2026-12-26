@@ -16,8 +16,9 @@
       tam.textContent = "₺" + a; kurus.textContent = b;
     };
     const bekle = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    tekrar.hidden = false;   // yeri baştan ayrılsın, widget boyu oynamasın
     const oynat = async () => {
-      tekrar.hidden = true;
+      tekrar.style.visibility = "hidden";
       yazi.textContent = ""; yaz(once); satir.classList.add("gizli"); satir.classList.remove("isik"); g.classList.add("bos");
       await bekle(900);
       g.classList.add("yaziliyor");
@@ -39,7 +40,7 @@
       g.classList.remove("sayiyor");
       await bekle(600);
       satir.classList.remove("isik");
-      tekrar.hidden = false;
+      tekrar.style.visibility = "";
     };
     tekrar.addEventListener("click", oynat);
     oynat();
@@ -68,11 +69,11 @@
         });
         const gizli = c.dataset.grup === "0";   // yalnız aramada görünen araçlar
         c.hidden = !sayi || (gizli && !q);
-        c.querySelector("h4").hidden = false;
         if (!c.hidden) toplamBulunan += sayi;
       });
       bos.textContent = q && !toplamBulunan ? d.dataset.bos.replace("{q}", girdi.value.trim()) : "";
       ipucu.hidden = !!q;
+      d.classList.toggle("arama", !!q);
       cipler.forEach((c) => c.setAttribute("aria-pressed", String(k(c.dataset.sorgu) === q)));
     };
     girdi.addEventListener("input", suz);
@@ -82,8 +83,9 @@
   }
 
   // ---------- galeri okları ----------
-  const serit = document.querySelector(".t-butce .bt-galeri");
-  document.querySelectorAll(".t-butce [data-kay]").forEach((b) => b.addEventListener("click", () => {
-    serit.scrollBy({ left: +b.dataset.kay * 272 * Math.max(1, Math.floor(serit.clientWidth / 272) - 1), behavior: azHareket ? "auto" : "smooth" });
+  const serit = document.querySelector(".bt-galeri");
+  document.querySelectorAll("[data-kay]").forEach((b) => b.addEventListener("click", () => {
+    const adim = serit.children[1].offsetLeft - serit.children[0].offsetLeft;
+    serit.scrollBy({ left: +b.dataset.kay * adim * Math.max(1, Math.floor(serit.clientWidth / adim) - 1), behavior: azHareket ? "auto" : "smooth" });
   }));
 })();

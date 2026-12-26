@@ -1,51 +1,47 @@
-// İnancım "Gökyüzü": güneş kaydırmayla ufuk yayında doğudan batıya gider; gece bölümünde batar, yerini yıldızlara bırakır.
-// Gökyüzünün kendisi düz CSS geçişidir; burada yalnız güneşin yeri (transform) ve şeridin vakti değişir.
+// İnancım "Gün yayı". Yalnız cihaz saati kullanılır: konum istenmez, sunucuya hiçbir şey gitmez.
 (function () {
-  var serit = document.querySelector(".gk-serit");
-  if (!serit) return;
-  var yay = serit.querySelector(".gk-yay"), gunes = serit.querySelector(".gk-gunes");
-  var vakitler = [].slice.call(document.querySelectorAll("main .gk-vakit"));
-  var gece = document.querySelector("main .gk-gece");
-  var alt = document.querySelector(".gk-alt");
   var sakin = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var bekliyor = false, simdiki = "";
 
-  function ciz() {
-    bekliyor = false;
-    var h = serit.offsetHeight, y = window.scrollY;
-    // şeridin hemen altındaki bölüm, günün vakti
-    var vakit = "safak";
-    vakitler.forEach(function (v) { if (v.getBoundingClientRect().top <= h + 40) vakit = v.getAttribute("data-vakit"); });
-    if (alt && alt.getBoundingClientRect().top <= h + 40) vakit = "gece";
-    if (vakit !== simdiki) { simdiki = vakit; serit.setAttribute("data-vakit", vakit); }
-    if (sakin.matches) { gunes.style.transform = ""; serit.classList.remove("gk-gider"); return; }
-    serit.classList.add("gk-gider");
-    var batis = gece.getBoundingClientRect().top + y - window.innerHeight * .4;
-    var p = Math.min(1, Math.max(0, y / Math.max(1, batis)));
-    var t = .06 + p * .9;
-    // yay: iki kübik Bézier (SVG yolu ile aynı noktalar)
-    var u = t < .5 ? t * 2 : (t - .5) * 2, k = 1 - u, x, yy;
-    if (t < .5) {
-      x = 3 * k * u * u * 224 + u * u * u * 500;
-      yy = k * k * k * 100 + 3 * k * k * u * 45;
-    } else {
-      x = k * k * k * 500 + 3 * k * k * u * 776 + 3 * k * u * u * 1000 + u * u * u * 1000;
-      yy = 3 * k * u * u * 45 + u * u * u * 100;
-    }
-    gunes.style.transform = "translate3d(" + (x / 1000 * yay.offsetWidth).toFixed(1) + "px," + (yy / 100 * yay.offsetHeight).toFixed(1) + "px,0)";
+  // 1) güneş (gece ay) yayın üstünde; giriş zemini o evrenin rengini alır
+  var giris = document.querySelector(".ik-giris"), gunes = document.querySelector(".ik-gunes");
+  function vakit() {
+    var d = new Date(), s = d.getHours() + d.getMinutes() / 60;
+    var evre = s >= 5 && s < 8 ? "safak" : s >= 8 && s < 17 ? "gunduz" : s >= 17 && s < 20 ? "batim" : "gece";
+    var t = evre === "gece" ? ((s - 20 + 24) % 24) / 9 : (s - 5) / 15;   // yay üzerindeki yer, 0 doğu ufku, 1 batı ufku
+    var a = Math.PI * (.04 + .92 * Math.min(1, Math.max(0, t)));
+    giris.setAttribute("data-evre", evre);
+    gunes.style.left = (50 - 50 * Math.cos(a)).toFixed(2) + "%";
+    gunes.style.top = (100 - 100 * Math.sin(a)).toFixed(2) + "%";
   }
-  function iste() { if (!bekliyor) { bekliyor = true; requestAnimationFrame(ciz); } }
-  addEventListener("scroll", iste, { passive: true });
-  addEventListener("resize", iste);
-  if (sakin.addEventListener) sakin.addEventListener("change", iste);
-  ciz();
+  if (giris && gunes) { vakit(); setInterval(vakit, 60000); }
 
-  // ekran şeridi düğmeleri
-  var galeri = document.querySelector(".gk-galeri");
-  [].forEach.call(document.querySelectorAll("[data-kay]"), function (d) {
-    d.addEventListener("click", function () {
-      var f = galeri.querySelector("figure");
-      galeri.scrollBy({ left: Number(d.getAttribute("data-kay")) * (f.offsetWidth + 28) * 2, behavior: sakin.matches ? "auto" : "smooth" });
+  // 2) sayaç: karta dokundukça sayı artar, boncuk halkası dolar
+  var kart = document.querySelector(".ik-sayac");
+  if (kart) {
+    var say = kart.querySelector(".ik-say"), cikti = kart.querySelector("output");
+    var boncuk = kart.querySelectorAll("circle"), n = 0;
+    var ciz = function () {
+      var dolu = n ? (n - 1) % boncuk.length + 1 : 0;
+      cikti.textContent = n;
+      for (var i = 0; i < boncuk.length; i++) boncuk[i].classList.toggle("dolu", i < dolu);
+    };
+    say.addEventListener("click", function () {
+      n++; ciz();
+      if (navigator.vibrate) navigator.vibrate(12);
     });
-  });
+    kart.querySelector(".ik-sifirla").addEventListener("click", function () { n = 0; ciz(); });
+    kart.hidden = false;
+  }
+
+  // 3) ekran şeridi düğmeleri
+  var galeri = document.querySelector(".ik-galeri"), oklar = document.querySelector(".ik-oklar");
+  if (galeri && oklar) {
+    oklar.hidden = false;
+    [].forEach.call(oklar.querySelectorAll("[data-kay]"), function (d) {
+      d.addEventListener("click", function () {
+        var f = galeri.querySelector("figure");
+        galeri.scrollBy({ left: Number(d.getAttribute("data-kay")) * (f.offsetWidth + 28) * (innerWidth < 700 ? 1 : 2), behavior: sakin.matches ? "auto" : "smooth" });
+      });
+    });
+  }
 })();

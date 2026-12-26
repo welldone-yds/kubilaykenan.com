@@ -1,43 +1,49 @@
-/* Çay Molası: kaydırma konumu = bir odağın ilerleyişi. Bardak demlenir, süre 25:00'dan 00:00'a iner,
-   sonda buhar tüter ve şekerler dizilir. Betik yoksa ya da hareket azsa bardak dolu ve demli kalır. */
+/* Çay Molası: tepsideki canlı bardak. "Başlat" bir odağı birkaç saniyede akıtır: çay yükselir ve koyulaşır, sayaç iner,
+   bitince buhar tüter ve tabağa bir kesme şeker düşer. Dinlenirken, betik yoksa ya da hareket azsa bardak dolu ve koyu demli durur. */
 (function () {
-  var kok = document.documentElement;
-  var ocak = document.querySelector(".ocak"), zaman = document.querySelector(".zaman");
-  if (!ocak || !zaman || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var govde = document.body, tezgah = ocak.querySelector(".tezgah"), gosterge = document.querySelector(".gosterge");
-  var demli = document.querySelector(".demli");
-  var caylar = document.querySelectorAll(".tezgah .cay, .gosterge .cay"), yuzeyler = document.querySelectorAll(".tezgah .yuzey, .gosterge .yuzey");
-  var dk = +zaman.dataset.dk || 25, etiket = zaman.querySelector("span"), sayi = zaman.querySelector("b");
-  var kucukSayi = gosterge.querySelector("b"), bekliyor = false;
-  kok.classList.add("akar");
+  var t = document.querySelector(".cm-tepsi");
+  if (!t || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var bul = function (s) { return t.querySelector(s); };
+  var cay = bul(".cm-cay"), yuzey = bul(".cm-yuzey"), sure = bul(".cm-sure"), evre = bul(".cm-evre");
+  var basla = bul(".cm-basla"), sifirla = bul(".cm-sifirla"), kupler = t.querySelectorAll(".cm-kup");
+  var v = t.dataset, dk = +v.dk, toplam = +v.sn * 1000;
+  var gecen = 0, son = 0, akiyor = false, seker = 0;
+  var ACIK = [240, 158, 48], KOYU = [158, 28, 16];
 
-  function karistir(a, b, t) {
-    return "rgb(" + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(",") + ")";
-  }
   function ciz() {
-    bekliyor = false;
-    /* 0: sayfanın başı; 1: bardak sütununun sonu ekranın altına geldiğinde */
-    var yol = Math.max(1, ocak.getBoundingClientRect().bottom + scrollY - innerHeight);
-    var p = Math.min(1, Math.max(0, scrollY / yol));
-    var bitti = p > 0.985;
-    /* seviye: iç taban 592, dolu çizgi 206 */
-    var y = 520 - (520 - 206) * p;
-    var d = Math.pow(p, 0.8);
-    var renk = karistir([240, 166, 52], [154, 29, 16], d);
-    var ust = karistir([250, 200, 98], [194, 69, 42], d);
-    caylar.forEach(function (c) { c.setAttribute("y", y); c.setAttribute("fill", renk); });
-    yuzeyler.forEach(function (c) { c.setAttribute("y", y); c.setAttribute("fill", ust); });
-    var sn = Math.round(dk * 60 * (1 - p));
-    if (bitti) sn = 0;
-    var yazi = ("0" + Math.floor(sn / 60)).slice(-2) + ":" + ("0" + (sn % 60)).slice(-2);
-    sayi.textContent = kucukSayi.textContent = yazi;
-    etiket.textContent = bitti ? zaman.dataset.mola : zaman.dataset.odak;
-    govde.classList.toggle("demlendi", bitti);
-    /* küçük gösterge: yalnız büyük bardak ekran dışındayken (telefon) */
-    gosterge.classList.toggle("acik", tezgah.getBoundingClientRect().bottom < 120 && demli.getBoundingClientRect().top > innerHeight);
+    var p = Math.min(1, gecen / toplam);
+    var dem = gecen === 0 && !akiyor ? 1 : p;   /* dinlenirken bardak dolu ve koyu */
+    var y = 592 - 396 * (0.4 + 0.56 * dem);
+    cay.setAttribute("y", y);
+    yuzey.setAttribute("y", y);
+    cay.setAttribute("fill", "rgb(" + ACIK.map(function (a, i) { return Math.round(a + (KOYU[i] - a) * dem); }).join(",") + ")");
+    var sn = Math.ceil(dk * 60 * (1 - p));
+    sure.textContent = ("0" + Math.floor(sn / 60)).slice(-2) + ":" + ("0" + (sn % 60)).slice(-2);
   }
-  function iste() { if (!bekliyor) { bekliyor = true; requestAnimationFrame(ciz); } }
-  addEventListener("scroll", iste, { passive: true });
-  addEventListener("resize", iste);
+  function yaz() {
+    var bitti = gecen >= toplam;
+    basla.textContent = akiyor ? v.duraklat : gecen > 0 && !bitti ? v.devam : v.baslat;
+    var ad = bitti ? v.mola : v.odak;
+    if (evre.textContent !== ad) evre.textContent = ad;
+    t.classList.toggle("cm-bitti", bitti);
+    kupler.forEach(function (k, i) { k.classList.toggle("cm-var", i < seker); });
+  }
+  function adim(an) {
+    if (!akiyor) return;
+    gecen += Math.min(100, an - son);
+    son = an;
+    if (gecen >= toplam) { gecen = toplam; akiyor = false; seker++; }
+    ciz();
+    if (akiyor) requestAnimationFrame(adim); else yaz();
+  }
+  basla.addEventListener("click", function () {
+    if (gecen >= toplam) { gecen = 0; if (seker >= kupler.length) seker = 0; }
+    akiyor = !akiyor;
+    yaz();
+    if (akiyor) { son = performance.now(); requestAnimationFrame(adim); }
+  });
+  sifirla.addEventListener("click", function () { akiyor = false; gecen = 0; seker = 0; ciz(); yaz(); });
+  t.querySelectorAll("[hidden]").forEach(function (x) { x.hidden = false; });
   ciz();
+  yaz();
 })();
