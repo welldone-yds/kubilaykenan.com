@@ -738,6 +738,23 @@
   $("#yardim-ac")?.addEventListener("click", () => { $("#yardim").hidden = false; });
   $("#yardim").addEventListener("click", e => { if (e.target === e.currentTarget || e.target.closest(".kapat")) $("#yardim").hidden = true; });
 
+  // Hedefin üstündeki kutular (piyasa, hava, deprem) kayma sürerken dolarsa yer değişir: en çok 4 sn hedefe yeniden gidilir,
+  // okur sayfaya dokunduğu anda bırakılır.
+  const kayGit = bul => {
+    const git = () => bul()?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    kayGit.birak?.();
+    git();
+    if (!("ResizeObserver" in window)) return;
+    const son = new AbortController();
+    let ilk = true;
+    const g = new ResizeObserver(() => { if (ilk) ilk = false; else git(); });
+    g.observe($("#ana"));
+    const z = setTimeout(() => son.abort(), 4000);
+    son.signal.addEventListener("abort", () => { g.disconnect(); clearTimeout(z); });
+    for (const t of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(t, () => son.abort(), { passive: true, signal: son.signal });
+    kayGit.birak = () => son.abort();
+  };
+
   /* ---------- telefonda alt sekme çubuğu (Habertürk düzeni) ---------- */
   const altSekme = () => {
     for (const b of $$("#alt-sekme [data-git]")) {
@@ -752,8 +769,7 @@
     else if (g === "akis") gorunumSec("akis");
     else if (g === "kaynak") {
       if (durum.gorunum !== "kart" || durum.ara) gorunumSec("kart");
-      const hedef = $(".kaynak-serit-alan") || $("#icerik");
-      hedef.scrollIntoView({ behavior: "smooth", block: "start" });
+      kayGit(() => $(".kaynak-serit-alan") || $("#icerik"));
     }
     else if (g === "kayitli") kayitliAc();
     else if (g === "ara") { window.scrollTo({ top: 0 }); $("#ara").focus(); }
@@ -1237,7 +1253,7 @@
   let deprem = null, TR = null, depremHata = false;
   const haritaGetir = async () => {
     if (TR) return TR;
-    const v = await (await fetch("turkiye.json?v=17")).json();
+    const v = await (await fetch("turkiye.json?v=18")).json();
     v.iller = v.iller.map(([ad, halkalar]) => ({ ad, halka: halkalar.map(h => {
       const l = [[h[0], h[1]]];
       for (let i = 2; i < h.length; i += 2) l.push([l[l.length - 1][0] + h[i], l[l.length - 1][1] + h[i + 1]]);
