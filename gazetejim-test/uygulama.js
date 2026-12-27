@@ -20,7 +20,7 @@
      as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022. Permission to use, copy,
      modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above
      copyright notice and this permission notice appear in all copies. (02.12.2026: design yer işaretlerinden seçim) */
-  const IKON = {"gundem":"<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" />","akis":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />","kaynaklar":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />","ara":"<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />","kapat":"<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />","paylas":"<circle cx=\"18\" cy=\"5\" r=\"3\" /> <circle cx=\"6\" cy=\"12\" r=\"3\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\" /> <line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\" />","yildiz":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\" />","konum":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />","degistir":"<path d=\"M8 3 4 7l4 4\" /> <path d=\"M4 7h16\" /> <path d=\"m16 21 4-4-4-4\" /> <path d=\"M20 17H4\" />","menu":"<path d=\"M4 5h16\" /> <path d=\"M4 12h16\" /> <path d=\"M4 19h16\" />","dis-baglanti":"<path d=\"M15 3h6v6\" /> <path d=\"M10 14 21 3\" /> <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />","gazeteler":"<path d=\"M15 18h-5\" /> <path d=\"M18 14h-8\" /> <path d=\"M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2\" /> <rect width=\"8\" height=\"4\" x=\"10\" y=\"6\" rx=\"1\" />","internet":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\" /> <line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\" />","tv-radyo":"<path d=\"m17 2-5 5-5-5\" /> <rect width=\"20\" height=\"15\" x=\"2\" y=\"7\" rx=\"2\" />","dergiler":"<path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\" />","dunya":"<path d=\"M21.54 15H17a2 2 0 0 0-2 2v4.54\" /> <path d=\"M7 3.34V5a3 3 0 0 0 3 3 2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17\" /> <path d=\"M11 21.95V18a2 2 0 0 0-2-2 2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05\" /> <circle cx=\"12\" cy=\"12\" r=\"10\" />","yerel":"<path d=\"M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 01-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0112 0\" /> <path d=\"M4.474 15h-.197a1 1 0 00-.969.753l-1.097 4.35a1.5 1.5 0 001.444 1.898L20.344 22a1.5 1.5 0 001.446-1.897l-1.098-4.35a1 1 0 00-.969-.753h-.197\" /> <circle cx=\"12\" cy=\"8\" r=\"2\" />","ekonomi":"<path d=\"M12 16v5\" /> <path d=\"M16 14.639V21\" /> <path d=\"M20 10.656V21\" /> <path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\" /> <path d=\"M4 18.463V21\" /> <path d=\"M8 14.656V21\" />","resmi":"<path d=\"M10 18v-7\" /> <path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\" /> <path d=\"M14 18v-7\" /> <path d=\"M18 18v-7\" /> <path d=\"M3 22h18\" /> <path d=\"M6 18v-7\" />","spor":"<path d=\"M11 7a16 16 20 0 1 10.98 4.362\" /> <path d=\"M12 12a13 13 0 0 1-8.66 5\" /> <path d=\"M16.83 13.634a16 16 0 0 1-9.267 7.328\" /> <path d=\"M20.66 17A13 13 0 0 0 12 12a13 13 0 0 1 0-10\" /> <path d=\"M8.17 15.366a16 16 0 0 1-1.713-11.69\" /> <circle cx=\"12\" cy=\"12\" r=\"10\" />","gunes":"<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />","ay":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />","parcali":"<path d=\"M12 2v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"M20 12h2\" /> <path d=\"m19.07 4.93-1.41 1.41\" /> <path d=\"M15.947 12.65a4 4 0 0 0-5.925-4.128\" /> <path d=\"M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6\" />","bulut":"<path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9\" />","sis":"<path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\" /> <path d=\"M16 17H7\" /> <path d=\"M17 21H9\" />","yagmur":"<path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\" /> <path d=\"M16 14v6\" /> <path d=\"M8 14v6\" /> <path d=\"M12 16v6\" />","kar":"<path d=\"m10 20-1.25-2.5L6 18\" /> <path d=\"M10 4 8.75 6.5 6 6\" /> <path d=\"m14 20 1.25-2.5L18 18\" /> <path d=\"m14 4 1.25 2.5L18 6\" /> <path d=\"m17 21-3-6h-4\" /> <path d=\"m17 3-3 6 1.5 3\" /> <path d=\"M2 12h6.5L10 9\" /> <path d=\"m20 10-1.5 2 1.5 2\" /> <path d=\"M22 12h-6.5L14 15\" /> <path d=\"m4 10 1.5 2L4 14\" /> <path d=\"m7 21 3-6-1.5-3\" /> <path d=\"m7 3 3 6h4\" />","firtina":"<path d=\"M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973\" /> <path d=\"m13 12-3 5h4l-3 5\" />","ruzgar":"<path d=\"M12.8 19.6A2 2 0 1 0 14 16H2\" /> <path d=\"M17.5 8a2.5 2.5 0 1 1 2 4H2\" /> <path d=\"M9.8 4.4A2 2 0 1 1 11 8H2\" />","nem":"<path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7\" />","gun-dogumu":"<path d=\"M12 3v6\" /> <path d=\"M16 17a4 4 0 00-8 0\" /> <path d=\"m19.07 9.93-1.41 1.41\" /> <path d=\"M2 17h2\" /> <path d=\"M20 17h2\" /> <path d=\"M22 21H2\" /> <path d=\"m4.93 9.93 1.41 1.41\" /> <path d=\"m9 6 3-3 3 3\" />","gun-batimi":"<path d=\"M12 9V3\" /> <path d=\"m15 6-3 3-3-3\" /> <path d=\"M16 17a4 4 0 00-8 0\" /> <path d=\"m19.07 9.93-1.41 1.41\" /> <path d=\"M2 17h2\" /> <path d=\"M20 17h2\" /> <path d=\"M22 21H2\" /> <path d=\"m4.93 9.93 1.41 1.41\" />","termometre":"<path d=\"M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0\" />","doviz":"<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> <path d=\"M6 12h.01M18 12h.01\" />","altin":"<path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\" /> <path d=\"M15 6h1v4\" /> <path d=\"m6.134 14.768.866-.5 2 3.464\" /> <circle cx=\"16\" cy=\"8\" r=\"6\" />","borsa":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"m19 9-5 5-4-4-3 3\" />","artis":"<path d=\"M16 7h6v6\" /> <path d=\"m22 7-8.5 8.5-5-5L2 17\" />","azalis":"<path d=\"M16 17h6v-6\" /> <path d=\"m22 17-8.5-8.5-5 5L2 7\" />"};
+  const IKON = {"gundem":"<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" />","akis":"<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6l4 2\" />","kaynaklar":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />","ara":"<path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" />","kapat":"<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />","paylas":"<circle cx=\"18\" cy=\"5\" r=\"3\" /> <circle cx=\"6\" cy=\"12\" r=\"3\" /> <circle cx=\"18\" cy=\"19\" r=\"3\" /> <line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\" /> <line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\" />","yildiz":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\" />","konum":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" />","degistir":"<path d=\"M8 3 4 7l4 4\" /> <path d=\"M4 7h16\" /> <path d=\"m16 21 4-4-4-4\" /> <path d=\"M20 17H4\" />","menu":"<path d=\"M4 5h16\" /> <path d=\"M4 12h16\" /> <path d=\"M4 19h16\" />","dis-baglanti":"<path d=\"M15 3h6v6\" /> <path d=\"M10 14 21 3\" /> <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />","gazeteler":"<path d=\"M15 18h-5\" /> <path d=\"M18 14h-8\" /> <path d=\"M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2\" /> <rect width=\"8\" height=\"4\" x=\"10\" y=\"6\" rx=\"1\" />","internet":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\" /> <line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\" /> <line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\" />","tv-radyo":"<path d=\"m17 2-5 5-5-5\" /> <rect width=\"20\" height=\"15\" x=\"2\" y=\"7\" rx=\"2\" />","dergiler":"<path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\" />","dunya":"<path d=\"M21.54 15H17a2 2 0 0 0-2 2v4.54\" /> <path d=\"M7 3.34V5a3 3 0 0 0 3 3 2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17\" /> <path d=\"M11 21.95V18a2 2 0 0 0-2-2 2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05\" /> <circle cx=\"12\" cy=\"12\" r=\"10\" />","yerel":"<path d=\"M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 01-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0112 0\" /> <path d=\"M4.474 15h-.197a1 1 0 00-.969.753l-1.097 4.35a1.5 1.5 0 001.444 1.898L20.344 22a1.5 1.5 0 001.446-1.897l-1.098-4.35a1 1 0 00-.969-.753h-.197\" /> <circle cx=\"12\" cy=\"8\" r=\"2\" />","ekonomi":"<path d=\"M12 16v5\" /> <path d=\"M16 14.639V21\" /> <path d=\"M20 10.656V21\" /> <path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\" /> <path d=\"M4 18.463V21\" /> <path d=\"M8 14.656V21\" />","resmi":"<path d=\"M10 18v-7\" /> <path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\" /> <path d=\"M14 18v-7\" /> <path d=\"M18 18v-7\" /> <path d=\"M3 22h18\" /> <path d=\"M6 18v-7\" />","spor":"<path d=\"M11 7a16 16 20 0 1 10.98 4.362\" /> <path d=\"M12 12a13 13 0 0 1-8.66 5\" /> <path d=\"M16.83 13.634a16 16 0 0 1-9.267 7.328\" /> <path d=\"M20.66 17A13 13 0 0 0 12 12a13 13 0 0 1 0-10\" /> <path d=\"M8.17 15.366a16 16 0 0 1-1.713-11.69\" /> <circle cx=\"12\" cy=\"12\" r=\"10\" />","gunes":"<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />","ay":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />","parcali":"<path d=\"M12 2v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"M20 12h2\" /> <path d=\"m19.07 4.93-1.41 1.41\" /> <path d=\"M15.947 12.65a4 4 0 0 0-5.925-4.128\" /> <path d=\"M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6\" />","bulut":"<path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9\" />","sis":"<path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\" /> <path d=\"M16 17H7\" /> <path d=\"M17 21H9\" />","yagmur":"<path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\" /> <path d=\"M16 14v6\" /> <path d=\"M8 14v6\" /> <path d=\"M12 16v6\" />","kar":"<path d=\"m10 20-1.25-2.5L6 18\" /> <path d=\"M10 4 8.75 6.5 6 6\" /> <path d=\"m14 20 1.25-2.5L18 18\" /> <path d=\"m14 4 1.25 2.5L18 6\" /> <path d=\"m17 21-3-6h-4\" /> <path d=\"m17 3-3 6 1.5 3\" /> <path d=\"M2 12h6.5L10 9\" /> <path d=\"m20 10-1.5 2 1.5 2\" /> <path d=\"M22 12h-6.5L14 15\" /> <path d=\"m4 10 1.5 2L4 14\" /> <path d=\"m7 21 3-6-1.5-3\" /> <path d=\"m7 3 3 6h4\" />","firtina":"<path d=\"M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973\" /> <path d=\"m13 12-3 5h4l-3 5\" />","ruzgar":"<path d=\"M12.8 19.6A2 2 0 1 0 14 16H2\" /> <path d=\"M17.5 8a2.5 2.5 0 1 1 2 4H2\" /> <path d=\"M9.8 4.4A2 2 0 1 1 11 8H2\" />","nem":"<path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7\" />","gun-dogumu":"<path d=\"M12 3v6\" /> <path d=\"M16 17a4 4 0 00-8 0\" /> <path d=\"m19.07 9.93-1.41 1.41\" /> <path d=\"M2 17h2\" /> <path d=\"M20 17h2\" /> <path d=\"M22 21H2\" /> <path d=\"m4.93 9.93 1.41 1.41\" /> <path d=\"m9 6 3-3 3 3\" />","gun-batimi":"<path d=\"M12 9V3\" /> <path d=\"m15 6-3 3-3-3\" /> <path d=\"M16 17a4 4 0 00-8 0\" /> <path d=\"m19.07 9.93-1.41 1.41\" /> <path d=\"M2 17h2\" /> <path d=\"M20 17h2\" /> <path d=\"M22 21H2\" /> <path d=\"m4.93 9.93 1.41 1.41\" />","termometre":"<path d=\"M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0\" />","doviz":"<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> <path d=\"M6 12h.01M18 12h.01\" />","altin":"<path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\" /> <path d=\"M15 6h1v4\" /> <path d=\"m6.134 14.768.866-.5 2 3.464\" /> <circle cx=\"16\" cy=\"8\" r=\"6\" />","borsa":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /> <path d=\"m19 9-5 5-4-4-3 3\" />","artis":"<path d=\"M16 7h6v6\" /> <path d=\"m22 7-8.5 8.5-5-5L2 17\" />","azalis":"<path d=\"M16 17h6v-6\" /> <path d=\"m22 17-8.5-8.5-5 5L2 7\" />","kaydet":"<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\" />","deprem":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />","geri":"<path d=\"m12 19-7-7 7-7\" /><path d=\"M19 12H5\" />"};
   const ikon = (ad, sinif = "ik") => { const t = document.createElement("template");
     t.innerHTML = '<svg class="' + sinif + '" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (IKON[ad] || "") + "</svg>";
     return t.content.firstChild; };
@@ -47,8 +47,7 @@
   const YENI = 45 * 60;
   const yeniMi45 = t => t && Date.now() / 1000 - t < YENI;
   const alanAdi = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (_) { return ""; } };
-  const kucuk = s => s.toLocaleLowerCase("tr").replace(/[ıİ]/g, "i").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ü/g, "u")
-    .replace(/ö/g, "o").replace(/ç/g, "c").normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const { kucuk, BOLGELER, ilBolge } = GJ;
   const katRenk = kat => "--kat: var(--k-" + kat + ")";
   const dis = { target: "_blank", rel: "noopener" };
 
@@ -63,17 +62,6 @@
     kars: oku("kars", null) };
 
   /* 81 il → coğrafi bölge (Yerel Basın süzgeci) */
-  const BOLGELER = {
-    "Marmara": "Balıkesir Bilecik Bursa Çanakkale Edirne İstanbul Kırklareli Kocaeli Sakarya Tekirdağ Yalova",
-    "Ege": "Afyonkarahisar Aydın Denizli İzmir Kütahya Manisa Muğla Uşak",
-    "Akdeniz": "Adana Antalya Burdur Hatay Isparta Kahramanmaraş Mersin Osmaniye",
-    "İç Anadolu": "Aksaray Ankara Çankırı Eskişehir Karaman Kayseri Kırıkkale Kırşehir Konya Nevşehir Niğde Sivas Yozgat",
-    "Karadeniz": "Amasya Artvin Bartın Bayburt Bolu Çorum Düzce Giresun Gümüşhane Karabük Kastamonu Ordu Rize Samsun Sinop Tokat Trabzon Zonguldak",
-    "Doğu Anadolu": "Ağrı Ardahan Bingöl Bitlis Elazığ Erzincan Erzurum Hakkari Iğdır Kars Malatya Muş Tunceli Van",
-    "Güneydoğu": "Adıyaman Batman Diyarbakır Gaziantep Kilis Mardin Siirt Şanlıurfa Şırnak"
-  };
-  const ilBolge = {};
-  for (const [b, l] of Object.entries(BOLGELER)) for (const il of l.split(" ")) ilBolge[il] = b;
   const trSira = (a, b) => a.localeCompare(b, "tr");
 
   /* ---------- saat ---------- */
@@ -84,7 +72,7 @@
   };
   saatYaz();
   for (const [sec, ad] of [['#alt-sekme [data-git="one"]', "gundem"], ['#alt-sekme [data-git="akis"]', "akis"], ['#alt-sekme [data-git="kaynak"]', "kaynaklar"],
-    ['#alt-sekme [data-git="ara"]', "ara"], ["#cekmece-kapat", "kapat"], [".ara", "ara"]]) {
+    ['#alt-sekme [data-git="ara"]', "ara"], ["#cekmece-kapat", "kapat"], ["#cekmece-geri", "geri"], ['#alt-sekme [data-git="kayitli"]', "kaydet"], ["#kayit-cip", "kaydet"], [".ara", "ara"]]) {
     const b = $(sec); if (!b) continue;
     const eski = b.querySelector("svg"); if (eski) eski.replaceWith(ikon(ad));
   }
@@ -99,7 +87,7 @@
   const duyur = (metin, dugme, is) => {
     const k = $("#duyuru");
     k.textContent = "";
-    k.append(el("span", {}, metin), dugme ? el("button", { type: "button", onclick: () => { k.hidden = true; is(); } }, dugme) : null);
+    k.append(...[el("span", {}, metin), dugme && el("button", { type: "button", onclick: () => { k.hidden = true; is(); } }, dugme)].filter(Boolean));
     k.hidden = false;
     clearTimeout(duyuruZam);
     if (!dugme) duyuruZam = setTimeout(() => { k.hidden = true; }, 2600);
@@ -136,6 +124,8 @@
   /* ---------- yardımcılar ---------- */
   const kaynaklar = () => V.kategoriler.flatMap(k => k.kaynaklar.map(s => ({ ...s, kat: k.id, katAd: k.ad })));
   const manset = id => (V.haber[id] || []);
+  /* akışı bir haftadır yenilenmeyen kaynak: kartında yazar, listede güncel olanların arkasına geçer */
+  const bayatMi = id => { const l = manset(id), t = Math.max(0, ...l.map(h => h.t || 0)); return !!t && Date.now() / 1000 - t > 7 * 86400; };
   const tumManset = () => kaynaklar().flatMap(k => manset(k.id).map(h => ({ ...h, k })));
 
   /* bağlantı: okundu kalıcı (son 1500 adres) */
@@ -164,6 +154,31 @@
     return b;
   };
 
+  /* sonra oku: yalnız bu cihazda (localStorage) durur, en çok 200 haber */
+  let kayitli = oku("kayitli", []);
+  const kayitliMi = u => kayitli.some(x => x.u === u);
+  const kayitSayisi = () => {
+    const n = kayitli.length;
+    for (const b of $$("[data-kayit-say]")) { b.textContent = n ? String(n) : ""; b.hidden = !n; }
+    $("#kayit-cip").hidden = !n;
+    $("#kayit-cip").setAttribute("aria-label", "Sonra oku listesi, " + n + " haber");
+  };
+  const kaydetDegis = h => {
+    const vardi = kayitliMi(h.u);
+    kayitli = vardi ? kayitli.filter(x => x.u !== h.u)
+      : [{ u: h.u, b: h.b, g: h.g, t: h.t, kid: h.k.id, z: Math.floor(Date.now() / 1000) }, ...kayitli].slice(0, 200);
+    sakla("kayitli", kayitli);
+    for (const b of $$(".kaydet")) if (b.dataset.u === h.u) kaydetYaz(b, !vardi);
+    kayitSayisi();
+    if (!vardi) duyur("Sonra oku listesine eklendi");
+  };
+  const kaydetYaz = (b, on) => { b.setAttribute("aria-pressed", on); b.title = on ? "Listeden çıkar" : "Sonra oku"; };
+  const kaydetDugme = h => {
+    const b = el("button", { type: "button", class: "paylas kaydet", "data-u": h.u, "aria-label": "Sonra oku: " + h.b, onclick: () => kaydetDegis(h) }, ikon("kaydet"));
+    kaydetYaz(b, kayitliMi(h.u));
+    return b;
+  };
+
   const vurgula = metin => {
     if (!durum.ara) return metin;
     const i = kucuk(metin).indexOf(kucuk(durum.ara));
@@ -173,113 +188,56 @@
     return f;
   };
 
-  /* ---------- olay kümeleme ----------
-     Başlık → kelime kökleri (ilk 5 harf, Türkçe karakter düz). Çok yaygın (%4+) ve tekil kökler atılır.
-     Farklı kaynaktan iki başlık ≥3 ortak kök + Jaccard ≥0.3 ya da ≥2 ortak kök + Jaccard ≥0.5 ise aynı olay (birleşim-bul).
-     Son 36 saat; ≥2 farklı kaynak = küme. Puan: kaynak sayısı × tazelik. */
-  const DUR = new Set(("ve ile icin bir bu da de mi mu ne gibi daha cok en son dakika olan oldu olarak sonra once kadar gore yeni ilk iki " +
-    "uc var yok her tum hem ama ise bile diye neden nasil kim hangi ya veya onu ona bunu buna sey aciklama acikladi etti eden yapti geldi gelen " +
-    "haber haberi video foto galeri izle iste turkiye bugun yarin dun").split(" "));
-  const kokler = s => kucuk(s).replace(/[^a-z0-9 ]+/g, " ").split(/\s+/)
-    .filter(w => w.length >= 3 && !DUR.has(w)).map(w => /^\d+$/.test(w) ? w : w.slice(0, 5));
+  /* ---------- olaylar ---------- (kümeleme kuralları: kumele.js)
+     Veri derlenirken Mac son 24 saatin tamamını kümeler ve V.olay'a yazar; o yoksa (derlemede node bulunamadıysa) burada hesaplanır. */
   const kumele = () => {
-    const sinir = V.guncel - 36 * 3600, gor = new Set(), H = [];
-    for (const h of tumManset()) {
-      if (!h.t || h.t < sinir) continue;
-      const anahtar = h.k.id + "|" + kucuk(h.b);
-      if (gor.has(anahtar) || gor.has(h.u)) continue;
-      gor.add(anahtar); gor.add(h.u);
-      H.push({ ...h, s: new Set(kokler(h.b)) });
-    }
-    const df = new Map();
-    for (const h of H) for (const w of h.s) df.set(w, (df.get(w) || 0) + 1);
-    const maks = Math.max(6, H.length * 0.04);
-    for (const h of H) h.s = new Set([...h.s].filter(w => df.get(w) >= 2 && df.get(w) <= maks));
-    const ust = H.map((_, i) => i);
-    const bul = i => ust[i] === i ? i : (ust[i] = bul(ust[i]));
-    const dizin = new Map();
-    H.forEach((h, i) => { for (const w of h.s) (dizin.get(w) || dizin.set(w, []).get(w)).push(i); });
-    for (let i = 0; i < H.length; i++) {
-      const say = new Map();
-      for (const w of H[i].s) for (const j of dizin.get(w)) if (j > i && H[j].k.id !== H[i].k.id) say.set(j, (say.get(j) || 0) + 1);
-      for (const [j, c] of say) {
-        const jac = c / (H[i].s.size + H[j].s.size - c);
-        if ((c >= 3 && jac >= 0.3) || (c >= 2 && jac >= 0.5)) ust[bul(j)] = bul(i);
-      }
-    }
-    const gruplar = new Map();
-    H.forEach((h, i) => { const r = bul(i); (gruplar.get(r) || gruplar.set(r, []).get(r)).push(h); });
-    const simdi = Date.now() / 1000;
-    K = [...gruplar.values()].map(l => {
-      // Yalnız tarih veren akışlar (saat tam 00.00 UTC: Haber61, Nature) "ilk yazan" görünmesin: saati kümenin ortancasına çekilir.
-      const kesin = l.filter(h => h.t % 86400 !== 0).map(h => h.t).sort((a, b) => a - b);
-      if (kesin.length && kesin.length < l.length) l = l.map(h => h.t % 86400 === 0 ? { ...h, t: kesin[kesin.length >> 1], saatsiz: true } : h);
-      l.sort((a, b) => a.t - b.t || (a.saatsiz ? 1 : 0) - (b.saatsiz ? 1 : 0));
-      const kaynakSet = [...new Map(l.map(h => [h.k.id, h.k])).values()];
-      // temsilci başlık: kümenin köklerini en çok paylaşan, görselli olan öne
-      const frek = new Map(); for (const h of l) for (const w of h.s) frek.set(w, (frek.get(w) || 0) + 1);
-      const temsil = [...l].sort((a, b) => ([...b.s].reduce((t, w) => t + frek.get(w), 0) + (b.g ? 2 : 0) - b.b.length / 200)
-        - ([...a.s].reduce((t, w) => t + frek.get(w), 0) + (a.g ? 2 : 0) - a.b.length / 200))[0];
-      const son = l[l.length - 1].t;
-      return { l, kaynak: kaynakSet, n: kaynakSet.length, temsil, ilk: l[0], son, g: (temsil.g ? temsil : l.find(h => h.g) || {}).g,
-        puan: kaynakSet.length * Math.pow(0.5, (simdi - son) / (10 * 3600)) };
-    }).filter(k => k.n >= 2).sort((a, b) => b.puan - a.puan || b.n - a.n);
+    const l = GJ.duzListe(V);
+    K = GJ.kur(l, V.olay || GJ.grupla(l, V.guncel), Date.now() / 1000);
     kumeOf = new Map();
     K.forEach((k, i) => { k.id = i; for (const h of k.l) kumeOf.set(h.u, k); });
   };
-
-  /* ---------- gündem kelimeleri ---------- (son 24 saatte en çok farklı kaynağın kullandığı sözcükler) */
-  const KELIME_DISI = new Set(("icin olan oldu sonra once kadar gore yeni ilk daha cok son dakika acikladi aciklama geldi gelen etti eden " +
-    "yapti nasil neden hangi bugun yarin ocak subat mart nisan mayis haziran temmuz agustos eylul ekim kasim aralik pazartesi sali carsamba " +
-    "persembe cuma cumartesi pazar milyon milyar lira dolar euro yuzde turkiye turk buyuk kucuk ortaya cikti belli olu oldugu olacak " +
-    "olarak tarihi saat saati karar korkunc flas iste izle video galeri biri birlikte uzerine ettigi edilen yapildi yapilan icinde " +
-    "karsi sadece dikkat cekici uyari mesaji tepki tepkisi kritik ozel genel hakkinda yeniden boyle seyi sizin bizim kendi there with from " +
-    "that this have will what your after over into about says said yillik basladi hayatini kaybetti olay olayi sonucu son dakika artik " +
-    "neler edildi verdi aldi gun gunu yasindaki").split(" "));
-  const gundemKelimeleri = () => {
-    const sinir = V.guncel - 24 * 3600, say = new Map(), yazim = new Map();
-    for (const h of tumManset()) {
-      if (!h.t || h.t < sinir) continue;
-      const tek = new Set();
-      for (const w of h.b.split(/[^\p{L}\p{N}'’]+/u)) {
-        const temiz = w.replace(/['’].*$/, "");
-        const a = kucuk(temiz);
-        if (a.length < 4 || KELIME_DISI.has(a) || DUR.has(a) || /^\d+$/.test(a)) continue;
-        tek.add(a);
-        const bicim = temiz === temiz.toLocaleUpperCase("tr") ? temiz.charAt(0) + temiz.slice(1).toLocaleLowerCase("tr") : temiz;   // "ÜCRET" → "Ücret"
-        if (!yazim.has(a) || (/^\p{Lu}/u.test(bicim) && !/^\p{Lu}/u.test(yazim.get(a)))) yazim.set(a, bicim.charAt(0).toLocaleUpperCase("tr") + bicim.slice(1));
-      }
-      for (const a of tek) { const s = say.get(a) || say.set(a, new Set()).get(a); s.add(h.k.id); }
-    }
-    return [...say].map(([a, s]) => ({ a, ad: yazim.get(a), n: s.size })).filter(x => x.n >= 4)
-      .sort((x, y) => y.n - x.n).slice(0, 16);
+  /* gündem kelimeleri: son 24 saatte en çok farklı kaynağın kullandığı sözcükler (veriyle gelir, yoksa burada sayılır) */
+  const gundemKelimeleri = () => V.kelime ? V.kelime.map(([ad, n]) => ({ ad, n })) : GJ.gundemKelimeleri(GJ.duzListe(V), V.guncel);
+  /* son 24 saatin saat başına manşet sayısı → [{ bas, n }]. Akışta kaynak başına son 5–8 manşet durduğu için sayfadaki manşetlerden
+     sayılırsa sabah saatleri boş görünür; doğrusu veriyle gelir (V.saatlik). Veri saatinden sonraki saatler 0'dır. */
+  const saatler = () => {
+    const son = Math.floor(Date.now() / 3600000) * 3600, dilim = Array.from({ length: 24 }, (_, i) => ({ bas: son - (23 - i) * 3600, n: 0 }));
+    if (V.saatlik) { const [bas, ...say] = V.saatlik; for (const d of dilim) d.n = say[(d.bas - bas) / 3600] || 0; }
+    else for (const h of tumManset()) { const d = h.t && dilim[(Math.floor(h.t / 3600) * 3600 - dilim[0].bas) / 3600]; if (d) d.n++; }
+    return dilim;
   };
 
   /* ---------- 24 saat çizelgesi ---------- */
   const cizelge = () => {
-    const simdi = new Date(), dilim = [];
-    const basSaat = new Date(simdi); basSaat.setMinutes(0, 0, 0);
-    for (let i = 23; i >= 0; i--) dilim.push({ bas: basSaat.getTime() / 1000 - i * 3600, n: 0 });
-    let toplam = 0;
-    for (const h of tumManset()) {
-      if (!h.t) continue;
-      const d = dilim.find(x => h.t >= x.bas && h.t < x.bas + 3600);
-      if (d) { d.n++; toplam++; }
-    }
+    const dilim = saatler(), toplam = dilim.reduce((t, d) => t + d.n, 0);
     const tepe = Math.max(1, ...dilim.map(x => x.n));
     return el("div", { class: "cizelge kutu" },
-      el("div", { class: "kutu-ust" }, el("h2", {}, ikon("akis", "ik h2-ik"), "Son 24 saat"), el("span", { class: "kutu-not" }, toplam + " manşet")),
+      el("div", { class: "kutu-ust" }, el("h2", {}, ikon("akis", "ik h2-ik"), "Son 24 saat"), el("span", { class: "kutu-not" }, toplam.toLocaleString("tr-TR") + " manşet")),
       el("div", { class: "cubuklar", role: "img", "aria-label": "Son 24 saatte saat başına manşet sayısı" },
         dilim.map((x, i) => el("button", { type: "button", class: "cubuk" + (i === 23 ? " simdi" : ""), style: "--y:" + (x.n / tepe).toFixed(3),
           title: iki(new Date(x.bas * 1000).getHours()) + ".00 · " + x.n + " manşet",
-          onclick: () => akistaSaateGit(x.bas) }))),
+          onclick: () => saatAc(x.bas) }))),
       el("div", { class: "cubuk-etiket", "aria-hidden": "true" },
         [0, 6, 12, 18, 23].map(i => el("span", { style: "--x:" + (i / 23) }, i === 23 ? "şimdi" : iki(new Date(dilim[i].bas * 1000).getHours()) + ".00"))));
   };
-  const akistaSaateGit = bas => {
-    durum.gorunum = "akis"; durum.ara = ""; $("#ara").value = ""; durum.akisSinir = 2000; adresYaz(true); ciz();
-    const hedef = $$(".akis-satir").find(s => +s.dataset.t < bas + 3600);
-    if (hedef) { hedef.scrollIntoView({ behavior: "smooth", block: "center" }); hedef.classList.add("vurgu"); }
+  /* bir saatin dökümü: o saat en çok yazılan olaylar + manşetlerde duran tekil haberler */
+  const saatAc = bas => {
+    const d = saatler().find(x => x.bas === bas), ad = iki(new Date(bas * 1000).getHours());
+    if (!d) return;
+    const icinde = h => h.t >= bas && h.t < bas + 3600;
+    const olay = K.map(k => ({ k, n: k.l.filter(icinde).length, dogdu: icinde(k.ilk) })).filter(x => x.n).sort((a, b) => b.n - a.n || b.k.n - a.k.n);
+    const tek = tumManset().filter(h => icinde(h) && !kumeOf.has(h.u)).sort((a, b) => b.t - a.t);
+    cekmeceAc("Son 24 saat", ["saat", ad],
+      el("div", { class: "c-bilgi-ust" }, el("h2", {}, gunAdi(new Date(bas * 1000)) + " " + ad + ".00 – " + ad + ".59"),
+        el("p", {}, d.n.toLocaleString("tr-TR") + " manşet toplandı" + (olay.length ? " · " + olay.length + " olay yazıldı" : ""))),
+      olay.length ? el("div", { class: "sa-bolum" }, el("h3", {}, "Bu saatte en çok yazılanlar"),
+        el("ol", { class: "sa-olaylar" }, olay.slice(0, 12).map(({ k, n, dogdu }) => el("li", {}, el("button", { type: "button", onclick: () => kumeAc(k) },
+          el("b", {}, k.temsil.b),
+          el("span", {}, logoYigini(k.kaynak, 4), n + " manşet bu saatte · toplam " + k.n + " kaynak", dogdu ? el("em", {}, "İlk bu saatte") : null)))))) : null,
+      tek.length ? el("div", { class: "sa-bolum" }, el("h3", {}, "Tek kaynağın yazdıkları"),
+        el("ul", { class: "c-liste" }, tek.slice(0, 30).map(h => el("li", {}, el("div", {}, baglanti(h, "c-baslik", h.b),
+          el("div", { class: "c-satir-alt" }, logo(h.k, "logo mini"), el("b", {}, h.k.ad), zaman(h.t), el("span", { class: "c-isler" }, kaydetDugme(h)))))))) : null,
+      !olay.length && !tek.length ? el("p", { class: "c-bos" }, "Bu saatten manşetlerde duran haber yok.") : null);
   };
 
   /* ---------- son dakika şeridi ---------- */
@@ -361,11 +319,9 @@
   const nabizKutu = () => {
     const hepsi = tumManset().filter(h => h.t), simdi = Date.now() / 1000;
     const gece = new Date(); gece.setHours(0, 0, 0, 0);
-    const bugun = hepsi.filter(h => h.t >= gece.getTime() / 1000).length;
+    const dilim = saatler(), bugun = dilim.reduce((t, d) => t + (d.bas >= gece.getTime() / 1000 ? d.n : 0), 0);
     const sonSaat = hepsi.filter(h => simdi - h.t < 3600 && h.t <= simdi + 300).length;
-    const saatler = new Map();
-    for (const h of hepsi) { if (simdi - h.t > 86400 || h.t > simdi) continue; const b = Math.floor(h.t / 3600) * 3600; saatler.set(b, (saatler.get(b) || 0) + 1); }
-    const tepe = [...saatler].sort((a, b) => b[1] - a[1])[0];
+    const enCok = [...dilim].sort((a, b) => b.n - a.n)[0], tepe = enCok.n ? [enCok.bas, enCok.n] : null;
     let hiz = null;
     for (const k of K) {
       if (k.n < 5 || simdi - k.son > 86400) continue;
@@ -377,11 +333,11 @@
       el("b", { class: "nb-say", "data-say": say ? "" : null }, deger),
       el("span", { class: "nb-alt" }, altYazi, is ? el("span", { class: "nb-ok", "aria-hidden": "true" }, " →") : null));
     return el("div", { class: "nabiz-kutu", "aria-label": "Bugünün nabzı" },
-      hucre(String(bugun), "Bugün", "manşet toplandı", null, true),
+      hucre(bugun.toLocaleString("tr-TR"), "Bugün", "manşet toplandı", null, true),
       hucre(String(sonSaat), "Son 1 saat", "yeni manşet", () => gorunumSec("akis"), true),
       hucre(String(K.filter(k => k.n >= 3).length), "Ortak olay", "en az 3 kaynak yazdı", null, true),
       hiz ? hucre(sureYaz(hiz.s), "En hızlı yayılan", "sürede 5 kaynağa ulaştı", () => kumeAc(hiz.k)) : null,
-      tepe ? hucre(iki(new Date(tepe[0] * 1000).getHours()) + ".00", "En hareketli saat", tepe[1] + " manşet", () => akistaSaateGit(tepe[0])) : null,
+      tepe ? hucre(iki(new Date(tepe[0] * 1000).getHours()) + ".00", "En hareketli saat", tepe[1] + " manşet", () => saatAc(tepe[0])) : null,
       ["sol-ust", "sag-ust", "sol-alt", "sag-alt"].map(c => el("i", { class: "nb-arti " + c, "aria-hidden": "true" })));
   };
 
@@ -396,12 +352,13 @@
         el("span", {}, "İlk ", el("b", {}, k.ilk.k.ad), " · " + once(k.ilk.t))),
       kapsamCubuk(k)));
 
-  /* AA'nın "EN SON" sütunu gibi: en yeni 9 manşet, noktalı zaman çizgisi; aynı olay bir kez */
+  /* AA'nın "EN SON" sütunu gibi: en yeni 14 manşet (dar ekranda 9), noktalı zaman çizgisi; aynı olay bir kez */
   const enSon = () => {
-    const gor = new Set(), l = [];
+    const gor = new Set(), l = [], kez = new Map();
     for (const h of tumManset().filter(h => h.t && h.k.kat !== "resmi").sort((a, b) => b.t - a.t)) {
-      const k = kumeOf.get(h.u), a = k ? "k" + k.id : h.u;
-      if (gor.has(a)) continue; gor.add(a); l.push(h); if (l.length === 9) break;
+      const k = kumeOf.get(h.u), a = k ? "k" + k.id : h.u, n = kez.get(h.k.id) || 0;
+      if (gor.has(a) || n === 2) continue;                       // bir kaynak sütunu doldurmasın (NTV Spor aynı dakikada 9 haber geçiyor)
+      gor.add(a); kez.set(h.k.id, n + 1); l.push(h); if (l.length === 14) break;
     }
     return el("div", { class: "kutu en-son" },
       el("div", { class: "kutu-ust" }, el("h2", {}, el("span", { class: "nabiz-nokta", "aria-hidden": "true" }), "En son"),
@@ -415,8 +372,8 @@
   const sayacBaslat = kok => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     for (const b of kok.querySelectorAll(".olay-sayi b, .nb-say[data-say]")) {
-      const hedef = +b.textContent, bas = performance.now(), sure = 650;
-      const adim = t => { const x = Math.min(1, (t - bas) / sure), e = 1 - Math.pow(1 - x, 4); b.textContent = String(Math.round(hedef * e)); if (x < 1) requestAnimationFrame(adim); };
+      const hedef = +b.textContent.replace(/\./g, ""), bas = performance.now(), sure = 650;
+      const adim = t => { const x = Math.min(1, (t - bas) / sure), e = 1 - Math.pow(1 - x, 4); b.textContent = Math.round(hedef * e).toLocaleString("tr-TR"); if (x < 1) requestAnimationFrame(adim); };
       b.textContent = "0"; requestAnimationFrame(adim);
     }
   };
@@ -444,7 +401,8 @@
             el("div", { class: "kutu-ust" }, el("h2", {}, ikon("gundem", "ik h2-ik"), "Gündem kelimeleri"), el("span", { class: "kutu-not" }, "24 saat")),
             el("div", { class: "cipler" }, kelimeler.map(x => el("button", { type: "button", class: "kelime", style: "--g:" + Math.min(1, x.n / kelimeler[0].n).toFixed(2),
               onclick: () => aramaYap(x.ad) }, x.ad, el("span", {}, String(x.n)))))) : null,
-          cizelge())),
+          cizelge(),
+          el("div", { class: "kutu deprem-kutu", id: "kutu-deprem" }, el("p", { class: "c-bos" }, "Depremler yükleniyor…")))),
       el("div", { class: "gundem-bilgi" },
         el("div", { class: "kutu", id: "kutu-piyasa" }, el("p", { class: "c-bos" }, "Piyasalar yükleniyor…")),
         el("div", { class: "kutu", id: "kutu-hava" }, el("p", { class: "c-bos" }, "Hava durumu yükleniyor…"))));
@@ -474,7 +432,8 @@
         el("button", { type: "button", class: "kart-isim", onclick: () => kaynakAc(k) }, vurgula(k.ad)),
         el("div", { class: "kart-alt" },
           k.il ? el("span", { class: "cip il" }, k.il) : el("span", { class: "cip" }, k.katAd),
-          m.length && m[0].t ? zaman(m[0].t) : null)),
+          m.length && m[0].t ? zaman(m[0].t) : null,
+          bayatMi(k.id) ? el("span", { class: "cip eski-cip", title: "Bu kaynağın akışında bir haftadır yeni haber yok" }, "Yeni haber yok") : null)),
       yildizDugme(k));
 
     let govde, resimKutu = null;
@@ -486,7 +445,7 @@
       const [ilk, ...kalan] = m;
       if (ilk.g) resimKutu = el("a", { class: "kart-resim", href: ilk.u, ...dis, tabindex: "-1", "aria-hidden": "true", onclick: () => okuduIsaretle(ilk.u) }, resim(ilk.g, ""));
       govde = el("div", { class: "kart-govde" },
-        baglanti(ilk, "manset", yeniMi45(ilk.t) ? el("span", { class: "rozet" }, "Yeni") : null, vurgula(ilk.b)),
+        el("div", { class: "manset-satir" }, baglanti(ilk, "manset", yeniMi45(ilk.t) ? el("span", { class: "rozet" }, "Yeni") : null, vurgula(ilk.b)), kaydetDugme(ilk)),
         kumeRozeti(ilk),
         el("ul", { class: "diger" }, kalan.slice(0, 3).map(h => el("li", {},
           h.g ? resim(h.g, "kucuk-resim") : null,
@@ -505,45 +464,96 @@
     el("div", { class: "akis-govde" },
       baglanti(h, "akis-baslik", yeniMi45(h.t) ? el("span", { class: "rozet" }, "Yeni") : null, vurgula(h.b)),
       el("span", { class: "akis-kaynak" }, logo(h.k), el("b", {}, h.k.ad), el("span", { class: "cip" }, h.k.il || h.k.katAd), once(h.t),
-        ek ? el("button", { type: "button", class: "kume-rozet", onclick: () => kumeAc(ek) }, logoYigini(ek.kaynak.filter(x => x.id !== h.k.id), 3), "+" + (ek.n - 1) + " kaynak") : null)),
+        ek ? el("button", { type: "button", class: "kume-rozet", onclick: () => kumeAc(ek) }, logoYigini(ek.kaynak.filter(x => x.id !== h.k.id), 3), "+" + (ek.n - 1) + " kaynak") : null, kaydetDugme(h))),
     h.g ? el("a", { href: h.u, ...dis, tabindex: "-1", "aria-hidden": "true", class: "akis-resim-a" }, resim(h.g, "akis-resim")) : el("span"));
 
-  /* ---------- çekmece (olay / kaynak) ---------- */
-  let oncekiOdak = null;
-  const cekmeceAc = (baslik, ...icerik) => {
-    const c = $("#cekmece"), ic = $("#cekmece-ic");
+  /* ---------- çekmece (olay / kaynak / piyasa / hava / deprem / sonra oku) ----------
+     5. tur 27.12.2026: her çekmecenin adresi var (#olay=…, #kaynak=…, #pencere=…). Açmak geçmişe bir adım ekler;
+     geri tuşu çekmeceyi kapatır (iç içe açıldıysa öncekine döner), adres paylaşılınca aynı pencere açılır.
+     history.state.cekmece = bu adıma kadar kaç çekmece üst üste açıldı; Kapat hepsini birden geri alır. */
+  let oncekiOdak = null, cekmeceZam, pencere = null, adresten = false, bekleyen = null;
+  const arkaPlan = kapali => { for (const x of document.body.children) if (!["cekmece", "duyuru"].includes(x.id) && x.tagName !== "SCRIPT") x.inert = kapali; };
+  const cekmeceAc = (baslik, adres, ...icerik) => {
+    const c = $("#cekmece"), ic = $("#cekmece-ic"), acikti = document.body.classList.contains("cekmece-acik");
+    const ayni = acikti && pencere && pencere.join("=") === adres.join("=");
+    clearTimeout(cekmeceZam);
+    if (!acikti) oncekiOdak = document.activeElement;
     ic.textContent = "";
-    ic.append(...icerik);
+    ic.append(...icerik.filter(Boolean));
     $("#cekmece-baslik").textContent = baslik;
-    oncekiOdak = document.activeElement;
+    pencere = adres; bekleyen = null;
+    if (!adresten && !ayni) adresYaz(true, { cekmece: (history.state?.cekmece || 0) + 1 });
+    $("#cekmece-geri").hidden = !(history.state?.cekmece > 1);
     c.hidden = false;
     document.body.classList.add("cekmece-acik");
-    requestAnimationFrame(() => { c.classList.add("acik"); $("#cekmece-kapat").focus(); });
-    ic.scrollTop = 0;
+    arkaPlan(true);
+    requestAnimationFrame(() => { c.classList.add("acik"); if (!ayni) $("#cekmece-kapat").focus({ preventScroll: true }); });
+    if (!ayni) ic.scrollTop = 0;
   };
-  const cekmeceKapat = () => {
+  const cekmeceGizle = () => {   // yalnız ekrandan kaldırır, adrese dokunmaz
+    pencere = null;
+    if (!document.body.classList.contains("cekmece-acik")) return;
     const c = $("#cekmece");
-    if (c.hidden) return;
     c.classList.remove("acik");
     document.body.classList.remove("cekmece-acik");
-    setTimeout(() => { c.hidden = true; }, 220);
-    if (oncekiOdak && oncekiOdak.focus) oncekiOdak.focus();
+    arkaPlan(false);
+    clearTimeout(cekmeceZam);
+    cekmeceZam = setTimeout(() => { c.hidden = true; }, 280);
+    if (oncekiOdak?.isConnected) oncekiOdak.focus({ preventScroll: true });
   };
-  const paylas = async h => {
-    const veri = { title: h.b, text: h.b + " (" + h.k.ad + ")", url: h.u };
+  const cekmeceKapat = () => {
+    if (!pencere) return;
+    const adim = history.state?.cekmece;
+    cekmeceGizle();
+    if (adim) history.go(-adim); else adresYaz(false);
+  };
+  const PENCERELER = { piyasa: () => kur ? kurAc() : (bekleyen = "piyasa"), hava: () => hava ? havaAc() : (bekleyen = "hava"),
+    deprem: () => depremAc(), kayitli: () => kayitliAc() };
+  const pencereAc = () => {      // adres çubuğundaki pencereyi açar; yoksa açık olanı kaldırır
+    const p = new URLSearchParams(location.hash.slice(1)), tur = ["olay", "kaynak", "pencere", "saat"].find(t => p.has(t));
+    if (!tur) { bekleyen = null; return cekmeceGizle(); }
+    const d = p.get(tur);
+    const is = tur === "saat" ? (x => x && (() => saatAc(x.bas)))(saatler().find(x => new Date(x.bas * 1000).getHours() === +d)) : tur === "pencere" ? PENCERELER[d] : tur === "olay" ? (k => k && (() => kumeAc(k)))(olayBul(d)) : (k => k && (() => kaynakAc(k)))(kaynaklar().find(k => k.id === d));
+    if (is) { adresten = true; try { is(); } finally { adresten = false; } return; }
+    if (tur === "olay") duyur("Bu olay artık manşetlerde değil");
+    pencere = [tur, d]; cekmeceKapat();
+  };
+
+  /* olayın paylaşılabilir anahtarı: küme numarası her saat değişir, haber adresi değişmez. En uzun kalacak iki haberin özeti yazılır
+     (veri 24 saatlikse en yeniler, değilse RSS'te en geç düşecekler); ikisinden biri duruyorsa bağlantı olayı bulur. */
+  const ozet = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
+  const kalanOmur = h => {
+    if (V.olay) return h.t;
+    const l = manset(h.k.id), sira = l.findIndex(x => x.u === h.u), bas = l[0]?.t || 0, son = l[l.length - 1]?.t || 0;
+    return (l.length - sira) * (bas - son) / l.length;
+  };
+  const olayAnahtar = k => {
+    const l = [...k.l].sort((a, b) => kalanOmur(b) - kalanOmur(a));
+    return [l[0], l.find(h => h.k.id !== l[0].k.id)].filter(Boolean).map(h => ozet(h.u)).join(".");
+  };
+  const olayBul = anahtar => {
+    for (const a of anahtar.split(".")) { const k = K.find(k => k.l.some(h => ozet(h.u) === a)); if (k) return k; }
+    return null;
+  };
+
+  const paylasVeri = async veri => {
     try {
       if (navigator.share) await navigator.share(veri);
-      else { await navigator.clipboard.writeText(h.b + " " + h.u); duyur("Bağlantı kopyalandı"); }
+      else { await navigator.clipboard.writeText(veri.text + "\n" + veri.url); duyur("Bağlantı kopyalandı"); }
     } catch (_) {}
   };
+  const paylas = h => paylasVeri({ title: h.b, text: h.b + " (" + h.k.ad + ")", url: h.u });
+  const olayPaylas = k => paylasVeri({ title: k.temsil.b, text: k.temsil.b + " · " + k.n + " kaynak yazdı",
+    url: location.origin + location.pathname + "#olay=" + olayAnahtar(k) });
   const paylasDugme = h => { const b = el("button", { type: "button", class: "paylas", "aria-label": "Paylaş", title: "Paylaş", onclick: () => paylas(h) }); b.append(ikon("paylas")); return b; };
 
   const kumeAc = k => {
     const ilkSaat = k.ilk.t, sonSaat = k.l[k.l.length - 1].t;
-    cekmeceAc("Olay",
+    cekmeceAc("Olay", ["olay", olayAnahtar(k)],
       el("div", { class: "c-olay-ust", style: katRenk(k.temsil.k.kat) },
         k.g ? el("div", { class: "c-gorsel" }, resim(k.g, "")) : null,
-        el("p", { class: "c-sayi" }, el("b", {}, k.n + " kaynak"), " bu olayı yazdı"),
+        el("div", { class: "c-olay-satir" }, el("p", { class: "c-sayi" }, el("b", {}, k.n + " kaynak"), " bu olayı yazdı"),
+          el("button", { type: "button", class: "hap c-olay-paylas", onclick: () => olayPaylas(k) }, ikon("paylas"), "Olayı paylaş")),
         el("h2", {}, k.temsil.b),
         el("div", { class: "c-ozet" },
           el("div", {}, el("span", {}, "İlk yazan"), el("b", {}, k.ilk.k.ad), el("em", {}, saat(new Date(ilkSaat * 1000)))),
@@ -558,14 +568,14 @@
       el("ol", { class: "c-zaman" }, k.l.map((h, i) => el("li", { style: katRenk(h.k.kat) },
         el("span", { class: "c-nokta" + (i === 0 ? " ilk" : "") }),
         el("div", { class: "c-satir-ust" }, logo(h.k, "logo mini"), el("b", {}, h.k.ad), el("time", {}, h.saatsiz ? "saati belirsiz" : gunAdi(new Date(h.t * 1000)) === "Bugün" ? saat(new Date(h.t * 1000)) : once(h.t)),
-          i === 0 ? el("span", { class: "rozet ilk-rozet" }, "İlk") : null, paylasDugme(h)),
+          i === 0 ? el("span", { class: "rozet ilk-rozet" }, "İlk") : null, el("span", { class: "c-isler" }, kaydetDugme(h), paylasDugme(h))),
         baglanti(h, "c-baslik", h.b)))));
   };
   const sureYaz = s => s < 3600 ? Math.max(1, Math.round(s / 60)) + " dk" : s < 86400 ? (s / 3600).toFixed(s < 36000 ? 1 : 0).replace(".", ",") + " sa" : Math.round(s / 86400) + " gün";
 
   const kaynakAc = k => {
     const m = manset(k.id).map(h => ({ ...h, k }));
-    cekmeceAc(k.katAd,
+    cekmeceAc(k.katAd, ["kaynak", k.id],
       el("div", { class: "c-kaynak-ust", style: katRenk(k.kat) },
         logo(k, "logo buyuk-logo"),
         el("div", {}, el("h2", {}, k.ad), el("p", {}, k.il ? k.il + " · " : "", k.katAd, m[0]?.t ? " · son manşet " + once(m[0].t) : "")),
@@ -574,14 +584,32 @@
         el("a", { class: "git c-git", href: k.site, ...dis, style: katRenk(k.kat) }, alanAdi(k.site) + " sitesine git", ikon("dis-baglanti", "ik git-ik")),
         el("button", { type: "button", class: "hap c-kars", onclick: () => {
           const l = (durum.kars && durum.kars.length ? durum.kars : karsListe().map(x => x.id)).filter(id => id !== k.id);
-          durum.kars = [k.id, ...l].slice(0, 4); durum.gorunum = "karsilastir"; sakla("kars", durum.kars); cekmeceKapat(); adresYaz(true); ciz(); window.scrollTo({ top: 0 }); } },
+          durum.kars = [k.id, ...l].slice(0, 4); durum.gorunum = "karsilastir"; sakla("kars", durum.kars); cekmeceGizle(); adresYaz(true); ciz(); window.scrollTo({ top: 0 }); } },
           ikon("degistir", "ik"), "Karşılaştır")),
       m.length ? el("ul", { class: "c-liste" }, m.map(h => el("li", {},
         h.g ? el("a", { href: h.u, ...dis, tabindex: "-1", "aria-hidden": "true" }, resim(h.g, "c-kucuk")) : null,
         el("div", {}, baglanti(h, "c-baslik", h.b),
-          el("div", { class: "c-satir-alt" }, h.t ? zaman(h.t) : null, kumeRozeti(h), paylasDugme(h))))))
+          el("div", { class: "c-satir-alt" }, h.t ? zaman(h.t) : null, kumeRozeti(h), el("span", { class: "c-isler" }, kaydetDugme(h), paylasDugme(h)))))))
         : el("p", { class: "c-bos" }, k.rss ? "Şu an manşet alınamadı." : "Bu kaynak manşet yayımlamıyor; haberleri kendi sitesinde."));
   };
+  /* sonra oku listesi */
+  const kayitliAc = () => {
+    const kay = new Map(kaynaklar().map(k => [k.id, k]));
+    const l = kayitli.map(h => ({ ...h, k: kay.get(h.kid) || { id: h.kid, ad: alanAdi(h.u), kat: "gazeteler", site: h.u } }));
+    const okunmus = kayitli.filter(h => okunan.has(h.u)).length;
+    cekmeceAc("Sonra oku", ["pencere", "kayitli"],
+      el("div", { class: "c-bilgi-ust" }, el("h2", {}, "Sonra oku"),
+        el("p", {}, l.length ? l.length + " haber · liste yalnız bu cihazda durur" : "Liste yalnız bu cihazda durur")),
+      l.length ? el("ul", { class: "c-liste c-kayitli" }, l.map(h => el("li", {},
+        h.g ? el("a", { href: h.u, ...dis, tabindex: "-1", "aria-hidden": "true", onclick: () => okuduIsaretle(h.u) }, resim(h.g, "c-kucuk")) : null,
+        el("div", {}, baglanti(h, "c-baslik", h.b),
+          el("div", { class: "c-satir-alt" }, logo(h.k, "logo mini"), el("b", {}, h.k.ad), h.t ? zaman(h.t) : null, el("span", { class: "c-isler" }, kaydetDugme(h), paylasDugme(h)))))))
+        : el("p", { class: "c-bos c-kayit-bos" }, "Henüz kaydettiğin haber yok. Başlıkların yanındaki ", ikon("kaydet", "ik satir-ik"), " işaretine dokun, haber buraya gelsin."),
+      okunmus ? el("button", { type: "button", class: "hap", onclick: () => { kayitli = kayitli.filter(h => !okunan.has(h.u)); sakla("kayitli", kayitli); kayitSayisi();
+        for (const b of $$(".kaydet")) kaydetYaz(b, kayitliMi(b.dataset.u)); kayitliAc(); } }, "Okuduklarımı çıkar (" + okunmus + ")") : null);
+  };
+  $("#kayit-cip").addEventListener("click", kayitliAc);
+  $("#cekmece-geri").addEventListener("click", () => history.back());
   $("#cekmece-kapat").addEventListener("click", cekmeceKapat);
   $("#cekmece-perde").addEventListener("click", cekmeceKapat);
 
@@ -630,16 +658,21 @@
   }
 
   /* ---------- adres (#kat=spor&q=…&g=akis) ---------- */
-  const adresYaz = itme => {
+  const temelAdres = () => {     // çekmece dışındaki durum
     const p = new URLSearchParams();
     if (durum.kat !== "one") p.set("kat", durum.kat);
     if (durum.ara) p.set("q", durum.ara);
     if (durum.gorunum === "akis") p.set("g", "akis");
     if (durum.gorunum === "karsilastir") { p.set("g", "karsilastir"); p.set("k", ((durum.kars && durum.kars.length) ? durum.kars : karsListe().map(x => x.id)).join(",")); }
     if (durum.kat === "yerel" && durum.il) p.set("il", durum.il);
+    return p;
+  };
+  const adresYaz = (itme, bilgi = null) => {
+    const p = temelAdres();
+    if (pencere) p.set(...pencere);
     const yeni = p.toString() ? "#" + p.toString() : location.pathname + location.search;
     if (("#" + p.toString()) === location.hash || (!p.toString() && !location.hash)) return;
-    history[itme ? "pushState" : "replaceState"](null, "", yeni);
+    history[itme ? "pushState" : "replaceState"](bilgi, "", yeni);
   };
   const adresOku = () => {
     const p = new URLSearchParams(location.hash.slice(1));
@@ -651,14 +684,21 @@
     durum.il = p.get("il") || (durum.kat === "yerel" ? oku("il", "") : durum.il);
     durum.akisSinir = 120;
   };
-  window.addEventListener("popstate", () => { if (!V) return; adresOku(); sakla("kat", durum.kat); sakla("gorunum", durum.gorunum); sekmeSec(); ciz(); });
+  window.addEventListener("popstate", () => {
+    if (!V) return;
+    const onceki = temelAdres().toString(), sinir = durum.akisSinir;
+    adresOku();
+    if (temelAdres().toString() === onceki) durum.akisSinir = sinir;   // yalnız çekmece değişti: sayfayı yeniden çizme, yeri kaybolmasın
+    else { sakla("kat", durum.kat); sakla("gorunum", durum.gorunum); sekmeSec(); ciz(); }
+    pencereAc();
+  });
 
   /* logo: her zaman Öne çıkanlar · Gazeteler (Kenan 03.12.2026) */
   $(".marka").addEventListener("click", e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // yeni sekmede açma serbest
     e.preventDefault();
     if (!V) return;
-    cekmeceKapat();
+    cekmeceGizle();
     durum.gorunum = "kart"; sakla("gorunum", "kart");
     katSec("one");
   });
@@ -686,6 +726,7 @@
       return;
     }
     if (yazmada()) return;
+    if (pencere && e.key !== "j" && e.key !== "k") return;   // çekmece açıkken arkadaki sayfa kısayollara kapalı
     if (e.key === "/") { e.preventDefault(); $("#ara").focus(); }
     else if (e.key === "j") { e.preventDefault(); gez(1); }
     else if (e.key === "k") { e.preventDefault(); gez(-1); }
@@ -714,6 +755,7 @@
       const hedef = $(".kaynak-serit-alan") || $("#icerik");
       hedef.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+    else if (g === "kayitli") kayitliAc();
     else if (g === "ara") { window.scrollTo({ top: 0 }); $("#ara").focus(); }
   });
 
@@ -838,7 +880,7 @@
     ozetYaz();
 
     if (!durum.ara && durum.gorunum === "kart") {
-      if (durum.kat === "one") { const g = gundem(); if (g) { ustAlan.append(g); kutuPiyasa(); kutuHava(); if (!ilkSayac) { ilkSayac = true; sayacBaslat(g); } } }
+      if (durum.kat === "one") { const g = gundem(); if (g) { ustAlan.append(g); kutuPiyasa(); kutuHava(); kutuDeprem(); if (!ilkSayac) { ilkSayac = true; sayacBaslat(g); } } }
       if (durum.kat === "yerel") ustAlan.append(ilSecici());
       ustAlan.append(kaynakSeridi(durum.kat === "one" ? kaynaklar().filter(k => k.kat === "gazeteler" || durum.takip.has(k.id)) : sec));
     }
@@ -852,7 +894,7 @@
     }
 
     if (durum.gorunum === "akis") {
-      let satirlar = sec.flatMap(k => manset(k.id).filter(h => h.t).map(h => ({ ...h, k })));
+      let satirlar = sec.flatMap(k => [...manset(k.id), ...(V.eski?.[k.id] || [])].filter(h => h.t).map(h => ({ ...h, k })));
       if (durum.ara) { const a = kucuk(durum.ara); satirlar = satirlar.filter(h => kucuk(h.b).includes(a) || kucuk(h.k.ad).includes(a)); }
       satirlar.sort((x, y) => y.t - x.t);
       // aynı olay tek satır: en yeni haber gösterilir, diğer kaynaklar "+N kaynak" rozetinde
@@ -881,9 +923,9 @@
       const a = kucuk(durum.ara);
       liste = sec.filter(k => kucuk(k.ad).includes(a) || manset(k.id).some(h => kucuk(h.b).includes(a)));
     } else if (durum.kat !== "one") {   // takip edilenler başa; manşeti olmayanlar sona; dosyadaki (yerelde il) sıra korunur
-      liste = [...sec].sort((x, y) => (durum.takip.has(y.id) - durum.takip.has(x.id)) || (!!manset(y.id).length - !!manset(x.id).length));
+      liste = [...sec].sort((x, y) => (durum.takip.has(y.id) - durum.takip.has(x.id)) || (!!manset(y.id).length - !!manset(x.id).length) || (bayatMi(x.id) - bayatMi(y.id)));
     }
-    const dolu = liste.filter(k => manset(k.id).length).length;
+    const dolu = liste.filter(k => manset(k.id).length && !bayatMi(k.id)).length;
     $("#alt-baslik").textContent = durum.kat === "one" && !durum.ara ? "Takip ettiklerin ve en son manşet atan kaynaklar"
       : liste.length + " kaynak" + (dolu < liste.length ? ", " + dolu + " tanesinde güncel manşet" : "");
     if (!liste.length) return alan.append(bos());
@@ -895,7 +937,7 @@
 
   /* ---------- alt bilgi istatistikleri ---------- */
   const altBilgi = () => {
-    const hepsi = kaynaklar(), dolu = hepsi.filter(k => manset(k.id).length).length;
+    const hepsi = kaynaklar(), dolu = hepsi.filter(k => manset(k.id).length && !bayatMi(k.id)).length;
     const toplam = Object.values(V.haber).reduce((t, l) => t + l.length, 0);
     $("#ab-sayilar").textContent = "";
     $("#ab-sayilar").append(...[[hepsi.length, "kaynak"], [dolu, "kaynakta güncel manşet"], [toplam, "manşet"], [K.filter(k => k.n >= 3).length, "ortak olay"]]
@@ -972,6 +1014,7 @@
     k.hidden = false;
     piyasaSigdir();
     kutuPiyasa();
+    if (bekleyen === "piyasa" && V) pencereAc();
   };
   // barda yer yoksa sondan başlayarak gizle (dolar hep kalır); telefonda satır kaydırılır, gizleme yok
   const piyasaSigdir = () => {
@@ -981,6 +1024,8 @@
     for (let i = l.length - 1; i > 0 && k.scrollWidth > k.clientWidth + 1; i--) l[i].hidden = true;
   };
   addEventListener("resize", () => { clearTimeout(piyasaSigdir.z); piyasaSigdir.z = setTimeout(piyasaSigdir, 120); });
+  // hava çipi, saat ya da yazı tipi sonradan gelince yan sütun büyür: yeniden sığdır (yalnız komşuları izler, döngüye girmez)
+  if ("ResizeObserver" in window) { const g = new ResizeObserver(() => piyasaSigdir()); g.observe($(".bar-sag")); g.observe($(".marka-blok")); }
   let kurSekme = "doviz";
   const kurAc = (sekme = kurSekme) => {
     if (!kur) return;
@@ -1007,7 +1052,7 @@
         ara.hidden = id !== "doviz"; ara.value = ""; tabloYaz(); } }, ad, el("span", {}, " " + n))));
     ara.hidden = kurSekme !== "doviz";
     tabloYaz();
-    cekmeceAc("Piyasalar",
+    cekmeceAc("Piyasalar", ["pencere", "piyasa"],
       el("div", { class: "c-bilgi-ust" }, el("h2", {}, "Döviz, altın ve borsa"),
         el("p", {}, kur.kaynak + " · " + saat(new Date(kur.zaman * 1000)) + " itibarıyla · 5 dakikada bir yenilenir")),
       ozetSerit(), cevirici(), sekmeKutu, ara, liste,
@@ -1056,7 +1101,8 @@
       if (!d.current) throw new Error("boş");
       hava = { il, c: d.current, h: d.hourly, g: d.daily, zaman: Date.now() / 1000 };
       havaCiz();
-      if (!$("#cekmece").hidden && $("#cekmece-baslik").textContent === "Hava durumu") havaAc();
+      if (!$("#cekmece").hidden && pencere?.[1] === "hava") havaAc();
+      if (bekleyen === "hava") pencereAc();
     } catch (_) {}
   };
   const turkiyeGetir = async () => {
@@ -1108,7 +1154,7 @@
     const tumMin = Math.min(...hava.g.temperature_2m_min), tumMax = Math.max(...hava.g.temperature_2m_max), aralik = Math.max(1, tumMax - tumMin);
     const saatYazi = s => s ? s.slice(11, 16).replace(":", ".") : "";
     const turkiyeKutu = el("div", { class: "turkiye-hava" }, el("p", { class: "c-bos" }, "81 il yükleniyor…"));
-    cekmeceAc("Hava durumu",
+    cekmeceAc("Hava durumu", ["pencere", "hava"],
       el("label", { class: "il-sec-kutu hava-il" }, pinSvg(),
         el("select", { "aria-label": "Hava durumu için il", onchange: e => ilSec(e.target.value) },
           IL_LISTE.map(il => el("option", { value: il, selected: il === hava.il }, il)))),
@@ -1179,7 +1225,140 @@
           return el("span", {}, el("em", {}, i === 1 ? "Yarın" : ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"][new Date(hava.g.time[i] + "T12:00:00").getDay()]), havaIkon(gt), el("b", {}, Math.round(hava.g.temperature_2m_max[i]) + "°"), el("i", {}, Math.round(hava.g.temperature_2m_min[i]) + "°")); }))));
   };
 
-  kurCiz(); kurGetir(); havaGetir();
+  /* ---------- son depremler (5. tur 27.12.2026) ----------
+     Kaynak: EMSC (seismicportal.eu, FDSN servisi, anahtarsız); yanıt vermezse Kandilli listesi (orhanaydogdu.com.tr arayüzü).
+     Yer adı servisten alınmaz (İngilizce ya da Türkçe harfsiz geliyor), koordinatın düştüğü il sınırından bulunur: turkiye.json. */
+  const DEPREM_BOLGE = { "CRETE, GREECE": "Girit", "DODECANESE ISLANDS, GREECE": "On İki Ada", "AEGEAN SEA": "Ege Denizi", "EASTERN MEDITERRANEAN SEA": "Doğu Akdeniz",
+    "CYPRUS REGION": "Kıbrıs", "BLACK SEA": "Karadeniz", "GREECE": "Yunanistan", "SOUTHERN GREECE": "Yunanistan", "BULGARIA": "Bulgaristan", "ARMENIA": "Ermenistan",
+    "AZERBAIJAN": "Azerbaycan", "GEORGIA (SAK'ART'VELO)": "Gürcistan", "CAUCASUS REGION, RUSSIA": "Kafkasya", "IRAQ": "Irak", "IRAN-IRAQ BORDER REGION": "İran–Irak sınırı",
+    "NORTHWESTERN IRAN": "Kuzeybatı İran", "WESTERN IRAN": "Batı İran", "SYRIA": "Suriye", "TURKEY-IRAN BORDER REGION": "İran sınırı", "TURKEY-IRAQ BORDER REGION": "Irak sınırı",
+    "TURKEY-SYRIA BORDER REGION": "Suriye sınırı", "LEBANON - SYRIA REGION": "Lübnan–Suriye" };
+  const YON = ["kuzeyi", "kuzeydoğusu", "doğusu", "güneydoğusu", "güneyi", "güneybatısı", "batısı", "kuzeybatısı"];
+  let deprem = null, TR = null, depremHata = false;
+  const haritaGetir = async () => {
+    if (TR) return TR;
+    const v = await (await fetch("turkiye.json?v=17")).json();
+    v.iller = v.iller.map(([ad, halkalar]) => ({ ad, halka: halkalar.map(h => {
+      const l = [[h[0], h[1]]];
+      for (let i = 2; i < h.length; i += 2) l.push([l[l.length - 1][0] + h[i], l[l.length - 1][1] + h[i + 1]]);
+      return l.map(([x, y]) => [x / v.kat, y / v.kat]);
+    }) }));
+    for (const il of v.iller) il.yol = il.halka.map(l => "M" + l.map(n => n.join(" ")).join("L") + "Z").join("");
+    return TR = v;
+  };
+  const nokta = d => [(d.boy - TR.b0) * TR.kx, (TR.e1 - d.en) * TR.ky];
+  const icinde = ([x, y], l) => {
+    let ic = false;
+    for (let i = 0, j = l.length - 1; i < l.length; j = i++) if ((l[i][1] > y) !== (l[j][1] > y) && x < (l[j][0] - l[i][0]) * (y - l[i][1]) / (l[j][1] - l[i][1]) + l[i][0]) ic = !ic;
+    return ic;
+  };
+  const RAD = Math.PI / 180;
+  const uzaklikYon = ([en, boy], d) => {       // il merkezinden depreme km ve yön
+    const x = (d.boy - boy) * Math.cos((en + d.en) / 2 * RAD), y = d.en - en;
+    return [Math.hypot(x, y) * 111.2, YON[Math.round(((Math.atan2(x, y) / RAD) + 360) % 360 / 45) % 8]];
+  };
+  const depremYeri = d => {
+    const n = nokta(d), il = TR.iller.find(i => i.halka.some(l => icinde(n, l)))?.ad;
+    const yazi = (ad, on) => { const [km, yon] = uzaklikYon(IL_KOORD[ad], d); return km < 8 ? "il merkezi" : on + Math.round(km) + " km " + yon; };
+    if (il) return { yer: il, alt: yazi(il, "merkezin "), tr: true };
+    const yakin = IL_LISTE.reduce((a, b) => uzaklikYon(IL_KOORD[a], d)[0] < uzaklikYon(IL_KOORD[b], d)[0] ? a : b), km = uzaklikYon(IL_KOORD[yakin], d)[0];
+    const alt = yazi(yakin, yakin + " merkezin ");
+    if (DEPREM_BOLGE[d.bolge]) return { yer: DEPREM_BOLGE[d.bolge], alt, tr: /TURKEY/.test(d.bolge) };
+    return km < 160 ? { yer: yakin + " açıkları", alt, tr: true } : { yer: "Türkiye dışı", alt, tr: false };
+  };
+  const depremCek = async (gun, enAz) => {
+    await haritaGetir();
+    const bas = Date.now() / 1000 - gun * 86400;
+    let l, kaynak;
+    try {
+      const y = await fetch("https://www.seismicportal.eu/fdsnws/event/1/query?format=json&limit=1000&minlat=35&maxlat=42.6&minlon=25&maxlon=45.4&minmag=" + enAz +
+        "&starttime=" + new Date(bas * 1000).toISOString().slice(0, 19));
+      l = y.status === 204 ? [] : (await y.json()).features.map(f => f.properties).filter(o => /e$/.test(o.evtype || "ke"))
+        .map(o => ({ m: o.mag, der: Math.abs(o.depth), en: o.lat, boy: o.lon, t: Date.parse(o.time) / 1000, bolge: o.flynn_region, id: o.source_id }));
+      kaynak = "EMSC";
+    } catch (_) {
+      l = (await (await fetch("https://api.orhanaydogdu.com.tr/deprem/kandilli/live?limit=500")).json()).result
+        .map(o => ({ m: o.mag, der: o.depth, en: o.geojson.coordinates[1], boy: o.geojson.coordinates[0], t: Date.parse(o.date_time.replace(" ", "T") + "+03:00") / 1000 }))
+        .filter(o => o.m >= enAz && o.t >= bas);
+      kaynak = "Kandilli Rasathanesi";
+    }
+    return { l: l.filter(o => o.m && o.t).map(o => ({ ...o, ...depremYeri(o) })).sort((a, b) => b.t - a.t), kaynak, zaman: Date.now() / 1000, gun };
+  };
+  const depremGetir = async () => {
+    try { deprem = await depremCek(1, 2); depremHata = false; } catch (_) { depremHata = true; }
+    kutuDeprem();
+  };
+  const buyukluk = m => sayi(m, 1);
+  const sinif = m => m >= 5 ? "d5" : m >= 4 ? "d4" : m >= 3 ? "d3" : "d2";
+  const enBuyuk = l => l.reduce((a, b) => b.m > a.m ? b : a);
+  const depremHarita = (l, secince) => {
+    const yaricap = m => 5 + Math.pow(Math.max(0, m - 2), 1.5) * 7;
+    const t = document.createElement("template");
+    t.innerHTML = '<svg class="dp-harita" viewBox="0 0 ' + TR.w + " " + TR.h + '" role="img" aria-label="Depremlerin haritadaki yerleri, daire büyüdükçe deprem büyür">' +
+      '<g class="dp-iller">' + TR.iller.map(i => '<path d="' + i.yol + '"><title>' + esc(i.ad) + "</title></path>").join("") + "</g><g>" +
+      [...l].sort((a, b) => b.m - a.m).map(d => { const [x, y] = nokta(d);
+        return '<circle class="' + sinif(d.m) + (d === l[0] ? " son" : "") + '" data-t="' + d.t + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + yaricap(d.m).toFixed(1) + '"><title>' +
+          esc(buyukluk(d.m) + " · " + d.yer + " · " + zamanEtiket(d.t)) + "</title></circle>"; }).join("") + "</g></svg>";
+    const svg = t.content.firstChild;
+    if (secince) for (const c of svg.querySelectorAll("circle")) c.addEventListener("click", () => secince(c.dataset.t));
+    return svg;
+  };
+  const depremSatir = d => [el("span", { class: "dp-buyukluk " + sinif(d.m) }, buyukluk(d.m)),
+    el("span", { class: "dp-yer" }, el("b", {}, d.yer), el("em", {}, el("span", {}, d.alt), " · ", el("span", {}, Math.round(d.der) + " km derinde"))), el("time", { datetime: new Date(d.t * 1000).toISOString() }, once(d.t))];
+  const kutuDeprem = () => {
+    const k = $("#kutu-deprem"); if (!k || (!deprem && !depremHata)) return;
+    k.textContent = "";
+    k.append(el("div", { class: "kutu-ust" }, el("h2", {}, ikon("deprem", "ik h2-ik"), "Son depremler"), deprem ? el("button", { type: "button", class: "kutu-bag", onclick: () => depremAc() }, "Tümü ve harita →") : null));
+    if (!deprem) return k.append(el("p", { class: "c-bos" }, "Deprem verisi şu an alınamadı."));
+    const tr = deprem.l.filter(d => d.tr);
+    if (!tr.length) return k.append(el("p", { class: "c-bos" }, "Son 24 saatte Türkiye'de 2 ve üzeri deprem kaydı yok."));
+    const b = enBuyuk(tr), son = tr.filter(d => d !== b).slice(0, 3);
+    k.append(el("button", { type: "button", class: "dp-mini", "aria-label": "Deprem haritasını aç", onclick: () => depremAc() }, depremHarita(tr)),
+      el("ul", { class: "dp-liste" }, el("li", { class: "dp-en" }, depremSatir(b)), son.map(d => el("li", {}, depremSatir(d)))),
+      el("p", { class: "kutu-dip" }, "İlk satır Türkiye'de günün en büyüğü · " + deprem.kaynak + " · " + saat(new Date(deprem.zaman * 1000))));
+  };
+  let depremHafta = null;
+  const depremAc = () => {
+    const kap = el("div", { class: "dp-kap" }, el("p", { class: "c-bos" }, "Depremler yükleniyor…"));
+    let gun = 1, enAz = 2, sinir = 40;
+    const haber = tumManset().filter(h => /\bdeprem/.test(kucuk(h.b))).length;
+    const sec = t => {
+      for (const x of kap.querySelectorAll("[data-t]")) x.classList.toggle("secili", x.dataset.t === String(t));
+      const li = kap.querySelector("li.secili"), svg = kap.querySelector(".dp-harita");
+      return [li, svg];
+    };
+    const segment = (etiket, l, deger, is) => el("div", { class: "segment c-segment", role: "group", "aria-label": etiket },
+      l.map(([d, ad]) => el("button", { type: "button", "aria-pressed": d === deger, onclick: () => is(d) }, ad)));
+    const yaz = () => {
+      const v = gun === 1 ? deprem : depremHafta;
+      kap.textContent = "";
+      if (!v) return kap.append(el("p", { class: "c-bos" }, depremHata ? "Deprem verisi şu an alınamadı. Biraz sonra yeniden dene." : "Depremler yükleniyor…"));
+      const l = v.l.filter(d => d.m >= enAz), b = l.length ? enBuyuk(l) : null, sayac = n => v.l.filter(d => d.m >= n).length;
+      kap.append(
+        el("p", { class: "dp-ozet" }, l.length ? ["Türkiye ve çevresinde son " + (gun === 1 ? "24 saatte" : "7 günde") + " ", el("b", {}, l.length + " deprem"), ", en büyüğü ", el("b", {}, buyukluk(b.m)), " (" + b.yer + ")."] : "Bu aralıkta deprem kaydı yok."),
+        depremHarita(l, t => sec(t)[0]?.scrollIntoView({ block: "center", behavior: "smooth" })),
+        el("div", { class: "dp-secim" },
+          segment("Süre", [[1, "24 saat"], [7, "7 gün"]], gun, async d => {
+            gun = d; sinir = 40; yaz();
+            if (d === 7 && (!depremHafta || Date.now() / 1000 - depremHafta.zaman > 600)) { try { depremHafta = await depremCek(7, 2); depremHata = false; } catch (_) { depremHata = true; } if (kap.isConnected && gun === 7) yaz(); }
+          }),
+          segment("En az büyüklük", [2, 3, 4].map(n => [n, n + "+ (" + sayac(n) + ")"]), enAz, d => { enAz = d; sinir = 40; yaz(); })),
+        el("ol", { class: "dp-liste dp-tam" }, l.slice(0, sinir).map(d => el("li", { "data-t": d.t },
+          el("button", { type: "button", onclick: () => sec(d.t)[1].scrollIntoView({ block: "nearest", behavior: "smooth" }) }, depremSatir(d)),
+          d.id ? el("a", { class: "dp-kayit", href: "https://www.emsc-csem.org/Earthquake_information/earthquake.php?id=" + d.id, ...dis, title: "EMSC kaydı", "aria-label": d.yer + ", " + buyukluk(d.m) + ": EMSC kaydı" }, ikon("dis-baglanti")) : null))));
+      if (l.length > sinir) kap.append(el("button", { type: "button", class: "hap daha", onclick: () => { sinir += 60; yaz(); } }, "Daha fazla göster (" + (l.length - sinir) + ")"));
+      kap.append(el("p", { class: "c-not" }, "Veri: " + v.kaynak + " · " + saat(new Date(v.zaman * 1000)) + " itibarıyla. İlk çözümlerdir, büyüklük ve yer sonradan düzeltilebilir. Resmî liste: ",
+        el("a", { href: "https://deprem.afad.gov.tr/last-earthquakes.html", ...dis }, "AFAD"), " ve ", el("a", { href: "http://www.koeri.boun.edu.tr/scripts/lst0.asp", ...dis }, "Kandilli Rasathanesi"), "."));
+    };
+    cekmeceAc("Son depremler", ["pencere", "deprem"],
+      el("div", { class: "c-bilgi-ust" }, el("h2", {}, "Son depremler")),
+      kap,
+      haber ? el("button", { type: "button", class: "hap", onclick: () => { cekmeceGizle(); if (durum.gorunum === "karsilastir") durum.gorunum = "kart"; durum.kat = "one"; sekmeSec(); aramaYap("deprem"); } }, "Depremle ilgili " + haber + " manşeti göster") : null);
+    if (deprem) yaz(); else depremGetir().then(() => { if (kap.isConnected) yaz(); });
+  };
+
+  kurCiz(); kurGetir(); havaGetir(); depremGetir();
+  setInterval(() => { if (document.visibilityState === "visible") depremGetir(); }, 5 * 60 * 1000);
   setInterval(() => { if (document.visibilityState === "visible") kurGetir(); }, 5 * 60 * 1000);
   setInterval(() => { if (document.visibilityState === "visible") havaGetir(); }, 30 * 60 * 1000);
 
@@ -1239,7 +1418,15 @@
       if (location.hash) adresOku(); else adresYaz(false);   // bellekten gelen durum adrese de yazılsın (geri tuşu tutarlı kalsın)
       document.body.classList.remove("yukleniyor");
       sekmeler();
+      kayitSayisi();
       ciz();
+      // adreste pencere varsa: önce altına çekmecesiz sayfa, üstüne pencere (Kapat ve geri tuşu siteden çıkarmasın)
+      if (/[#&](olay|kaynak|pencere)=/.test(location.hash) && !history.state?.cekmece) {
+        const derin = location.href, p = temelAdres().toString();
+        history.replaceState(null, "", p ? "#" + p : location.pathname + location.search);
+        history.pushState({ cekmece: 1 }, "", derin);
+      }
+      pencereAc();
     } catch (e) {
       console.error(e);
       $("#icerik").textContent = "";
