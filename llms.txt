@@ -4,6 +4,60 @@
 
 Uygulama desteği: destek@kubilaykenan.com · İletişim: iletisim@kubilaykenan.com
 
+## Sınav rehberleri ve araçlar
+
+Hepsi ücretsiz ve üyeliksiz. Tarihler ÖSYM takviminden, sayılar çıkmış sınavlardan.
+
+- [YDS 2027: Sınav Tarihleri, Soru Dağılımı, Puan](https://kubilaykenan.com/yds/): YDS 2027 ne zaman? Sınav 28 Mart ve 21 Kasım. Başvuru günleri, 80 sorunun bölümlere dağılımı, kaç doğru kaç puan ve en çok çıkan kelimeler.
+- [e-YDS 2027 Tarihleri: 12 Oturum, Başvuru Günleri](https://kubilaykenan.com/e-yds/): e-YDS 2027 takvimi: 8 İngilizce, 4 diğer dil oturumu. Başvuru ve sınav günleri, YDS'den farkı, sonucun açıklanması ve en çok çıkan kelimeler.
+- [YÖKDİL 2027: Başvuru, Sınav Tarihi, Soru Dağılımı](https://kubilaykenan.com/yokdil/): YÖKDİL 2027 ne zaman? Sınav 28 Şubat ve 25 Temmuz. Başvuru günleri, Sağlık, Fen, Sosyal alan seçimi, soru dağılımı, YDS'den farkı ve en çok çıkan kelimeler.
+- [YDS Puan Hesaplama 2026: Kaç Doğru Kaç Puan?](https://kubilaykenan.com/puan-hesaplama/): YDS, e-YDS ve YÖKDİL puanını doğru sayınla hesapla: her doğru 1,25 puan, yanlış doğruyu götürmez. Harf seviyen ve doçentlikten dil tazminatına puan eşikleri.
+- [YDS ve YÖKDİL Kaç Doğru Kaç Puan? Tam Tablo](https://kubilaykenan.com/kac-dogru-kac-puan/): YDS, e-YDS ve YÖKDİL'de kaç doğru kaç puan eder: 0–80 doğru için puan ve harf seviyesi tablosu, hedef puan için gereken doğru sayısı.
+- [YDS Puanım Nereye Yeter? Doktora, Doçentlik, Dil Tazminatı 2026](https://kubilaykenan.com/puanim-nereye-yeter/): YDS ve YÖKDİL puanın nereye yeter: doktora 55, doçentlik 55, araştırma görevlisi 50, okutman 85, dil tazminatı A-B-C ve aylık tutar; mevzuat maddeleriyle.
+- [YDS mi, YÖKDİL mi, e-YDS mi? Hangi Sınava Girmeliyim?](https://kubilaykenan.com/hangi-sinav/): YDS mi, e-YDS mi, YÖKDİL mi, e-TEP mi? Amacını seç: dil tazminatı, doçentlik, doktora, akademik kadro ya da öğretmenlik için hangi sınav geçerli.
+- [YDS ve YÖKDİL Soru Dağılımı: Hangi Bölümden Kaç Soru?](https://kubilaykenan.com/soru-dagilimi/): YDS, e-YDS ve YÖKDİL'de hangi bölümden kaç soru çıkıyor: çıkmış sınav arşivinden sayılmış bölüm, soru numarası ve soru sayısı tabloları.
+- [Çıkmış YDS ve YÖKDİL Soruları: Yıl Yıl Arşiv](https://kubilaykenan.com/cikmis-sorular/): Çıkmış 29 YDS ve 54 YÖKDİL oturumu yıl yıl: ÖSYM'nin soru kitapçığı bağlantısı ve cevaplarını optik kontrolle denetleme.
+- [Çıkmış YDS ve YÖKDİL Optik Kontrol: Cevap Anahtarıyla Puanın](https://kubilaykenan.com/optik/): Çıkmış YDS ve YÖKDİL sınavlarını kâğıtta çöz, cevaplarını gir: ÖSYM cevap anahtarıyla doğru, yanlış, boş, puan ve bölüm dökümü. Ücretsiz, üyeliksiz.
+- [TOEFL, PTE ve e-TEP Kaç YDS Eder? Eşdeğerlik Çevirici](https://kubilaykenan.com/esdegerlik/): TOEFL iBT, PTE Academic ve e-TEP puanının YDS karşılığı: ÖSYM'nin resmî eşdeğerlik tablolarıyla çevirici. IELTS listede yok, eşdeğerlik tek yönlü.
+- [e-TEP Puan Hesaplama ve YDS Karşılığı 2026](https://kubilaykenan.com/etep-puan-hesaplama/): e-TEP toplam puanını hesapla; CEFR düzeyini ve ÖSYM'nin resmî tablosuna göre YDS karşılığını gör. Okuma, dinleme, konuşma, yazma 30'ar puan.
+- [YDS Seviye Testi: 5 Dakikada Tahmini Puanın](https://kubilaykenan.com/seviye-testi/): 10 soruluk ücretsiz YDS seviye testi: tahmini puan aralığın, bölüm karnen ve her sorunun açıklaması. Kayıt yok, yaklaşık 5 dakika.
+- [YÖKDİL Seviye Testi (Sağlık, Fen, Sosyal)](https://kubilaykenan.com/yokdil-testi/): Sağlık, Fen ya da Sosyal: alanına göre 10 soruluk ücretsiz YÖKDİL seviye testi. Tahmini puan aralığın, bölüm karnen ve her sorunun açıklaması.
+- [YDS ve YÖKDİL Kelime Sözlüğü](https://kubilaykenan.com/sozluk/): 1.388 YDS, e-YDS ve YÖKDİL kelimesi: Türkçe anlamı, eş anlamlıları, örnek cümle ve ÖSYM'de çıktığı sınavlar. Ücretsiz ve aranabilir.
+- [YDS Kelimeleri: YDS'de Çıkan 597 Kelime](https://kubilaykenan.com/sozluk/yds-kelimeleri/): YDS kelime sorularının şıklarında yer alan 597 kelime, çıktığı oturum sayısına göre sıralı; Türkçe anlamı ve doğru cevap sayısıyla.
+- [e-YDS Kelimeleri: e-YDS'de Çıkan 356 Kelime](https://kubilaykenan.com/sozluk/e-yds-kelimeleri/): e-YDS kelime sorularının şıklarında yer alan 356 kelime, çıktığı oturum sayısına göre sıralı; Türkçe anlamı ve doğru cevap sayısıyla.
+- [YÖKDİL Kelimeleri: YÖKDİL'de Çıkan 919 Kelime](https://kubilaykenan.com/sozluk/yokdil-kelimeleri/): YÖKDİL kelime sorularının şıklarında yer alan 919 kelime, çıktığı oturum sayısına göre sıralı; Türkçe anlamı ve doğru cevap sayısıyla.
+- [YDS ve YÖKDİL'de Kelime Sıklığı: Hangi Kelime Kaç Kez Çıktı](https://kubilaykenan.com/sozluk/kelime-sikligi/): 190 çıkmış YDS, e-YDS ve YÖKDİL oturumunda hangi kelime kaç kez şık, kaç kez doğru cevap oldu: 435 kelime, Türkçesi ve eş anlamlılarıyla.
+- [YKS Puan Hesaplama 2026: TYT, AYT, YDT ve Sıralama](https://kubilaykenan.com/yks-puan-hesaplama/): TYT, AYT ve YDT netlerinle TYT, SAY, EA, SÖZ ve DİL puanlarını, OBP'li yerleştirme puanını ve 2026 dağılımına göre tahmini sıranı hesapla.
+- [YKS Sıralama Hesaplama 2026: Puandan Başarı Sırası](https://kubilaykenan.com/yks-siralama-hesaplama/): YKS puanından 2026 başarı sırası tahmini: TYT, SAY, EA, SÖZ, DİL; ham puan ve OBP'li yerleştirme puanı için ÖSYM'nin resmî puan dağılımına göre.
+- [YKS Tercih Sihirbazı (Robotu) 2026: Taban Puan ve Sıralamalar](https://kubilaykenan.com/tercih/): YKS tercih sihirbazı: puanına ya da sırana göre ÖSYM 2026 yerleştirme sonuçları ve YÖK Atlas sıralarıyla güvenli, hedef, riskli programlar; tercih listeni kur.
+- [DİL Puanıyla Girilen Bölümler 2026: Taban Puan ve Sıralama](https://kubilaykenan.com/dil-bolumleri/): DİL (YDT) puanıyla girilen bölümler 2026: İngilizce öğretmenliği, mütercim-tercümanlık, İngiliz dili ve edebiyatı; taban puanları ve başarı sıraları.
+- [AGS Puan Hesaplama 2026: Net ve P3 Tahmini](https://kubilaykenan.com/ags-puan-hesaplama/): AGS netlerini ve tahmini AGS puanını (P1) hesapla; İngilizce öğretmeni adayları YDS puanıyla P3 tahminini de görür. 2026 AGS ortalamalarıyla.
+- [KPSS P3 Puan Hesaplama 2026](https://kubilaykenan.com/kpss-puan-hesaplama/): KPSS Genel Yetenek ve Genel Kültür netlerini ve tahmini P3, P1, P2 puanlarını 2026 KPSS ortalamalarıyla hesapla.
+- [ALES Net Hesaplama 2026](https://kubilaykenan.com/ales-puan-hesaplama/): ALES sayısal ve sözel netlerini, sayısal, sözel ve eşit ağırlık puan türlerindeki ağırlıklı netini hesapla; ÖSYM'nin puan formülü açıklamalı.
+- [LGS Net Hesaplama 2026](https://kubilaykenan.com/lgs-puan-hesaplama/): LGS netlerini ve katsayılı netini hesapla: üç yanlış bir doğruyu götürür; Türkçe, Matematik, Fen 4 katsayılı. MEB 2026 kılavuzuna göre.
+
+## Çalışma yazıları
+
+- [16 Ocak 2027 e-YDS: başvuru tarihleri ve üç haftalık plan](https://kubilaykenan.com/yazilar/e-yds-16-ocak-2027/): Başvuru 4–7 Ocak'ta, yalnız dört gün ve geç başvuru yok. Sınava kalan üç hafta için hafta hafta ne yapacağın.
+- [Yanlış yaptığın soru nasıl incelenir? İpucu, kanıt, eleme](https://kubilaykenan.com/yazilar/yanlis-soru-nasil-incelenir/): Doğru cevaba bakıp geçmek yetmiyor. Bir soruyu üç adımda incelemeyi iki örnek soruyla gösteriyorum.
+- [28 Şubat 2027 YÖKDİL: başvuru, soru dağılımı ve dokuz haftalık plan](https://kubilaykenan.com/yazilar/yokdil-28-subat-2027/): Başvuru 12–20 Ocak'ta. 28 Aralık'ta başlarsan sınava tam dokuz haftan var: soru dağılımı, en sık çıkan kelimeler ve hafta hafta plan.
+- [19 Aralık 2026 e-YDS: son hafta ne yapmalı?](https://kubilaykenan.com/yazilar/e-yds-19-aralik-son-hafta/): Sınav 19 Aralık Cumartesi 13.45'te. Son yedi gün için gün gün plan ve yayımlanan e-YDS sorularında en çok karşımıza çıkan 13 kelime.
+- [YDS'de 80 almak için 64 doğru hangi bölümlerden çıkar?](https://kubilaykenan.com/yazilar/yds-80-icin-64-dogru/): 80 puan 64 doğru demek: 80 soruda en çok 16 kayıp. Bu 16 soruyu hangi bölümde harcayacağını önceden bilirsen hedefin bir çalışma planına dönüşür.
+- [Akışı bozan cümle: 469 çıkmış soruda cevap nerede?](https://kubilaykenan.com/yazilar/yds-akisi-bozan-cumle/): YDS ve YÖKDİL'de paragrafın akışını bozan cümle 469 sorunun yalnız 41'inde ilk cümleydi. Sayılar, yöntem ve çözümlü bir örnek.
+- [YDS'de boş bırakılır mı? 29 sınavın cevap anahtarını saydım](https://kubilaykenan.com/yazilar/yds-bos-birakmak/): Yanlış cevap puan götürmez, o hâlde boş bırakma. Peki hangi harfi işaretlemeli? 2.320 sorunun anahtarı ve harf taktiğinin neden işe yaramadığı.
+- [YDS metinleri nereden geliyor? 22 Kasım 2026 sınavının kaynakları](https://kubilaykenan.com/yazilar/yds-metinleri-nereden-geliyor/): 2026 Sonbahar YDS'deki parçaların çoğu bilim dergilerinden ve basılı ansiklopedilerden kısaltılarak alınmış. Hangi kaynaklar, ÖSYM metni nasıl değiştiriyor ve bu senin çalışmana ne söylüyor?
+- [Akademik bağlaçlar: isim mi alır, cümle mi?](https://kubilaykenan.com/yazilar/akademik-baglaclar/): YDS ve YÖKDİL'de bağlaç sorusunun yarısı anlamla, yarısı kalıpla çözülür. Aynı anlamdaki ifadeleri isim ve cümle alanlar diye ayırınca şıklar hızla elenir.
+- [ÖSYM'nin RE- kelimeleri: geri mi, yeniden mi?](https://kubilaykenan.com/yazilar/osym-re-kelimeleri/): RE- ön eki kelimeye iki ayrı anlam katar: geri ya da yeniden. Bazı kelimelerde ise ön ek artık hiç sezilmez. Üç grubu ayırınca kelime soruları kolaylaşır.
+- [YÖKDİL'de paragraf tamamlama: boşluğu iki komşusu doldurur](https://kubilaykenan.com/yazilar/yokdil-paragraf-tamamlama/): Çıkmış YÖKDİL paragraf tamamlama sorularının neredeyse hepsinde boşluk paragrafın ortasında. Doğru cümle, önceki cümleyi sonrakine bağlayan cümledir.
+- [Had better mı, would rather mı? Tavsiye ile tercih](https://kubilaykenan.com/yazilar/had-better-mi-would-rather-mi/): Had better "-se iyi olur" diye uyarır, would rather "-meyi tercih ederim" der. İkisinden sonra da to gelmez; sınavda en çok bu sorulur.
+- [Hard mı, hardly mi? Bir ek, ters anlam](https://kubilaykenan.com/yazilar/hard-mi-hardly-mi/): Hard "çok, sıkı, çabayla" demektir; hardly "neredeyse hiç". Hardly zaten olumsuz olduğu için yanına not gelmez.
+- [However mı, although mu? YDS'de en sık karışan iki bağlaç](https://kubilaykenan.com/yazilar/however-mi-although-mu/): İkisi de zıtlık bildirir ama aynı yerde kullanılmaz: however iki ayrı cümleyi ayırır, although bir cümlenin içinde yan cümle kurar.
+- [ÖSYM'nin sevdiği kelimeler: ilk 8](https://kubilaykenan.com/yazilar/osym-sevdigi-kelimeler-1-8/): Çıkmış ÖSYM sorularında şıklarda sık görülen 8 kelime: anlamları, eş anlamlıları, örnek cümleleri ve kaç kez doğru cevap oldukları.
+- [Too mu, enough mı? Kalıp da yer de farklı](https://kubilaykenan.com/yazilar/too-mu-enough-mi/): Too "yapılamayacak kadar fazla", enough "yapılabilecek kadar yeterli" demektir. Asıl puan kaybettiren, enough'ın cümledeki yeridir.
+- [What mı, which mi? Önünde isim var mı, ona bak](https://kubilaykenan.com/yazilar/what-mi-which-mi/): What "-dığı şey" anlamında kendi başına durur, önünde isim olmaz. Which ise önündeki ismi niteler. Tek bir soru işi çözer: boşluktan önce isim var mı?
+- [Sınava 4 hafta kala YDS çalışma planı](https://kubilaykenan.com/yazilar/yds-4-haftalik-plan/): Son dört haftayı yeni konu öğrenmekten çok eksik kapatmaya ve süre yönetimine ayır. Haftalara bölünmüş, uygulanabilir bir plan.
+- [YDS'de bağlaç soruları: aynı anlam, farklı kalıp](https://kubilaykenan.com/yazilar/yds-baglac-sorulari/): Şıklarda aynı anlamı taşıyan iki bağlaç varsa doğru olanı boşluktan sonra gelen yapı belirler. Anlamı bul, sonra kalıba bak.
+
 ## Mobil uygulamalarım (9 uygulama)
 
 Sınav hazırlığından günlük işlere: hepsi ücretsiz, reklamsız ve hesapsız; veriler cihazda kalır.

@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://kubilaykenan.com/sitemap.xml
+Sitemap: https://kubilaykenan.com/sitemap-sayfalar.xml
+Sitemap: https://kubilaykenan.com/sitemap-kelimeler.xml
