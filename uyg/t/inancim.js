@@ -3,7 +3,7 @@
   var sakin = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   // 1) güneş (gece ay) yayın üstünde; giriş zemini o evrenin rengini alır
-  var giris = document.querySelector(".ik-giris"), gunes = document.querySelector(".ik-gunes");
+  var giris = document.querySelector(".ik-giris"), gunes = document.querySelector(".ik-gunes"), okuma = document.querySelector(".ik-okuma");
   function vakit() {
     var d = new Date(), s = d.getHours() + d.getMinutes() / 60;
     var evre = s >= 5 && s < 8 ? "safak" : s >= 8 && s < 17 ? "gunduz" : s >= 17 && s < 20 ? "batim" : "gece";
@@ -12,6 +12,10 @@
     giris.setAttribute("data-evre", evre);
     gunes.style.left = (50 - 50 * Math.cos(a)).toFixed(2) + "%";
     gunes.style.top = (100 - 100 * Math.sin(a)).toFixed(2) + "%";
+    if (okuma) {   // "Kutsal metinler" duvarındaki pencere ışığı: güneş doğudayken sola, batıdayken sağa düşer
+      okuma.setAttribute("data-evre", evre);
+      okuma.style.setProperty("--yer", (-Math.cos(a)).toFixed(3));
+    }
   }
   if (giris && gunes) { vakit(); setInterval(vakit, 60000); }
 

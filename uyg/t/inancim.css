@@ -168,10 +168,14 @@ a{color:inherit}
 .ik-oniki h2 em{color:#f5c451}
 .ik-alt-soz{margin:16px 0 28px;font-size:21px;max-width:30em}
 .ik-dinler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.ik-dinler li{min-height:96px;display:flex;align-items:flex-end;min-width:0;padding:14px 12px;border-radius:22px;font:600 clamp(16px,1.5vw,19px)/1.2 var(--serif);hyphens:auto;overflow-wrap:anywhere;
-  background:radial-gradient(120% 70% at 50% 0,rgba(140,196,245,.3),transparent 70%),rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
-.ik-kirpik-din{height:460px;border-radius:32px;overflow:hidden;background:#4a4573}
-.ik-kirpik-din img{width:100%;height:100%;object-fit:cover;object-position:50% 68%}
+.ik-dinler li{min-height:96px;display:flex;align-items:flex-end;min-width:0;padding:14px 11px;border-radius:22px;color:#fff;font:600 clamp(16px,1.3vw,17px)/1.2 var(--serif);hyphens:auto;overflow-wrap:anywhere;
+  background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.17) 34.5% 46%,transparent 46.5% 52%,rgba(255,255,255,.17) 52.5% 64%,transparent 64.5%) 0 0/100% 62% no-repeat,var(--din,#1b2347)}
+/* uygulamadaki din renkleri (Gelenek.swift, açık görünüm; üstüne beyaz yazı AA) */
+.ik-dinler li:nth-child(1){--din:#047857}.ik-dinler li:nth-child(2){--din:#6d4aa8}.ik-dinler li:nth-child(3){--din:#0369a1}.ik-dinler li:nth-child(4){--din:#8a6100}
+.ik-dinler li:nth-child(5){--din:#c2410c}.ik-dinler li:nth-child(6){--din:#1e40af}.ik-dinler li:nth-child(7){--din:#7e3fa0}.ik-dinler li:nth-child(8){--din:#b0412e}
+.ik-dinler li:nth-child(9){--din:#8c6a00}.ik-dinler li:nth-child(10){--din:#3f5b6b}.ik-dinler li:nth-child(11){--din:#a3335f}.ik-dinler li:nth-child(12){--din:#b42318}
+.ik-kirpik-din{height:460px;border-radius:32px;overflow:hidden;background:#f6eee1}
+.ik-kirpik-din img{width:100%;height:100%;object-fit:cover;object-position:50% 24%}
 .ik-ogeler{display:grid;gap:12px;margin-top:40px}
 .ik-ogeler li{padding:22px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);box-shadow:none}
 .ik-ogeler .ik-simge{color:#f5c451;width:32px;height:32px}
@@ -185,6 +189,31 @@ a{color:inherit}
   .ik-kirpik-din{height:auto;position:relative;min-height:560px}
   .ik-kirpik-din img{position:absolute;inset:0}
   .ik-ogeler{grid-template-columns:repeat(3,1fr)}
+}
+
+/* kutsal metinler: uygulamanın duvarı ve pencereden düşen ışık (yeri ve rengi inancim.js'den) */
+.ik-okuma{position:relative;overflow:hidden;isolation:isolate;padding:clamp(56px,8vw,104px) 0 0;background:linear-gradient(180deg,#f3eadc 0,#fbf5ec 45%,#fbf5ec 100%);--isik:#ffd58a;--yer:0}
+.ik-okuma[data-evre="safak"]{--isik:#f9bd8f}.ik-okuma[data-evre="batim"]{--isik:#f08a66}.ik-okuma[data-evre="gece"]{--isik:#9fb2dc}
+.ik-pencere{position:absolute;z-index:-1;top:-12%;left:50%;width:min(1100px,150vw);height:900px;margin-left:calc(min(1100px,150vw) / -2);filter:blur(14px);opacity:.75;
+  transform:translateX(calc(var(--yer) * 20vw + 6vw)) skewX(calc(var(--yer) * -10deg - 24deg));transition:transform 1.6s ease-out;
+  background:linear-gradient(90deg,transparent 8%,var(--isik) 9% 29%,transparent 30% 35%,var(--isik) 36% 56%,transparent 57% 62%,var(--isik) 63% 83%,transparent 84%);
+  -webkit-mask:linear-gradient(180deg,#000 0,rgba(0,0,0,.75) 45%,transparent 96%);mask:linear-gradient(180deg,#000 0,rgba(0,0,0,.75) 45%,transparent 96%)}
+.ik-okuma h2 em{color:#7a2455}
+.ik-okuma-bas{display:grid;gap:18px}
+.ik-okuma-bas p{font-size:19px;max-width:34em}
+.ik-kitaplar{display:flex;gap:18px;margin:40px -16px 0;padding:0 16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scrollbar-width:none}
+.ik-kitaplar::-webkit-scrollbar{display:none}
+.ik-kitaplar li{flex:none;width:min(320px,82vw);height:640px;overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column;padding:0 6px}
+.ik-kitaplar h3{font-size:25px;margin-bottom:8px}
+.ik-kitaplar p{font-size:17px;margin-bottom:24px;min-height:6.2em}
+.ik-kitaplar .ik-tel{flex:none}
+@media (min-width:900px){
+  .ik-okuma-bas{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:end}
+  .ik-kitaplar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:64px 0 0;padding:0;overflow:visible}
+  .ik-kitaplar li{width:auto;height:760px;padding:0 10px}
+  .ik-kitaplar p{min-height:4.7em}
+  .ik-kitaplar li:nth-child(2) .ik-tel{margin-top:56px}
+  .ik-kitaplar li:nth-child(3) .ik-tel{margin-top:22px}
 }
 
 /* kimin için + sayılar */
@@ -268,4 +297,4 @@ a{color:inherit}
 .ik-alt .ik-dil a[aria-current]{background:#fff;color:var(--murekkep)}
 .ik-telif{margin-top:14px;font-size:14px}
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ik-say circle{transition:none}.ik-say:active{transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ik-pencere{transition:none}.ik-say circle{transition:none}.ik-say:active{transform:none}}
